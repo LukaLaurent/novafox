@@ -210,11 +210,11 @@ function build() {
   </section>
   <section id="apps">
     <div class="shead"><div>${x({ en: 'Apps and software', fr: 'Applis et logiciels' }, 'h2')}${x({ en: 'Free tools for the browser, Windows, Android and Chrome.', fr: 'Des outils gratuits pour le navigateur, Windows, Android et Chrome.' }, 'p')}</div><a class="btn btn-ghost btn-sm" href="/apps/">${x(K.allApps)}</a></div>
-    <div class="cards">${shownApps.map(a => cardApp(x, a)).join('')}</div>
+    <div class="cards compact">${shownApps.map(a => cardApp(x, a)).join('')}</div>
   </section>
   <section class="block" id="games">
     <div class="shead"><div>${x({ en: 'Games', fr: 'Jeux' }, 'h2')}${x({ en: 'Free games that run in your browser, with nothing to download.', fr: 'Des jeux gratuits qui tournent dans le navigateur, sans rien télécharger.' }, 'p')}</div><a class="btn btn-ghost btn-sm" href="/games/">${x(K.allGames)}</a></div>
-    <div class="games">${games.map(g => cardGame(x, g)).join('')}</div>
+    <div class="games compact">${games.map(g => cardGame(x, g)).join('')}</div>
   </section>
   <section class="block split">
     <div class="panel">${x({ en: 'A one-person studio', fr: 'Un studio d’une personne' }, 'h3')}${x({ en: 'Every app and game here is designed, built and looked after by one developer.', fr: 'Chaque appli et chaque jeu est conçu, développé et entretenu par un seul développeur.' }, 'p')}<div class="cta"><a class="btn btn-ghost btn-sm" href="/about/">${x({ en: 'About NovaFox', fr: 'À propos de NovaFox' })}</a></div></div>

@@ -246,28 +246,106 @@ footer.foot nav a:hover { color: var(--orange-text); }
   .menubtn { display: inline-flex; }
 }
 @media (max-width: 760px) {
+  html { font-size: 15px; }
   .wrap { padding: 0 16px; }
-  header.top .wrap { height: 64px; }
-  .hero { grid-template-columns: 1fr; padding: 20px 0 36px; gap: 20px; text-align: center; }
-  .hero p.lead { margin-left: auto; margin-right: auto; }
-  .hero .cta { justify-content: center; }
-  .hero h1 { font-size: 34px; }
-  .mascot { width: 190px; height: 190px; order: -1; }
-  .mascot img { width: 140px; }
-  .block { margin-top: 48px; }
-  .split { grid-template-columns: 1fr; }
-  .cards, .games { grid-template-columns: 1fr; }
-  .dhero > img { width: 72px; height: 72px; border-radius: 18px; }
-  .dhero h1, .prose h1 { font-size: 30px; }
+  header.top .wrap { height: 58px; }
+  .brand { font-size: 18px; gap: 8px; }
+  .brand img { width: 30px; height: 30px; }
+  main { padding-bottom: 44px; }
+  section { scroll-margin-top: 70px; }
+  .hero { grid-template-columns: 1fr; padding: 16px 0 28px; gap: 10px; text-align: center; }
+  .hero h1 { font-size: 27px; }
+  .hero p.lead { margin: 10px auto 0; font-size: 15px; }
+  .hero .cta { justify-content: center; margin-top: 20px; }
+  .mascot { width: 120px; height: 120px; order: -1; }
+  .mascot img { width: 88px; }
+  .cta { margin-top: 20px; gap: 10px; }
+  .btn { height: 44px; padding: 0 18px; font-size: 15px; }
+  .btn-sm { height: 38px; padding: 0 14px; font-size: 14px; }
+  .block { margin-top: 36px; }
+  .shead { margin-bottom: 14px; gap: 10px; align-items: center; }
+  .shead h2, h2.sh { font-size: 20px; }
+  .shead { flex-wrap: nowrap; }
+  .shead > div { min-width: 0; }
+  .shead > .btn { flex: none; }
+  .shead p { display: none; }
+  .split { grid-template-columns: 1fr; gap: 12px; }
+  .panel { padding: 18px; }
+  .panel h3 { font-size: 17px; margin-bottom: 4px; }
+  .panel .cta { margin-top: 14px; }
+  .cards, .games { grid-template-columns: 1fr; gap: 12px; }
+  .card { padding: 14px 16px; gap: 10px; border-radius: var(--r-md); }
+  .card .head { gap: 12px; }
+  .card .head img { width: 44px; height: 44px; border-radius: 12px; }
+  .card h3 { font-size: 16px; }
+  .card .more { display: none; }
+  .tag { font-size: 11.5px; padding: 3px 9px; }
+  .cards.compact { gap: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; }
+  .cards.compact .card { border: 0; border-radius: 0; padding: 12px 14px; transform: none; box-shadow: none; }
+  .cards.compact .card + .card { border-top: 1px solid var(--border); }
+  .cards.compact .card .head { padding-right: 22px; position: relative; }
+  .cards.compact .card .head::after { content: ''; position: absolute; right: 4px; top: 50%; width: 8px; height: 8px; border-top: 2px solid var(--text-faint); border-right: 2px solid var(--text-faint); transform: translateY(-50%) rotate(45deg); }
+  .cards.compact .card p, .cards.compact .card .tags { display: none; }
+  .game { border-radius: var(--r-md); }
+  .game .gb { padding: 12px 14px 14px; gap: 10px; }
+  .game .head img { width: 42px; height: 42px; border-radius: 11px; margin-top: -32px; }
+  .game h3 { font-size: 17px; }
+  .game p { font-size: 14px; }
+  .games.compact .game { flex-direction: row; align-items: stretch; }
+  .games.compact .game .ban { flex: none; width: 38%; aspect-ratio: auto; min-height: 100%; }
+  .games.compact .game .gb { padding: 12px; gap: 8px; min-width: 0; }
+  .games.compact .game .head img { display: none; }
+  .games.compact .game h3 { font-size: 16px; }
+  .games.compact .game p, .games.compact .game .tags, .games.compact .game .acts .btn-ghost { display: none; }
+  .games.compact .game .acts { padding-top: 0; }
+  .games.compact .game .btn { height: 36px; font-size: 14px; }
+  .why { gap: 12px; }
+  .why .panel { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 12px; row-gap: 2px; padding: 14px 16px; }
+  .why .ic { width: 36px; height: 36px; margin: 0; }
+  .why .ic svg { width: 18px; height: 18px; }
+  .why .panel h3 { margin: 0; font-size: 16px; flex: 1; }
+  .why .panel p { flex-basis: 100%; font-size: 14px; }
+  .crumbs { margin-top: 16px; font-size: 13px; }
+  .dhero { margin-top: 12px; gap: 14px; }
+  .dhero > img { width: 56px; height: 56px; border-radius: 15px; }
+  .dhero .t { min-width: 0; flex-basis: calc(100% - 70px); }
+  .dhero h1, .prose h1 { font-size: 25px; }
+  .dhero .t p { font-size: 15px; margin-top: 4px; }
+  .dhero .t .tags { margin-top: 8px; }
   .dhero .cta { width: 100%; }
   .dhero .cta .btn { flex: 1; }
-  .shead h2, h2.sh { font-size: 23px; }
+  .gallery { margin-top: 18px; }
+  .gallery .main { border-radius: var(--r-md); }
+  .gallery .thumbs { gap: 8px; margin-top: 6px; }
+  .gallery .thumbs { overflow: visible; padding: 2px 0 0; }
+  .gallery .thumbs button { flex: 1 1 0; width: auto; min-width: 0; max-width: 96px; border-radius: 6px; }
+  .gallery .thumbs .pl svg { width: 24px; height: 24px; padding: 5px 4px 5px 6px; }
+  .detail { margin-top: 24px; gap: 24px; }
+  .detail .body > section + section { margin-top: 26px; }
+  .detail h2 { font-size: 19px; margin-bottom: 10px; }
+  .checks { gap: 8px; }
+  .checks li svg { width: 20px; height: 20px; }
+  .steps { gap: 8px; }
+  .steps li { padding: 10px 12px; gap: 12px; }
+  .steps li::before { width: 26px; height: 26px; font-size: 14px; line-height: 26px; }
+  .keys td { padding: 9px 12px; }
   .keys td:first-child { width: 48%; }
+  .facts { padding: 16px; gap: 14px; border-radius: var(--r-md); }
+  .facts dl { gap: 10px; }
+  .facts dl div { padding-bottom: 10px; }
+  .prose h1 { margin-top: 18px; }
+  .prose .intro { font-size: 15px; margin-top: 10px; }
+  .prose h2 { font-size: 19px; margin-top: 26px; }
+  .filters { margin: 18px 0 14px; gap: 6px; }
   .filters .sep { display: none; }
+  .chip { font-size: 13px; padding: 6px 12px; }
+  .socials { gap: 10px; }
+  .social { padding: 12px 14px; }
+  footer.foot { padding: 20px 0 calc(20px + env(safe-area-inset-bottom)); font-size: 13px; }
 }
 @media (max-width: 420px) {
-  .hero h1 { font-size: 30px; }
-  .cta .btn { flex: 1 1 100%; }
-  .keys td { padding: 10px 12px; }
+  .hero h1 { font-size: 25px; }
+  .hero .cta .btn { flex: 1 1 0; padding: 0 12px; }
+  .dhero .cta .btn, .facts .btn { flex: 1 1 100%; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
