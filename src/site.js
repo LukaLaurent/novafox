@@ -112,4 +112,18 @@
     allBtn.addEventListener('click', reset);
     var r = document.querySelector('[data-reset]'); if (r) r.addEventListener('click', reset);
   }
+  var consent = document.querySelector('[data-consent]');
+  if (consent) {
+    var tries = 0;
+    var wait = setInterval(function () {
+      tries++;
+      if (window.googlefc && window.googlefc.showRevocationMessage) { consent.hidden = false; clearInterval(wait); }
+      else if (tries > 40) clearInterval(wait);
+    }, 500);
+    consent.addEventListener('click', function () {
+      window.googlefc = window.googlefc || {};
+      window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
+      window.googlefc.callbackQueue.push(window.googlefc.showRevocationMessage);
+    });
+  }
 })();
