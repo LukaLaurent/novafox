@@ -1,14 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://novafox.fr/</loc></url>
-  <url><loc>https://novafox.fr/apps/</loc></url>
-  <url><loc>https://novafox.fr/apps/planizo/</loc></url>
-  <url><loc>https://novafox.fr/apps/mousefence/</loc></url>
-  <url><loc>https://novafox.fr/apps/screencycle/</loc></url>
-  <url><loc>https://novafox.fr/apps/switchdeck/</loc></url>
-  <url><loc>https://novafox.fr/apps/wisekiosk/</loc></url>
-  <url><loc>https://novafox.fr/apps/taskweb/</loc></url>
-  <url><loc>https://novafox.fr/about/</loc></url>
-  <url><loc>https://novafox.fr/contact/</loc></url>
-  <url><loc>https://novafox.fr/privacy/</loc></url>
+  <url><loc>https://novafox.fr/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://novafox.fr/apps/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://novafox.fr/apps/planizo/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://novafox.fr/apps/mousefence/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://novafox.fr/apps/screencycle/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://novafox.fr/apps/switchdeck/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://novafox.fr/apps/wisekiosk/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://novafox.fr/apps/taskweb/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://novafox.fr/games/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://novafox.fr/games/hexline/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://novafox.fr/games/buzzworks/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://novafox.fr/games/emberhelm/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://novafox.fr/about/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://novafox.fr/contact/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://novafox.fr/privacy/</loc><lastmod>2026-12-05</lastmod></url>
 </urlset>

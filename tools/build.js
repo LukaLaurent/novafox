@@ -4,8 +4,9 @@ const { apps, games } = require('./content');
 
 const ROOT = path.join(__dirname, '..');
 const SRC = path.join(ROOT, 'src');
-const OUT = { main: path.join(ROOT, 'site'), play: path.join(ROOT, 'play') };
-const HOST = { main: 'https://novafox.fr', play: 'https://play.novafox.fr' };
+const OUT = path.join(ROOT, 'site');
+const PLAY = path.join(ROOT, 'play');
+const HOST = 'https://novafox.fr';
 const PUB = 'ca-pub-1016489685314516';
 const UPDATED = { en: '5 December 2026', fr: '5 décembre 2026' };
 const shownApps = apps.filter(a => !a.hidden);
@@ -37,7 +38,7 @@ const ic = (k, cls) => `<svg viewBox="0 0 24 24" aria-hidden="true"${cls ? ` cla
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const strip = s => String(s).replace(/<[^>]+>/g, '');
 
-function page(site, opt) {
+function page(opt) {
   const fr = {}; let n = 0;
   const x = (o, tag = 'span', attrs = '') => {
     if (o == null) return '';
@@ -49,20 +50,15 @@ function page(site, opt) {
   const al = o => `aria-label="${esc(o.en)}" data-al-en="${esc(o.en)}" data-al-fr="${esc(o.fr)}"`;
   const body = opt.body(x, al);
   if (opt.title.fr) fr._title = opt.title.fr;
-  const url = HOST[site] + opt.path;
-  const main = site === 'main';
-  const L = (p, s) => (s === site ? '' : HOST[s]) + p;
-  const navItems = main
-    ? [['home', '/', { en: 'Home', fr: 'Accueil' }, 'home'], ['apps', '/apps/', { en: 'Apps', fr: 'Applis' }, 'apps'], ['games', L('/', 'play'), { en: 'Games', fr: 'Jeux' }, 'games'], ['about', '/about/', { en: 'About', fr: 'À propos' }, 'info'], ['contact', '/contact/', { en: 'Contact', fr: 'Contact' }, 'mail']]
-    : [['games', '/', { en: 'Games', fr: 'Jeux' }, 'games'], ['apps', L('/apps/', 'main'), { en: 'Apps', fr: 'Applis' }, 'apps'], ['about', L('/about/', 'main'), { en: 'About', fr: 'À propos' }, 'info'], ['contact', L('/contact/', 'main'), { en: 'Contact', fr: 'Contact' }, 'mail'], ['home', L('/', 'main'), { en: 'NovaFox home', fr: 'Accueil NovaFox' }, 'home']];
-  const navDesk = navItems.filter(i => main || i[0] !== 'home').map(([id, href, label]) => x(label, 'a', `href="${href}"${opt.nav === id ? ' class="on" aria-current="page"' : ''}`)).join('');
+  const url = HOST + opt.path;
+  const navItems = [['home', '/', { en: 'Home', fr: 'Accueil' }, 'home'], ['apps', '/apps/', { en: 'Apps', fr: 'Applis' }, 'apps'], ['games', '/games/', { en: 'Games', fr: 'Jeux' }, 'games'], ['about', '/about/', { en: 'About', fr: 'À propos' }, 'info'], ['contact', '/contact/', { en: 'Contact', fr: 'Contact' }, 'mail']];
+  const navDesk = navItems.map(([id, href, label]) => x(label, 'a', `href="${href}"${opt.nav === id ? ' class="on" aria-current="page"' : ''}`)).join('');
   const navDrawer = navItems.map(([id, href, label, icon]) => `<a href="${href}"${opt.nav === id ? ' class="on" aria-current="page"' : ''}>${ic(icon)}${x(label)}</a>`).join('');
   const themeBtn = `<button class="iconbtn themebtn" type="button" data-theme-toggle ${al({ en: 'Light or dark theme', fr: 'Thème clair ou sombre' })}>${ic('sun', 'sun')}${ic('moon', 'moon')}</button>`;
   const langBox = `<div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button></div>`;
-  const brand = `<a class="brand" href="/"><img src="/assets/media/nova.svg" alt="" width="36" height="36"><span>Nova<b>Fox</b></span>${main ? '' : '<span class="sub">Play</span>'}</a>`;
+  const brand = `<a class="brand" href="/"><img src="/assets/media/nova.svg" alt="" width="36" height="36"><span>Nova<b>Fox</b></span></a>`;
   const foot = [
-    [L('/about/', 'main'), { en: 'About', fr: 'À propos' }], [L('/contact/', 'main'), { en: 'Contact', fr: 'Contact' }], [L('/privacy/', 'main'), { en: 'Privacy', fr: 'Confidentialité' }],
-    [L('/apps/', 'main'), { en: 'Apps', fr: 'Applis' }], [L('/', 'play'), { en: 'Games', fr: 'Jeux' }]
+    ['/apps/', { en: 'Apps', fr: 'Applis' }], ['/games/', { en: 'Games', fr: 'Jeux' }], ['/about/', { en: 'About', fr: 'À propos' }], ['/contact/', { en: 'Contact', fr: 'Contact' }], ['/privacy/', { en: 'Privacy', fr: 'Confidentialité' }]
   ].map(([h, l]) => x(l, 'a', `href="${h}"`)).join('');
   const ads = opt.noAds ? '' : `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${PUB}" crossorigin="anonymous"></script>\n`;
   const desc = esc(strip(opt.desc));
@@ -76,18 +72,18 @@ function page(site, opt) {
 <meta name="theme-color" content="#20252B">
 <meta name="google-adsense-account" content="${PUB}">
 ${opt.noindex ? '<meta name="robots" content="noindex">\n' : `<link rel="canonical" href="${url}">\n`}<meta property="og:type" content="website">
-<meta property="og:site_name" content="${main ? 'NovaFox' : 'NovaFox Play'}">
+<meta property="og:site_name" content="NovaFox">
 <meta property="og:title" content="${esc(opt.title.en)}">
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${HOST[site]}/assets/media/${opt.image || 'nova.svg'}">
+<meta property="og:image" content="${HOST}/assets/media/${opt.image || 'hexline-1.jpg'}">
 <link rel="icon" href="/assets/media/nova.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Poppins-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css?v=${VER}">
 <script>(function(){try{var c=document.cookie,r=document.documentElement,t=c.match(/(?:^|; )nf_theme=([^;]*)/),l=c.match(/(?:^|; )nf_lang=([^;]*)/);t=t?t[1]:localStorage.getItem('novafox.theme');l=l?l[1]:localStorage.getItem('novafox.lang');r.dataset.theme=t==='dark'||t==='light'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.lang=l==='fr'||l==='en'?l:((navigator.language||'en').toLowerCase().indexOf('fr')===0?'fr':'en');}catch(e){}})();</script>
 ${ads}${opt.ld ? `<script type="application/ld+json">${JSON.stringify(opt.ld)}</script>\n` : ''}</head>
-<body class="${site}">
+<body>
 <a class="skip" href="#content">${x({ en: 'Skip to content', fr: 'Aller au contenu' }, '')}</a>
 <header class="top">
   <div class="wrap">
@@ -121,14 +117,14 @@ ${body}
 </body>
 </html>
 `;
-  write(site, opt.path === '/404' ? '404.html' : path.join(opt.path, 'index.html'), html);
-  if (!opt.noindex) (SITEMAP[site] = SITEMAP[site] || []).push(url);
+  write(opt.path === '/404' ? '404.html' : path.join(opt.path, 'index.html'), html);
+  if (!opt.noindex) SITEMAP.push(url);
 }
 
-const SITEMAP = {};
+const SITEMAP = [];
 const VER = Date.now().toString(36);
-function write(site, rel, data) {
-  const f = path.join(OUT[site], rel);
+function write(rel, data, base = OUT) {
+  const f = path.join(base, rel);
   fs.mkdirSync(path.dirname(f), { recursive: true });
   fs.writeFileSync(f, data);
 }
@@ -136,8 +132,8 @@ function clean(dir) {
   if (!fs.existsSync(dir)) { fs.mkdirSync(dir, { recursive: true }); return; }
   for (const f of fs.readdirSync(dir)) if (f !== '.git') fs.rmSync(path.join(dir, f), { recursive: true, force: true });
 }
-function copy(site, from, to, filter) {
-  const s = path.join(SRC, from), d = path.join(OUT[site], to);
+function copy(from, to, filter) {
+  const s = path.join(SRC, from), d = path.join(OUT, to);
   fs.mkdirSync(d, { recursive: true });
   for (const f of fs.readdirSync(s)) if (!filter || filter(f)) fs.copyFileSync(path.join(s, f), path.join(d, f));
 }
@@ -146,21 +142,48 @@ const K = {
   play: { en: 'Play now', fr: 'Jouer' }, details: { en: 'Details', fr: 'Détails' }, src: { en: 'Source on GitHub', fr: 'Code sur GitHub' },
   about: { en: 'About', fr: 'Présentation' }, features: { en: 'Features', fr: 'Points forts' }, how: { en: 'How to play', fr: 'Comment jouer' }, start: { en: 'Getting started', fr: 'Pour commencer' },
   controls: { en: 'Controls', fr: 'Commandes' }, platform: { en: 'Platform', fr: 'Plateforme' }, lang: { en: 'Languages', fr: 'Langues' }, price: { en: 'Price', fr: 'Prix' },
-  data: { en: 'Your data', fr: 'Vos données' }, account: { en: 'Account', fr: 'Compte' }, more: { en: 'Learn more', fr: 'En savoir plus' }
+  data: { en: 'Your data', fr: 'Vos données' }, code: { en: 'Source code', fr: 'Code source' }, account: { en: 'Account', fr: 'Compte' }, saves: { en: 'Saves', fr: 'Sauvegardes' },
+  more: { en: 'Learn more', fr: 'En savoir plus' }, free: { en: 'Free', fr: 'Gratuit' }, allGames: { en: 'All games', fr: 'Tous les jeux' }, allApps: { en: 'All apps', fr: 'Toutes les applis' }
 };
+const PLAT = {
+  web: { tag: { en: 'Browser', fr: 'Navigateur' }, fact: { en: 'Web browser, any device', fr: 'Navigateur web, tout appareil' }, os: 'Web browser' },
+  windows: { tag: { en: 'Windows', fr: 'Windows' }, fact: { en: 'Windows', fr: 'Windows' }, os: 'Windows' },
+  android: { tag: { en: 'Android', fr: 'Android' }, fact: { en: 'Android', fr: 'Android' }, os: 'Android' },
+  chrome: { tag: { en: 'Chrome', fr: 'Chrome' }, fact: { en: 'Google Chrome', fr: 'Google Chrome' }, os: 'Google Chrome' }
+};
+const LANGS = { 'EN / FR': { en: 'English, French', fr: 'Anglais, français' }, EN: { en: 'English', fr: 'Anglais' } };
+
+const appTags = a => [{ ...K.free, teal: true }, PLAT[a.platform].tag, a.langs];
+const gameTags = g => [{ ...K.free, teal: true }, g.genre, { en: 'Phone and PC', fr: 'Téléphone et PC' }];
+const tags = (x, list) => `<div class="tags">${list.map(t => x(t, 'span', `class="tag${t.teal ? ' teal' : ''}"`)).join('')}</div>`;
+const appFacts = a => [
+  [K.platform, PLAT[a.platform].fact], [K.lang, LANGS[a.langs]], [K.price, K.free],
+  [K.data, { en: 'Stays on your device', fr: 'Reste sur votre appareil' }], [K.code, { en: 'Public on GitHub', fr: 'Public sur GitHub' }]
+];
+const gameFacts = g => [
+  [K.platform, { en: 'Browser, phone and PC', fr: 'Navigateur, téléphone et PC' }], [K.lang, LANGS['EN / FR']], [K.price, K.free],
+  [K.account, g.account], [K.saves, g.saves]
+];
 
 function cardApp(x, a) {
-  return `<a class="card" href="/apps/${a.id}/"><div class="head"><img src="/assets/media/${a.icon}" alt="" width="52" height="52" loading="lazy"><span>${x(a.name, 'h3')}${x(a.kind, 'small')}</span></div>${x(a.short, 'p')}<div class="tags">${a.tags.map(t => x(t, 'span', `class="tag${t.teal ? ' teal' : ''}"`)).join('')}</div><span class="more">${x(K.more)}${ic('next')}</span></a>`;
+  return `<a class="card" href="/apps/${a.id}/" data-platform="${a.platform}" data-fr="${a.langs.includes('FR') ? 1 : 0}"><div class="head"><img src="/assets/media/${a.icon}" alt="" width="52" height="52" loading="lazy"><span>${x(a.name, 'h3')}${x(a.kind, 'small')}</span></div>${x(a.short, 'p')}${tags(x, appTags(a))}<span class="more">${x(K.more)}${ic('next')}</span></a>`;
 }
 function cardGame(x, g) {
-  return `<article class="game"><a class="ban" href="/${g.id}/" tabindex="-1" aria-hidden="true"><img src="/assets/media/${g.shots[0]}" alt="" width="800" height="400" loading="lazy"></a><div class="gb"><div class="head"><img src="/assets/media/${g.icon}" alt="" width="48" height="48"><span><h3><a href="/${g.id}/">${esc(g.name)}</a></h3>${x(g.kind, 'small')}</span></div>${x(g.short, 'p')}<div class="tags">${g.tags.map(t => x(t, 'span', `class="tag${t.teal ? ' teal' : ''}"`)).join('')}</div><div class="acts"><a class="btn btn-primary btn-sm" href="${g.url}">${ic('play')}${x(K.play)}</a><a class="btn btn-ghost btn-sm" href="/${g.id}/">${x(K.details)}</a></div></div></article>`;
+  return `<article class="game"><a class="ban" href="/games/${g.id}/" tabindex="-1" aria-hidden="true"><img src="/assets/media/${g.shots[0]}" alt="" width="1920" height="1080" loading="lazy"></a><div class="gb"><div class="head"><img src="/assets/media/${g.icon}" alt="" width="48" height="48"><span><h3><a href="/games/${g.id}/">${esc(g.name)}</a></h3>${x(g.kind, 'small')}</span></div>${x(g.short, 'p')}${tags(x, gameTags(g))}<div class="acts"><a class="btn btn-primary btn-sm" href="${g.url}">${ic('play')}${x(K.play)}</a><a class="btn btn-ghost btn-sm" href="/games/${g.id}/">${x(K.details)}</a></div></div></article>`;
 }
-function gallery(item) {
+function gallery(x, item) {
   const alt = esc(item.name);
-  return `<div class="gallery"><div class="main">${item.shots.map((s, i) => `<img src="/assets/media/${s}" alt="${alt} screenshot ${i + 1}"${i ? ' loading="lazy"' : ' class="on"'}>`).join('')}</div>${item.shots.length > 1 ? `<div class="thumbs">${item.shots.map((s, i) => `<button type="button"${i ? '' : ' class="on"'} aria-label="Screenshot ${i + 1}"><img src="/assets/media/${s}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}</div>`;
+  const slides = [];
+  if (item.video) slides.push({ video: item.video, poster: item.id + '-poster.jpg' });
+  for (const s of item.shots) slides.push({ img: s });
+  const main = slides.map((s, i) => s.video
+    ? `<video class="slide${i ? '' : ' on'}" src="/assets/media/${s.video}" poster="/assets/media/${s.poster}" muted playsinline autoplay preload="auto" width="1280" height="720" aria-label="${alt} gameplay video"></video>`
+    : `<img class="slide${i ? '' : ' on'}" src="/assets/media/${s.img}" alt="${alt} screenshot ${i + (item.video ? 0 : 1)}" width="1600" height="900"${i ? ' loading="lazy"' : ''}>`).join('');
+  const thumbs = slides.length > 1 ? `<div class="thumbs">${slides.map((s, i) => `<button type="button" class="${[s.video ? 'vid' : '', i ? '' : 'on'].join(' ').trim()}" aria-label="${s.video ? 'Video' : 'Screenshot ' + (i + (item.video ? 0 : 1))}"><img src="/assets/media/${s.video ? s.poster : s.img}" alt="" loading="lazy">${s.video ? `<span class="pl">${ic('play')}</span>` : ''}</button>`).join('')}</div>` : '';
+  return `<div class="gallery"><div class="main">${main}</div>${thumbs}</div>`;
 }
-function facts(x, item, keys, primary) {
-  return `<aside class="facts"><dl>${keys.filter(k => item.facts[k]).map(k => `<div>${x(K[k], 'dt')}${x(item.facts[k], 'dd')}</div>`).join('')}</dl><div class="links">${primary}</div></aside>`;
+function facts(x, rows, primary) {
+  return `<aside class="facts"><dl>${rows.map(([k, v]) => `<div>${x(k, 'dt')}${x(v, 'dd')}</div>`).join('')}</dl><div class="links">${primary}</div></aside>`;
 }
 function detailBody(x, item, isGame) {
   const sec = (title, inner) => `<section>${x(title, 'h2')}${inner}</section>`;
@@ -171,77 +194,106 @@ function detailBody(x, item, isGame) {
   return out;
 }
 
-function buildMain() {
-  page('main', {
+function build() {
+  page({
     path: '/', nav: 'home', title: { en: 'NovaFox · Handy apps and cozy games', fr: 'NovaFox · Applis pratiques et jeux douillets' },
-    desc: 'NovaFox is a small independent studio making free apps and cozy games that run in your browser, on Windows and on Android.',
-    ld: { '@context': 'https://schema.org', '@type': 'Organization', name: 'NovaFox', url: HOST.main, logo: HOST.main + '/assets/media/nova.svg', email: 'studio.novafox@gmail.com' },
+    desc: 'NovaFox is a small independent studio making free apps for the browser, Windows, Android and Chrome, and free games that run in your browser.',
+    ld: { '@context': 'https://schema.org', '@type': 'Organization', name: 'NovaFox', url: HOST, logo: HOST + '/assets/media/nova.svg', email: 'studio.novafox@gmail.com' },
     body: x => `<div class="wrap">
   <section class="hero">
     <div>
       ${x({ en: 'Handy apps and <span>cozy games</span>, made with care.', fr: 'Des applis pratiques et des <span>jeux douillets</span>, faits avec soin.' }, 'h1')}
       ${x({ en: 'NovaFox is a small independent studio. The apps help with everyday work on Windows, Android and the web. The games run right in your browser, on phone and PC.', fr: 'NovaFox est un petit studio indépendant. Les applis aident au quotidien sur Windows, Android et le web. Les jeux tournent directement dans le navigateur, sur téléphone et PC.' }, 'p', 'class="lead"')}
-      <div class="cta"><a class="btn btn-primary" href="/apps/">${ic('apps')}${x({ en: 'Browse apps', fr: 'Voir les applis' })}</a><a class="btn btn-ghost" href="${HOST.play}/">${ic('games')}${x({ en: 'Play games', fr: 'Jouer aux jeux' })}</a></div>
+      <div class="cta"><a class="btn btn-primary" href="/apps/">${ic('apps')}${x({ en: 'Browse apps', fr: 'Voir les applis' })}</a><a class="btn btn-ghost" href="/games/">${ic('games')}${x({ en: 'Play games', fr: 'Jouer aux jeux' })}</a></div>
     </div>
     <div class="mascot"><img src="/assets/media/nova.svg" alt="Nova, the NovaFox mascot" width="210" height="210"></div>
   </section>
   <section id="apps">
-    <div class="shead"><div>${x({ en: 'Apps and software', fr: 'Applis et logiciels' }, 'h2')}${x({ en: 'Free tools for the browser, Windows, Android and Chrome.', fr: 'Des outils gratuits pour le navigateur, Windows, Android et Chrome.' }, 'p')}</div><a class="btn btn-ghost btn-sm" href="/apps/">${x({ en: 'All apps', fr: 'Toutes les applis' })}</a></div>
+    <div class="shead"><div>${x({ en: 'Apps and software', fr: 'Applis et logiciels' }, 'h2')}${x({ en: 'Free tools for the browser, Windows, Android and Chrome.', fr: 'Des outils gratuits pour le navigateur, Windows, Android et Chrome.' }, 'p')}</div><a class="btn btn-ghost btn-sm" href="/apps/">${x(K.allApps)}</a></div>
     <div class="cards">${shownApps.map(a => cardApp(x, a)).join('')}</div>
   </section>
   <section class="block" id="games">
-    <div class="gamesband">
-      <div>
-        ${x({ en: 'Games live on NovaFox Play', fr: 'Les jeux sont sur NovaFox Play' }, 'h2')}
-        ${x({ en: 'A tower defence, an idle honey tycoon and a survival action game. All free, no download needed.', fr: 'Un tower defense, un jeu idle autour du miel et un jeu d’action et de survie. Tous gratuits, sans téléchargement.' }, 'p')}
-        <div class="cta"><a class="btn btn-primary" href="${HOST.play}/">${ic('games')}${x({ en: 'Open NovaFox Play', fr: 'Ouvrir NovaFox Play' })}</a></div>
-      </div>
-      <div class="thumbs">${games.map(g => `<a href="${HOST.play}/${g.id}/"><span class="ph"><img src="/assets/media/${g.shots[1] || g.shots[0]}" alt="" loading="lazy"></span><b><img src="/assets/media/${g.icon}" alt="" width="24" height="24"><span>${esc(g.name)}</span></b></a>`).join('')}</div>
-    </div>
+    <div class="shead"><div>${x({ en: 'Games', fr: 'Jeux' }, 'h2')}${x({ en: 'Free games that run in your browser, with nothing to download.', fr: 'Des jeux gratuits qui tournent dans le navigateur, sans rien télécharger.' }, 'p')}</div><a class="btn btn-ghost btn-sm" href="/games/">${x(K.allGames)}</a></div>
+    <div class="games">${games.map(g => cardGame(x, g)).join('')}</div>
   </section>
   <section class="block split">
-    <div class="panel">${x({ en: 'A one-person studio', fr: 'Un studio d’une personne' }, 'h3')}${x({ en: 'Every app and game here is designed, built and looked after by one developer, in English and French.', fr: 'Chaque appli et chaque jeu est conçu, développé et entretenu par un seul développeur, en anglais et en français.' }, 'p')}<div class="cta"><a class="btn btn-ghost btn-sm" href="/about/">${x({ en: 'About NovaFox', fr: 'À propos de NovaFox' })}</a></div></div>
+    <div class="panel">${x({ en: 'A one-person studio', fr: 'Un studio d’une personne' }, 'h3')}${x({ en: 'Every app and game here is designed, built and looked after by one developer.', fr: 'Chaque appli et chaque jeu est conçu, développé et entretenu par un seul développeur.' }, 'p')}<div class="cta"><a class="btn btn-ghost btn-sm" href="/about/">${x({ en: 'About NovaFox', fr: 'À propos de NovaFox' })}</a></div></div>
     <div class="panel">${x({ en: 'Questions or ideas?', fr: 'Une question ou une idée ?' }, 'h3')}${x({ en: 'Found a bug or want a feature? Send a message, every one is read.', fr: 'Un bug ou une envie de fonctionnalité ? Envoyez un message, chacun est lu.' }, 'p')}<div class="cta"><a class="btn btn-ghost btn-sm" href="/contact/">${x({ en: 'Contact', fr: 'Contact' })}</a></div></div>
   </section>
 </div>`
   });
 
-  const groups = [
-    [{ en: 'In your browser', fr: 'Dans le navigateur' }, ['planizo']],
-    [{ en: 'For Windows', fr: 'Pour Windows' }, ['mousefence', 'screencycle', 'switchdeck']],
-    [{ en: 'For Android and Chrome', fr: 'Pour Android et Chrome' }, ['wisekiosk', 'taskweb']]
-  ];
-  page('main', {
+  const chips = [
+    ['web', PLAT.web.tag], ['windows', PLAT.windows.tag], ['android', PLAT.android.tag], ['chrome', PLAT.chrome.tag]
+  ].filter(([p]) => shownApps.some(a => a.platform === p));
+  page({
     path: '/apps/', nav: 'apps', title: { en: 'Apps and software · NovaFox', fr: 'Applis et logiciels · NovaFox' },
     desc: 'Free NovaFox apps: Planizo for site plans, MouseFence, ScreenCycle and SwitchDeck for Windows, WiseKiosk for Android and TaskWeb for Chrome.',
-    body: x => `<div class="wrap">
-  <div class="prose">${x({ en: 'Apps and software', fr: 'Applis et logiciels' }, 'h1')}${x({ en: 'Free tools that solve one problem well. Most are open source, and none of them send your data to us.', fr: 'Des outils gratuits qui règlent bien un problème. La plupart sont open source, et aucun ne nous envoie vos données.' }, 'p', 'class="intro"')}</div>
-  ${groups.map(([title, ids]) => `<section class="block">${x(title, 'h2', 'class="sh" style="margin-bottom:20px"')}<div class="cards">${ids.map(id => cardApp(x, apps.find(a => a.id === id))).join('')}</div></section>`).join('\n  ')}
+    ld: { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: shownApps.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${HOST}/apps/${a.id}/`, name: a.name })) },
+    body: (x, al) => `<div class="wrap">
+  <div class="prose">${x({ en: 'Apps and software', fr: 'Applis et logiciels' }, 'h1')}${x({ en: 'Free tools that each solve one problem well. Their code is public on GitHub, and none of them send your data to NovaFox.', fr: 'Des outils gratuits qui règlent chacun bien un problème. Leur code est public sur GitHub, et aucun n’envoie vos données à NovaFox.' }, 'p', 'class="intro"')}</div>
+  <div class="filters" role="group" ${al({ en: 'Filter apps', fr: 'Filtrer les applis' })}>
+    <button type="button" class="chip on" data-all aria-pressed="true">${x({ en: 'All', fr: 'Toutes' })}</button>
+    ${chips.map(([p, l]) => `<button type="button" class="chip" data-platform="${p}" aria-pressed="false">${x(l)}</button>`).join('')}
+    <span class="sep" aria-hidden="true"></span>
+    <button type="button" class="chip" data-fr aria-pressed="false">${x({ en: 'In French', fr: 'En français' })}</button>
+  </div>
+  <div class="cards" id="applist">${shownApps.map(a => cardApp(x, a)).join('')}</div>
+  <div class="nomatch" hidden>${x({ en: 'No app matches these filters.', fr: 'Aucune appli ne correspond à ces filtres.' }, 'p')}<button type="button" class="btn btn-ghost btn-sm" data-reset>${x({ en: 'Show all apps', fr: 'Voir toutes les applis' })}</button></div>
 </div>`
   });
-  const grouped = groups.flatMap(g => g[1]);
-  for (const a of shownApps) if (!grouped.includes(a.id)) throw new Error('app not in a group: ' + a.id);
-
   for (const a of shownApps) {
-    const others = shownApps.filter(o => o.id !== a.id).slice(0, 3);
-    page('main', {
+    if (!PLAT[a.platform] || !LANGS[a.langs]) throw new Error('bad app fields: ' + a.id);
+    const same = shownApps.filter(o => o.id !== a.id && o.platform === a.platform);
+    const others = [...same, ...shownApps.filter(o => o.id !== a.id && o.platform !== a.platform)].slice(0, 3);
+    page({
       path: `/apps/${a.id}/`, nav: 'apps', title: { en: `${a.name} · ${a.kind.en} · NovaFox`, fr: `${a.name} · ${a.kind.fr} · NovaFox` }, image: a.shots[0],
       desc: `${a.name}: ${a.short.en}`,
-      ld: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: a.name, description: a.short.en, applicationCategory: a.id === 'planizo' ? 'DesignApplication' : 'UtilitiesApplication', operatingSystem: a.facts.platform.en, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, url: `${HOST.main}/apps/${a.id}/` },
+      ld: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: a.name, description: a.short.en, applicationCategory: a.id === 'planizo' ? 'DesignApplication' : 'UtilitiesApplication', operatingSystem: PLAT[a.platform].os, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, url: `${HOST}/apps/${a.id}/`, image: `${HOST}/assets/media/${a.shots[0]}` },
       body: x => {
         const pr = `<a class="btn btn-primary" href="${a.primary.url}">${ic(a.primary.icon)}${x(a.primary.label)}</a><a class="btn btn-ghost" href="${a.source}">${ic('github')}${x(K.src)}</a>`;
         return `<div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/apps/">${x({ en: 'Apps', fr: 'Applis' })}</a>${ic('next')}<span>${esc(a.name)}</span></nav>
-  <div class="dhero"><img src="/assets/media/${a.icon}" alt="" width="88" height="88"><div class="t"><h1>${esc(a.name)}</h1>${x(a.short, 'p')}<div class="tags">${a.tags.map(t => x(t, 'span', `class="tag${t.teal ? ' teal' : ''}"`)).join('')}</div></div></div>
-  ${gallery(a)}
-  <div class="detail"><div class="body">${detailBody(x, a, false)}</div>${facts(x, a, ['platform', 'lang', 'price', 'data'], pr)}</div>
-  <section class="block"><div class="shead">${x({ en: 'More apps', fr: 'Autres applis' }, 'h2')}<a class="btn btn-ghost btn-sm" href="/apps/">${x({ en: 'All apps', fr: 'Toutes les applis' })}</a></div><div class="cards">${others.map(o => cardApp(x, o)).join('')}</div></section>
+  <div class="dhero"><img src="/assets/media/${a.icon}" alt="" width="88" height="88"><div class="t"><h1>${esc(a.name)}</h1>${x(a.short, 'p')}${tags(x, appTags(a))}</div></div>
+  ${gallery(x, a)}
+  <div class="detail"><div class="body">${detailBody(x, a, false)}</div>${facts(x, appFacts(a), pr)}</div>
+  <section class="block"><div class="shead">${x({ en: 'More apps', fr: 'Autres applis' }, 'h2')}<a class="btn btn-ghost btn-sm" href="/apps/">${x(K.allApps)}</a></div><div class="cards">${others.map(o => cardApp(x, o)).join('')}</div></section>
 </div>`;
       }
     });
   }
 
-  page('main', {
+  page({
+    path: '/games/', nav: 'games', title: { en: 'Free browser games · NovaFox', fr: 'Jeux gratuits dans le navigateur · NovaFox' },
+    desc: 'Free NovaFox games that run in your browser on phone and PC: The Hexline tower defence, the Buzzworks idle game and the Emberhelm survival action game.',
+    ld: { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: games.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: `${HOST}/games/${g.id}/`, name: g.name })) },
+    body: (x, al) => `<div class="wrap">
+  <div class="prose">${x({ en: 'Games', fr: 'Jeux' }, 'h1')}${x({ en: 'Free games that run right in your browser. No download and no install: play on your phone or your PC, in English or French.', fr: 'Des jeux gratuits qui tournent directement dans le navigateur. Sans téléchargement ni installation : jouez sur téléphone ou PC, en anglais ou en français.' }, 'p', 'class="intro"')}</div>
+  <section class="games" style="margin-top:32px" ${al({ en: 'Games', fr: 'Jeux' })}>${games.map(g => cardGame(x, g)).join('')}</section>
+  <section class="block why">
+    <div class="panel"><span class="ic">${ic('bolt')}</span>${x({ en: 'Starts in seconds', fr: 'Démarre en quelques secondes' }, 'h3')}${x({ en: 'Open the link and play. Nothing to download, nothing to install.', fr: 'Ouvrez le lien et jouez. Rien à télécharger, rien à installer.' }, 'p')}</div>
+    <div class="panel"><span class="ic">${ic('save')}</span>${x({ en: 'Keeps your progress', fr: 'Garde votre progression' }, 'h3')}${x({ en: 'Your progress is saved, so you can stop any time and pick up where you left off.', fr: 'Votre progression est enregistrée : arrêtez quand vous voulez et reprenez là où vous en étiez.' }, 'p')}</div>
+    <div class="panel"><span class="ic">${ic('devices')}</span>${x({ en: 'Phone and PC', fr: 'Téléphone et PC' }, 'h3')}${x({ en: 'Made for touch screens, mouse and keyboard alike.', fr: 'Pensés aussi bien pour le tactile que pour la souris et le clavier.' }, 'p')}</div>
+  </section>
+</div>`
+  });
+  for (const g of games) {
+    const others = games.filter(o => o.id !== g.id);
+    page({
+      path: `/games/${g.id}/`, nav: 'games', title: { en: `${g.name} · ${g.kind.en} · NovaFox`, fr: `${g.name} · ${g.kind.fr} · NovaFox` }, image: g.shots[0],
+      desc: `${g.name}, a free ${g.kind.en.toLowerCase()} in your browser. ${g.short.en}`,
+      ld: { '@context': 'https://schema.org', '@type': 'VideoGame', name: g.name, description: g.short.en, url: `${HOST}/games/${g.id}/`, image: `${HOST}/assets/media/${g.shots[0]}`, gamePlatform: ['Web browser'], applicationCategory: 'Game', genre: g.genre.en, inLanguage: ['en', 'fr'], offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: { '@type': 'Organization', name: 'NovaFox', url: HOST } },
+      body: x => `<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/games/">${x({ en: 'Games', fr: 'Jeux' })}</a>${ic('next')}<span>${esc(g.name)}</span></nav>
+  <div class="dhero"><img src="/assets/media/${g.icon}" alt="" width="88" height="88"><div class="t"><h1>${esc(g.name)}</h1>${x(g.short, 'p')}${tags(x, gameTags(g))}</div><div class="cta"><a class="btn btn-primary" href="${g.url}">${ic('play')}${x(K.play)}</a></div></div>
+  ${gallery(x, g)}
+  <div class="detail"><div class="body">${detailBody(x, g, true)}</div>${facts(x, gameFacts(g), `<a class="btn btn-primary" href="${g.url}">${ic('play')}${x(K.play)}</a><a class="btn btn-ghost" href="/games/">${ic('games')}${x(K.allGames)}</a>`)}</div>
+  <section class="block"><div class="shead">${x({ en: 'More games', fr: 'Autres jeux' }, 'h2')}</div><div class="games">${others.map(o => cardGame(x, o)).join('')}</div></section>
+</div>`
+    });
+  }
+
+  page({
     path: '/about/', nav: 'about', title: { en: 'About · NovaFox', fr: 'À propos · NovaFox' },
     desc: 'NovaFox is a one-person independent studio from France making free apps and browser games in English and French.',
     body: x => `<div class="wrap"><article class="prose">
@@ -255,7 +307,7 @@ function buildMain() {
     { en: '<b>Free to use.</b> Every app and game is free. The websites and games may show ads to cover hosting.', fr: '<b>Gratuit.</b> Chaque appli et chaque jeu est gratuit. Les sites et les jeux peuvent afficher des publicités pour payer l’hébergement.' },
     { en: '<b>Two languages.</b> Most projects work in English and French, chosen in their settings.', fr: '<b>Deux langues.</b> La plupart des projets fonctionnent en anglais et en français, au choix dans les réglages.' },
     { en: '<b>Light on your data.</b> Apps keep your files on your device. Online games only store what they need for saves and leaderboards.', fr: '<b>Sobre avec vos données.</b> Les applis gardent vos fichiers sur votre appareil. Les jeux en ligne ne stockent que le nécessaire pour les sauvegardes et les classements.' },
-    { en: '<b>Open source when possible.</b> The code of most apps is public on GitHub.', fr: '<b>Open source quand c’est possible.</b> Le code de la plupart des applis est public sur GitHub.' }
+    { en: '<b>Open source.</b> The code of every app is public on GitHub.', fr: '<b>Open source.</b> Le code de chaque appli est public sur GitHub.' }
   ].map(i => x(i, 'li')).join('')}</ul>
   ${x({ en: 'Meet Nova', fr: 'Voici Nova' }, 'h2')}
   ${x({ en: 'Nova is the fox you see around the site. She shows up on loading screens and when something goes wrong, but each app and game has its own name and icon.', fr: 'Nova est le renard que vous voyez sur le site. Elle apparaît sur les écrans de chargement et quand quelque chose se passe mal, mais chaque appli et chaque jeu a son propre nom et son icône.' }, 'p')}
@@ -264,7 +316,7 @@ function buildMain() {
 </article></div>`
   });
 
-  page('main', {
+  page({
     path: '/contact/', nav: 'contact', title: { en: 'Contact · NovaFox', fr: 'Contact · NovaFox' },
     desc: 'Contact NovaFox by email for questions, bug reports, feature ideas or data requests.',
     body: x => `<div class="wrap">
@@ -289,13 +341,13 @@ function buildMain() {
 </div>`
   });
 
-  page('main', {
+  page({
     path: '/privacy/', nav: '', title: { en: 'Privacy policy · NovaFox', fr: 'Politique de confidentialité · NovaFox' },
     desc: 'How NovaFox websites, games and apps handle your data, cookies and advertising, and how to exercise your rights.',
     body: x => privacyBody(x)
   });
 
-  page('main', { path: '/404', noindex: true, noAds: true, nav: '', title: { en: 'Page not found · NovaFox', fr: 'Page introuvable · NovaFox' }, desc: 'This page does not exist.', body: x => notFound(x, '/') });
+  page({ path: '/404', noindex: true, noAds: true, nav: '', title: { en: 'Page not found · NovaFox', fr: 'Page introuvable · NovaFox' }, desc: 'This page does not exist.', body: x => notFound(x, '/') });
 }
 
 function privacyBody(x) {
@@ -305,7 +357,7 @@ function privacyBody(x) {
   return `<div class="wrap"><article class="prose">
   ${x({ en: 'Privacy policy', fr: 'Politique de confidentialité' }, 'h1')}
   ${x({ en: 'Last updated: ' + UPDATED.en, fr: 'Dernière mise à jour : ' + UPDATED.fr }, 'p', 'class="upd"')}
-  ${x({ en: 'This policy explains what data is used when you visit novafox.fr and play.novafox.fr, play a NovaFox game or use a NovaFox app, and what choices you have.', fr: 'Cette politique explique quelles données sont utilisées quand vous visitez novafox.fr et play.novafox.fr, jouez à un jeu NovaFox ou utilisez une appli NovaFox, et quels choix vous avez.' }, 'p', 'class="intro"')}
+  ${x({ en: 'This policy explains what data is used when you visit novafox.fr or one of its subdomains, play a NovaFox game or use a NovaFox app, and what choices you have.', fr: 'Cette politique explique quelles données sont utilisées quand vous visitez novafox.fr ou l’un de ses sous-domaines, jouez à un jeu NovaFox ou utilisez une appli NovaFox, et quels choix vous avez.' }, 'p', 'class="intro"')}
   ${h({ en: 'Who is responsible', fr: 'Responsable' })}
   ${p({ en: 'NovaFox is an independent studio based in France. For any question about your data, write to <a href="mailto:studio.novafox@gmail.com">studio.novafox@gmail.com</a>.', fr: 'NovaFox est un studio indépendant basé en France. Pour toute question sur vos données, écrivez à <a href="mailto:studio.novafox@gmail.com">studio.novafox@gmail.com</a>.' })}
   ${h({ en: 'Visiting the websites', fr: 'Visite des sites' })}
@@ -325,7 +377,7 @@ function privacyBody(x) {
     { en: 'Opt out of personalised ads from many other companies: <a href="https://www.youronlinechoices.eu" rel="noopener">youronlinechoices.eu</a>', fr: 'Refuser les annonces personnalisées de nombreuses autres sociétés : <a href="https://www.youronlinechoices.eu" rel="noopener">youronlinechoices.eu</a>' }
   ])}
   ${h({ en: 'Games', fr: 'Jeux' })}
-  ${p({ en: 'Games save your progress in your browser storage on your device. Clearing your browser data removes that local progress.', fr: 'Les jeux enregistrent votre progression dans le stockage du navigateur, sur votre appareil. Effacer les données du navigateur supprime cette progression locale.' })}
+  ${p({ en: 'Buzzworks and Emberhelm save your progress in your browser storage, on your device. Clearing your browser data removes that local progress.', fr: 'Buzzworks et Emberhelm enregistrent votre progression dans le stockage du navigateur, sur votre appareil. Effacer les données du navigateur supprime cette progression locale.' })}
   ${li([
     { en: '<b>The Hexline</b> uses a Google sign-in to keep your progress on our server, run leaderboards and events, and check ranked runs. It stores your account id, the display name you choose, your progress, scores and any messages you post in the game. It does not store your email address in its game tables. The server runs on Supabase, hosted in the European Union.', fr: '<b>The Hexline</b> utilise une connexion Google pour garder votre progression sur notre serveur, gérer classements et événements, et vérifier les parties classées. Il enregistre l’identifiant de votre compte, le nom que vous choisissez, votre progression, vos scores et les messages que vous publiez dans le jeu. Il n’enregistre pas votre adresse e-mail dans ses tables de jeu. Le serveur tourne sur Supabase, hébergé dans l’Union européenne.' },
     { en: '<b>Buzzworks</b> works without an account. If you choose to sign in with Google, your save, display name and league scores are stored with Google Firebase so you can play on several devices and join weekly leagues.', fr: '<b>Buzzworks</b> fonctionne sans compte. Si vous choisissez de vous connecter avec Google, votre sauvegarde, votre nom et vos scores de ligue sont enregistrés chez Google Firebase pour jouer sur plusieurs appareils et participer aux ligues de la semaine.' },
@@ -333,7 +385,7 @@ function privacyBody(x) {
   ])}
   ${p({ en: 'Display names and scores appear publicly on leaderboards. Online game data is kept while your account is in use and deleted when you ask for it.', fr: 'Les noms et scores apparaissent publiquement dans les classements. Les données des jeux en ligne sont conservées tant que votre compte est utilisé et supprimées sur demande.' })}
   ${h({ en: 'Apps', fr: 'Applis' })}
-  ${p({ en: 'Planizo runs in your browser and saves plans as files on your computer. MouseFence, ScreenCycle, SwitchDeck, WiseKiosk and TaskWeb run on your own device. None of them send your files or settings to NovaFox.', fr: 'Planizo tourne dans votre navigateur et enregistre les plans en fichiers sur votre ordinateur. MouseFence, ScreenCycle, SwitchDeck, WiseKiosk et TaskWeb tournent sur votre propre appareil. Aucune ne transmet vos fichiers ou réglages à NovaFox.' })}
+  ${p({ en: 'Planizo runs in your browser and saves plans as files on your device. MouseFence, ScreenCycle, SwitchDeck, WiseKiosk and TaskWeb run on your own device. None of them send your files or settings to NovaFox.', fr: 'Planizo tourne dans votre navigateur et enregistre les plans en fichiers sur votre appareil. MouseFence, ScreenCycle, SwitchDeck, WiseKiosk et TaskWeb tournent sur votre propre appareil. Aucune ne transmet vos fichiers ou réglages à NovaFox.' })}
   ${h({ en: 'Children', fr: 'Enfants' })}
   ${p({ en: 'The games are made for a general audience. If you are under 15, please ask a parent before signing in to an online game.', fr: 'Les jeux s’adressent à tous les publics. Si vous avez moins de 15 ans, demandez à un parent avant de vous connecter à un jeu en ligne.' })}
   ${h({ en: 'Your rights', fr: 'Vos droits' })}
@@ -348,62 +400,49 @@ function notFound(x, home) {
 }
 
 
-function buildPlay() {
-  page('play', {
-    path: '/', nav: 'games', title: { en: 'NovaFox Play · Free browser games', fr: 'NovaFox Play · Jeux gratuits dans le navigateur' },
-    desc: 'Free games by NovaFox that run in your browser on phone and PC: The Hexline tower defence, Buzzworks idle game and Emberhelm survival action.',
-    ld: { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: games.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: `${HOST.play}/${g.id}/`, name: g.name })) },
-    body: x => `<div class="wrap">
-  <section class="phero">${x({ en: 'Free games, right in <span>your browser</span>', fr: 'Des jeux gratuits, directement <span>dans le navigateur</span>' }, 'h1')}${x({ en: 'No download and no install. Play on your phone or your PC, in English or French.', fr: 'Sans téléchargement ni installation. Jouez sur téléphone ou PC, en anglais ou en français.' }, 'p')}</section>
-  <section class="games" aria-label="Games">${games.map(g => cardGame(x, g)).join('')}</section>
-  <section class="block why">
-    <div class="panel"><span class="ic">${ic('bolt')}</span>${x({ en: 'Starts in seconds', fr: 'Démarre en quelques secondes' }, 'h3')}${x({ en: 'Open the link and play. Nothing to download, nothing to install.', fr: 'Ouvrez le lien et jouez. Rien à télécharger, rien à installer.' }, 'p')}</div>
-    <div class="panel"><span class="ic">${ic('save')}</span>${x({ en: 'Keeps your progress', fr: 'Garde votre progression' }, 'h3')}${x({ en: 'Your progress is saved, so you can stop any time and pick up where you left off.', fr: 'Votre progression est enregistrée : arrêtez quand vous voulez et reprenez là où vous en étiez.' }, 'p')}</div>
-    <div class="panel"><span class="ic">${ic('devices')}</span>${x({ en: 'Phone and PC', fr: 'Téléphone et PC' }, 'h3')}${x({ en: 'Made for touch screens, mouse and keyboard alike.', fr: 'Pensés aussi bien pour le tactile que pour la souris et le clavier.' }, 'p')}</div>
-  </section>
-  <section class="block"><div class="panel" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap"><div>${x({ en: 'Looking for apps?', fr: 'Vous cherchez des applis ?' }, 'h3')}${x({ en: 'NovaFox also makes free tools for Windows, Android, Chrome and the web.', fr: 'NovaFox crée aussi des outils gratuits pour Windows, Android, Chrome et le web.' }, 'p')}</div><a class="btn btn-ghost" href="${HOST.main}/apps/">${ic('apps')}${x({ en: 'See the apps', fr: 'Voir les applis' })}</a></div></section>
-</div>`
-  });
-
-  for (const g of games) {
-    const others = games.filter(o => o.id !== g.id);
-    page('play', {
-      path: `/${g.id}/`, nav: 'games', title: { en: `${g.name} · ${g.kind.en} · NovaFox Play`, fr: `${g.name} · ${g.kind.fr} · NovaFox Play` }, image: g.shots[0],
-      desc: `${g.name}, a free ${g.kind.en.toLowerCase()} in your browser. ${g.short.en}`,
-      ld: { '@context': 'https://schema.org', '@type': 'VideoGame', name: g.name, description: g.short.en, url: `${HOST.play}/${g.id}/`, gamePlatform: ['Web browser'], applicationCategory: 'Game', inLanguage: ['en', 'fr'], offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: { '@type': 'Organization', name: 'NovaFox', url: HOST.main } },
-      body: x => `<div class="wrap">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">${x({ en: 'Games', fr: 'Jeux' })}</a>${ic('next')}<span>${esc(g.name)}</span></nav>
-  <div class="dhero"><img src="/assets/media/${g.icon}" alt="" width="88" height="88"><div class="t"><h1>${esc(g.name)}</h1>${x(g.short, 'p')}<div class="tags">${g.tags.map(t => x(t, 'span', `class="tag${t.teal ? ' teal' : ''}"`)).join('')}</div></div><div class="cta"><a class="btn btn-primary" href="${g.url}">${ic('play')}${x(K.play)}</a></div></div>
-  ${gallery(g)}
-  <div class="detail"><div class="body">${detailBody(x, g, true)}</div>${facts(x, g, ['platform', 'lang', 'price', 'account'], `<a class="btn btn-primary" href="${g.url}">${ic('play')}${x(K.play)}</a><a class="btn btn-ghost" href="/">${ic('games')}${x({ en: 'All games', fr: 'Tous les jeux' })}</a>`)}</div>
-  <section class="block"><div class="shead">${x({ en: 'More games', fr: 'Autres jeux' }, 'h2')}</div><div class="games">${others.map(o => cardGame(x, o)).join('')}</div></section>
-</div>`
-    });
-  }
-  page('play', { path: '/404', noindex: true, noAds: true, nav: '', title: { en: 'Page not found · NovaFox Play', fr: 'Page introuvable · NovaFox Play' }, desc: 'This page does not exist.', body: x => notFound(x, '/') });
+function redirects() {
+  clean(PLAY);
+  const stub = to => `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NovaFox games</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${to}">
+<meta http-equiv="refresh" content="0; url=${to}">
+<script>location.replace(${JSON.stringify(to)});</script>
+</head>
+<body><p>The games moved to <a href="${to}">${to}</a>.</p></body>
+</html>
+`;
+  write('index.html', stub(`${HOST}/games/`), PLAY);
+  for (const g of games) write(path.join(g.id, 'index.html'), stub(`${HOST}/games/${g.id}/`), PLAY);
+  for (const p of ['about', 'contact', 'privacy', 'apps']) write(path.join(p, 'index.html'), stub(`${HOST}/${p}/`), PLAY);
+  write('404.html', stub(`${HOST}/games/`), PLAY);
+  write('robots.txt', 'User-agent: *\nAllow: /\n', PLAY);
+  write('.nojekyll', '', PLAY);
+  write('CNAME', 'play.novafox.fr\n', PLAY);
 }
 
-clean(OUT.main);
-clean(OUT.play);
-buildMain();
-buildPlay();
-const gameMedia = new Set(['nova.svg', ...games.flatMap(g => [g.icon, ...g.shots])]);
-const mainMedia = new Set(['nova.svg', ...shownApps.flatMap(a => [a.icon, ...a.shots]), ...games.flatMap(g => [g.icon, g.shots[1] || g.shots[0]])]);
-for (const s of ['main', 'play']) {
-  copy(s, 'fonts', 'assets/fonts');
-  fs.copyFileSync(path.join(SRC, 'style.css'), path.join(OUT[s], 'assets/style.css'));
-  fs.copyFileSync(path.join(SRC, 'site.js'), path.join(OUT[s], 'assets/site.js'));
-  copy(s, 'media', 'assets/media', f => (s === 'main' ? mainMedia : gameMedia).has(f));
-  write(s, 'robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${HOST[s]}/sitemap.xml\n`);
-  write(s, 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${SITEMAP[s].map(u => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
-  write(s, '.nojekyll', '');
+clean(OUT);
+build();
+redirects();
+const media = new Set(['nova.svg', ...shownApps.flatMap(a => [a.icon, ...a.shots]), ...games.flatMap(g => [g.icon, ...g.shots, ...(g.video ? [g.video, g.id + '-poster.jpg'] : [])])]);
+for (const m of media) if (!fs.existsSync(path.join(SRC, 'media', m))) throw new Error('missing media ' + m);
+copy('fonts', 'assets/fonts');
+fs.copyFileSync(path.join(SRC, 'style.css'), path.join(OUT, 'assets/style.css'));
+fs.copyFileSync(path.join(SRC, 'site.js'), path.join(OUT, 'assets/site.js'));
+copy('media', 'assets/media', f => media.has(f));
+fs.copyFileSync(path.join(SRC, 'ads.txt'), path.join(OUT, 'ads.txt'));
+write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${HOST}/sitemap.xml\n`);
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${SITEMAP.map(u => `  <url><loc>${u}</loc><lastmod>2026-12-05</lastmod></url>`).join('\n')}\n</urlset>\n`);
+write('.nojekyll', '');
+const need = new Set();
+const walk = d => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (f === '.git') continue; if (fs.statSync(p).isDirectory()) walk(p); else if (f.endsWith('.html')) for (const m of fs.readFileSync(p, 'utf8').matchAll(/(?:src|href|poster)="(\/[^"?#]*)/g)) need.add(m[1]); } };
+walk(OUT);
+for (const a of need) {
+  const f = path.join(OUT, a);
+  if (!fs.existsSync(f) || (fs.statSync(f).isDirectory() && !fs.existsSync(path.join(f, 'index.html')))) throw new Error('missing ' + a);
 }
-fs.copyFileSync(path.join(SRC, 'ads.txt'), path.join(OUT.main, 'ads.txt'));
-write('play', 'CNAME', 'play.novafox.fr\n');
-for (const s of ['main', 'play']) {
-  const need = new Set();
-  const walk = d => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (f === '.git') continue; if (fs.statSync(p).isDirectory()) walk(p); else if (f.endsWith('.html')) for (const m of fs.readFileSync(p, 'utf8').matchAll(/(?:src|href)="(\/assets\/[^"?]+)/g)) need.add(m[1]); } };
-  walk(OUT[s]);
-  for (const a of need) if (!fs.existsSync(path.join(OUT[s], a))) throw new Error(`${s}: missing ${a}`);
-}
-console.log('built', Object.fromEntries(Object.entries(SITEMAP).map(([k, v]) => [k, v.length])));
+console.log('built', SITEMAP.length, 'pages,', media.size, 'media files');
+

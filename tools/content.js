@@ -1,27 +1,30 @@
-const tagsWeb = (extra) => [{ en: 'Free', fr: 'Gratuit' }, { en: 'Browser', fr: 'Navigateur', teal: 1 }].concat(extra || []);
-
 const apps = [
   {
-    id: 'planizo', name: 'Planizo', icon: 'planizo.svg', shots: ['planizo-1.png'],
-    kind: { en: 'Web app for site plans', fr: 'Appli web de plans de site' },
+    id: 'planizo', name: 'Planizo', icon: 'planizo.svg', shots: ['planizo-1.jpg', 'planizo-2.jpg', 'planizo-3.jpg'],
+    kind: { en: 'Web app for site plans', fr: 'Appli web pour plans de site' },
+    platform: 'web', langs: 'EN / FR',
     short: { en: 'Draw a site plan, then place Wi-Fi antennas, printers or any equipment on top, each on its own layer.', fr: 'Dessinez un plan de site, puis placez antennes Wi-Fi, imprimantes ou tout autre équipement, chacun sur son calque.' },
     about: [
       { en: 'Planizo is a plan editor for offices, warehouses and industrial sites. Start from an empty grid or a picture of your building, draw the walls and rooms, then add the equipment you need to keep track of.', fr: 'Planizo est un éditeur de plans pour bureaux, entrepôts et sites industriels. Partez d’une grille vide ou d’une image de votre bâtiment, dessinez les murs et les pièces, puis ajoutez les équipements à suivre.' },
-      { en: 'Each kind of equipment lives on its own layer, so you can show only the Wi-Fi antennas, only the printers or everything at once. Plans are saved as files on your computer and are never sent to a server.', fr: 'Chaque type d’équipement a son propre calque : affichez seulement les antennes Wi-Fi, seulement les imprimantes, ou tout à la fois. Les plans sont enregistrés en fichiers sur votre ordinateur et ne partent jamais sur un serveur.' }
+      { en: 'Each kind of equipment lives on its own layer, so you can show only the Wi-Fi antennas, only the printers or everything at once.', fr: 'Chaque type d’équipement a son propre calque : affichez seulement les antennes Wi-Fi, seulement les imprimantes, ou tout à la fois.' }
     ],
     features: [
       { en: '<b>Layers.</b> One layer per kind of equipment, each one can be shown, hidden or locked.', fr: '<b>Calques.</b> Un calque par type d’équipement, que l’on peut afficher, masquer ou verrouiller.' },
-      { en: '<b>Your files stay with you.</b> Plans are saved as files on your computer, nothing goes online.', fr: '<b>Vos fichiers restent chez vous.</b> Les plans sont des fichiers sur votre ordinateur, rien ne part en ligne.' },
+      { en: '<b>Stays on your device.</b> Plans are saved as files on your device, nothing goes online.', fr: '<b>Reste sur votre appareil.</b> Les plans sont des fichiers sur votre appareil, rien ne part en ligne.' },
       { en: '<b>Nothing to install.</b> Open it in your browser and start drawing.', fr: '<b>Rien à installer.</b> Ouvrez-le dans le navigateur et commencez à dessiner.' }
     ],
-    facts: { platform: { en: 'Browser', fr: 'Navigateur' }, lang: 'EN / FR', price: { en: 'Free', fr: 'Gratuit' }, data: { en: 'Stays on your computer', fr: 'Reste sur votre ordinateur' } },
+    steps: [
+      { en: 'Open <b>planizo.novafox.fr</b> in any web browser.', fr: 'Ouvrez <b>planizo.novafox.fr</b> dans n’importe quel navigateur.' },
+      { en: 'Start a new plan from a blank sheet or a picture of your building.', fr: 'Créez un plan à partir d’une feuille vierge ou d’une image de votre bâtiment.' },
+      { en: 'Draw the rooms, add equipment on its own layer, then save the plan as a file.', fr: 'Dessinez les pièces, ajoutez les équipements sur leur calque, puis enregistrez le plan en fichier.' }
+    ],
     primary: { url: 'https://planizo.novafox.fr', label: { en: 'Open Planizo', fr: 'Ouvrir Planizo' }, icon: 'open' },
-    source: 'https://github.com/LukaLaurent/Planizo',
-    tags: tagsWeb([{ en: 'EN / FR', fr: 'EN / FR', teal: 1 }])
+    source: 'https://github.com/LukaLaurent/Planizo'
   },
   {
-    id: 'mousefence', name: 'MouseFence', icon: 'mousefence.svg', shots: ['mousefence-1.svg'],
-    kind: { en: 'Windows app', fr: 'Appli Windows' },
+    id: 'mousefence', name: 'MouseFence', icon: 'mousefence.svg', shots: ['mousefence-1.jpg', 'mousefence-2.jpg'],
+    kind: { en: 'Windows app for multiple screens', fr: 'Appli Windows pour plusieurs écrans' },
+    platform: 'windows', langs: 'EN / FR',
     short: { en: 'Keeps your mouse on one screen. Press a shortcut to lock it, press it again to free it.', fr: 'Garde la souris sur un seul écran. Un raccourci pour la bloquer, un autre appui pour la libérer.' },
     about: [
       { en: 'With two or more screens, it is easy to lose the mouse on the wrong one, or to slip off the edge of a game or a full screen app. MouseFence fixes that with one shortcut.', fr: 'Avec deux écrans ou plus, on perd vite la souris sur le mauvais écran, ou elle glisse hors d’un jeu ou d’une appli en plein écran. MouseFence règle ça avec un seul raccourci.' },
@@ -30,21 +33,20 @@ const apps = [
     features: [
       { en: '<b>Your shortcut.</b> Ctrl + Alt + L by default, change it to anything you like.', fr: '<b>Votre raccourci.</b> Ctrl + Alt + L par défaut, à changer comme vous voulez.' },
       { en: '<b>Stays locked.</b> The lock survives screen changes and apps that try to release it.', fr: '<b>Reste bloquée.</b> Le blocage tient malgré les changements d’écran et les applis qui essaient de le lever.' },
-      { en: '<b>Light and dark.</b> English or French, light, dark or system theme.', fr: '<b>Clair et sombre.</b> Anglais ou français, thème clair, sombre ou système.' }
+      { en: '<b>English or French.</b> Light, dark or system theme.', fr: '<b>Anglais ou français.</b> Thème clair, sombre ou système.' }
     ],
     steps: [
       { en: 'Download the zip from GitHub and extract it anywhere.', fr: 'Téléchargez le zip depuis GitHub et extrayez-le où vous voulez.' },
       { en: 'Double-click <b>MouseFence.cmd</b>. The app starts in the system tray.', fr: 'Double-cliquez sur <b>MouseFence.cmd</b>. L’appli démarre dans la zone de notification.' },
       { en: 'Press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>L</kbd> to lock or free the mouse.', fr: 'Appuyez sur <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>L</kbd> pour bloquer ou libérer la souris.' }
     ],
-    facts: { platform: { en: 'Windows 11', fr: 'Windows 11' }, lang: 'EN / FR', price: { en: 'Free, open source', fr: 'Gratuit, open source' }, data: { en: 'Stays on your PC', fr: 'Reste sur votre PC' } },
     primary: { url: 'https://github.com/LukaLaurent/MouseFence/archive/refs/heads/main.zip', label: { en: 'Download', fr: 'Télécharger' }, icon: 'download' },
     source: 'https://github.com/LukaLaurent/MouseFence',
-    tags: [{ en: 'Free', fr: 'Gratuit' }, { en: 'Windows 11', fr: 'Windows 11', teal: 1 }, { en: 'EN / FR', fr: 'EN / FR', teal: 1 }]
   },
   {
-    id: 'screencycle', name: 'ScreenCycle', icon: 'screencycle.svg', shots: ['screencycle-1.svg', 'screencycle-2.svg'],
-    kind: { en: 'Windows app', fr: 'Appli Windows' },
+    id: 'screencycle', name: 'ScreenCycle', icon: 'screencycle.svg', shots: ['screencycle-1.jpg', 'screencycle-2.jpg'],
+    kind: { en: 'Windows app for display screens', fr: 'Appli Windows pour écrans d’affichage' },
+    platform: 'windows', langs: 'EN',
     short: { en: 'Turns a Windows PC into a display screen. Websites, documents and apps take turns, each for the time you choose.', fr: 'Transforme un PC Windows en écran d’affichage. Sites, documents et applis passent à tour de rôle, chacun le temps choisi.' },
     about: [
       { en: 'ScreenCycle is made for waiting rooms, receptions, workshops and any screen that should show information on its own. Build a list of websites, documents, apps and open windows, choose how long each one stays, and let it run.', fr: 'ScreenCycle est fait pour les salles d’attente, les accueils, les ateliers et tout écran qui doit afficher des informations tout seul. Créez une liste de sites, documents, applis et fenêtres, choisissez la durée de chacun, et laissez tourner.' },
@@ -56,18 +58,17 @@ const apps = [
       { en: '<b>Runs by itself.</b> Optional start with Windows, controls in the system tray.', fr: '<b>Tourne tout seul.</b> Démarrage avec Windows en option, commandes dans la zone de notification.' }
     ],
     steps: [
-      { en: 'Download the zip from GitHub and extract it.', fr: 'Téléchargez le zip depuis GitHub et extrayez-le.' },
+      { en: 'Download the zip from GitHub and extract it anywhere.', fr: 'Téléchargez le zip depuis GitHub et extrayez-le où vous voulez.' },
       { en: 'Double-click <b>ScreenCycle.cmd</b> and add the items you want to show.', fr: 'Double-cliquez sur <b>ScreenCycle.cmd</b> et ajoutez les éléments à afficher.' },
       { en: 'Press start. ScreenCycle shows each item in turn.', fr: 'Lancez. ScreenCycle affiche chaque élément à tour de rôle.' }
     ],
-    facts: { platform: { en: 'Windows 11', fr: 'Windows 11' }, lang: 'EN', price: { en: 'Free, open source', fr: 'Gratuit, open source' }, data: { en: 'Stays on your PC', fr: 'Reste sur votre PC' } },
     primary: { url: 'https://github.com/LukaLaurent/ScreenCycle/archive/refs/heads/main.zip', label: { en: 'Download', fr: 'Télécharger' }, icon: 'download' },
     source: 'https://github.com/LukaLaurent/ScreenCycle',
-    tags: [{ en: 'Free', fr: 'Gratuit' }, { en: 'Windows 11', fr: 'Windows 11', teal: 1 }, { en: 'EN', fr: 'EN', teal: 1 }]
   },
   {
     id: 'switchdeck', name: 'SwitchDeck', icon: 'switchdeck.svg', shots: ['switchdeck-1.jpg', 'switchdeck-2.jpg', 'switchdeck-3.jpg', 'switchdeck-4.jpg'],
     kind: { en: 'Windows app for Cisco switches', fr: 'Appli Windows pour switchs Cisco' },
+    platform: 'windows', langs: 'EN / FR',
     short: { en: 'Connects to Cisco switches over SSH or the serial console and pushes saved port templates in a few clicks.', fr: 'Se connecte aux switchs Cisco en SSH ou par la console série et déploie des modèles de port en quelques clics.' },
     about: [
       { en: 'SwitchDeck is for network technicians who configure the same kind of port again and again. Save a template once, pick the ports on a picture of the switch, and SwitchDeck types the commands for you.', fr: 'SwitchDeck s’adresse aux techniciens réseau qui configurent souvent les mêmes types de ports. Enregistrez un modèle une fois, choisissez les ports sur une image du switch, et SwitchDeck tape les commandes à votre place.' },
@@ -80,18 +81,17 @@ const apps = [
       { en: '<b>Lab switches.</b> Practise safely before touching a real switch.', fr: '<b>Switchs de test.</b> Entraînez-vous sans risque avant de toucher un vrai switch.' }
     ],
     steps: [
-      { en: 'Download the zip from GitHub, extract it and double-click <b>SwitchDeck.cmd</b>.', fr: 'Téléchargez le zip depuis GitHub, extrayez-le et double-cliquez sur <b>SwitchDeck.cmd</b>.' },
-      { en: 'Add a switch with its address and login, or start with a lab switch.', fr: 'Ajoutez un switch avec son adresse et ses identifiants, ou commencez avec un switch de test.' },
+      { en: 'Download the zip from GitHub and extract it anywhere.', fr: 'Téléchargez le zip depuis GitHub et extrayez-le où vous voulez.' },
+      { en: 'Double-click <b>SwitchDeck.cmd</b>, then add a switch with its address and login, or start with a lab switch.', fr: 'Double-cliquez sur <b>SwitchDeck.cmd</b>, puis ajoutez un switch avec son adresse et ses identifiants, ou commencez avec un switch de test.' },
       { en: 'Open Deploy, choose a template, click the ports and send.', fr: 'Ouvrez Déployer, choisissez un modèle, cliquez sur les ports et envoyez.' }
     ],
-    facts: { platform: { en: 'Windows 11', fr: 'Windows 11' }, lang: 'EN / FR', price: { en: 'Free, open source', fr: 'Gratuit, open source' }, data: { en: 'Stays on your PC', fr: 'Reste sur votre PC' } },
     primary: { url: 'https://github.com/LukaLaurent/SwitchDeck/archive/refs/heads/main.zip', label: { en: 'Download', fr: 'Télécharger' }, icon: 'download' },
     source: 'https://github.com/LukaLaurent/SwitchDeck',
-    tags: [{ en: 'Free', fr: 'Gratuit' }, { en: 'Windows 11', fr: 'Windows 11', teal: 1 }, { en: 'Cisco', fr: 'Cisco', teal: 1 }]
   },
   {
     id: 'wisekiosk', name: 'WiseKiosk', icon: 'wisekiosk.png', shots: ['wisekiosk-1.jpg'],
-    kind: { en: 'Android app', fr: 'Appli Android' },
+    kind: { en: 'Android app for kiosks', fr: 'Appli Android pour kiosques' },
+    platform: 'android', langs: 'EN',
     short: { en: 'Turns an Android phone or tablet into a locked kiosk that shows one webpage, fullscreen and nothing else.', fr: 'Transforme un téléphone ou une tablette Android en kiosque verrouillé qui affiche une seule page web, en plein écran.' },
     about: [
       { en: 'WiseKiosk is for shop counters, meeting rooms, menus and info points. Choose a webpage and the device shows it fullscreen, without the usual Android buttons and notifications getting in the way.', fr: 'WiseKiosk est fait pour les comptoirs, les salles de réunion, les menus et les points d’information. Choisissez une page web et l’appareil l’affiche en plein écran, sans les boutons et notifications Android habituels.' },
@@ -102,14 +102,18 @@ const apps = [
       { en: '<b>Settings password.</b> Visitors cannot leave the kiosk.', fr: '<b>Mot de passe des réglages.</b> Les visiteurs ne peuvent pas quitter le kiosque.' },
       { en: '<b>Start on boot.</b> The kiosk comes back after a restart.', fr: '<b>Démarrage automatique.</b> Le kiosque revient après un redémarrage.' }
     ],
-    facts: { platform: { en: 'Android', fr: 'Android' }, lang: 'EN', price: { en: 'Free', fr: 'Gratuit' }, data: { en: 'Stays on your device', fr: 'Reste sur votre appareil' } },
+    steps: [
+      { en: 'Open the download page on your Android device and download <b>WiseKiosk.apk</b>.', fr: 'Ouvrez la page de téléchargement sur votre appareil Android et téléchargez <b>WiseKiosk.apk</b>.' },
+      { en: 'Open the file and allow the install when Android asks.', fr: 'Ouvrez le fichier et autorisez l’installation quand Android le demande.' },
+      { en: 'Open WiseKiosk, choose the page to show and set a settings password.', fr: 'Ouvrez WiseKiosk, choisissez la page à afficher et définissez un mot de passe pour les réglages.' }
+    ],
     primary: { url: 'https://lukalaurent.github.io/WiseKiosk/', label: { en: 'Download', fr: 'Télécharger' }, icon: 'download' },
     source: 'https://github.com/LukaLaurent/WiseKiosk',
-    tags: [{ en: 'Free', fr: 'Gratuit' }, { en: 'Android', fr: 'Android', teal: 1 }, { en: 'Kiosk', fr: 'Kiosque', teal: 1 }]
   },
   {
     id: 'taskweb', name: 'TaskWeb', icon: 'taskweb.png', shots: ['taskweb-1.jpg'],
-    kind: { en: 'Chrome extension', fr: 'Extension Chrome' },
+    kind: { en: 'Chrome extension for web automation', fr: 'Extension Chrome pour automatiser le web' },
+    platform: 'chrome', langs: 'EN',
     short: { en: 'Automates clicks, waits and simple conditions on any webpage with small scripts you build by pointing.', fr: 'Automatise clics, attentes et conditions simples sur une page web avec de petits scripts créés en pointant.' },
     about: [
       { en: 'TaskWeb takes care of the repetitive things you do on websites. Build a short script step by step: click this button, wait until that text appears, fill this field, repeat.', fr: 'TaskWeb s’occupe des tâches répétitives que vous faites sur les sites. Créez un petit script étape par étape : cliquer sur ce bouton, attendre que ce texte apparaisse, remplir ce champ, recommencer.' },
@@ -120,28 +124,31 @@ const apps = [
       { en: '<b>Waits and conditions.</b> Wait for an element, a text or a delay before the next step.', fr: '<b>Attentes et conditions.</b> Attendez un élément, un texte ou un délai avant l’étape suivante.' },
       { en: '<b>Script library.</b> Save, rename and run your scripts in one click.', fr: '<b>Bibliothèque de scripts.</b> Enregistrez, renommez et lancez vos scripts en un clic.' }
     ],
-    facts: { platform: { en: 'Chrome', fr: 'Chrome' }, lang: 'EN', price: { en: 'Free, open source', fr: 'Gratuit, open source' }, data: { en: 'Stays in your browser', fr: 'Reste dans votre navigateur' } },
+    steps: [
+      { en: 'Download the zip from GitHub and extract it anywhere.', fr: 'Téléchargez le zip depuis GitHub et extrayez-le où vous voulez.' },
+      { en: 'In Chrome, open <b>chrome://extensions</b>, turn on Developer mode, click <b>Load unpacked</b> and pick the extracted folder.', fr: 'Dans Chrome, ouvrez <b>chrome://extensions</b>, activez le mode développeur, cliquez sur <b>Charger l’extension non empaquetée</b> et choisissez le dossier extrait.' },
+      { en: 'Click the TaskWeb icon, build your script step by step and run it.', fr: 'Cliquez sur l’icône TaskWeb, créez votre script étape par étape et lancez-le.' }
+    ],
     primary: { url: 'https://github.com/LukaLaurent/TaskWeb/archive/refs/heads/main.zip', label: { en: 'Download', fr: 'Télécharger' }, icon: 'download' },
     source: 'https://github.com/LukaLaurent/TaskWeb',
-    tags: [{ en: 'Free', fr: 'Gratuit' }, { en: 'Chrome', fr: 'Chrome', teal: 1 }, { en: 'Automation', fr: 'Automatisation', teal: 1 }]
   },
   {
     id: 'veyra', hidden: true, name: 'Veyra', icon: 'veyra.svg', shots: ['veyra-1.jpg', 'veyra-2.jpg', 'veyra-3.jpg'],
     kind: { en: 'OSINT toolkit', fr: 'Boîte à outils OSINT' },
+    platform: 'windows', langs: 'EN',
     short: { en: 'A self-hosted OSINT toolkit that runs on your own computer and opens in your browser.', fr: 'Une boîte à outils OSINT qui tourne sur votre ordinateur et s’ouvre dans le navigateur.' },
     about: [{ en: 'Username, email and phone lookups, certificate, DNS and IP tools. For your own accounts and authorized research.', fr: 'Recherche de pseudo, e-mail et téléphone, outils certificats, DNS et IP. Pour vos propres comptes et des recherches autorisées.' }],
     features: [],
-    facts: { platform: { en: 'Windows / macOS / Linux', fr: 'Windows / macOS / Linux' }, lang: 'EN', price: { en: 'Free, open source', fr: 'Gratuit, open source' }, data: { en: 'Stays on your computer', fr: 'Reste sur votre ordinateur' } },
     primary: { url: 'https://github.com/LukaLaurent/Veyra/archive/refs/heads/main.zip', label: { en: 'Download', fr: 'Télécharger' }, icon: 'download' },
     source: 'https://github.com/LukaLaurent/Veyra',
-    tags: [{ en: 'Free', fr: 'Gratuit' }, { en: 'Python', fr: 'Python', teal: 1 }]
   }
 ];
 
 const games = [
   {
-    id: 'hexline', name: 'The Hexline', icon: 'hexline.svg', url: 'https://hexline.novafox.fr', shots: ['hexline-1.jpg', 'hexline-2.jpg', 'hexline-3.jpg', 'hexline-4.jpg'],
-    kind: { en: 'Neon tower defence', fr: 'Tower defense néon' },
+    id: 'hexline', name: 'The Hexline', icon: 'hexline.svg', url: 'https://hexline.novafox.fr', shots: ['hexline-1.jpg', 'hexline-2.jpg', 'hexline-3.jpg'],
+    kind: { en: 'Tower defence game', fr: 'Jeu de tower defense' },
+    genre: { en: 'Strategy', fr: 'Stratégie' }, account: { en: 'Google sign-in required', fr: 'Connexion Google obligatoire' }, saves: { en: 'Online, on our server', fr: 'En ligne, sur notre serveur' }, video: 'hexline.webm',
     short: { en: 'Hold the line sector after sector, grow a huge research tree and climb the daily and weekly leaderboards.', fr: 'Tenez la ligne secteur après secteur, développez un immense arbre de recherche et grimpez dans les classements du jour et de la semaine.' },
     about: [
       { en: 'The Hexline is a top-down tower defence with a clean neon look. Enemies follow the road toward your core, and you stop them by building towers on the tiles beside it. Every level has its own main enemy and a boss every ten waves.', fr: 'The Hexline est un tower defense vu de dessus au style néon épuré. Les ennemis suivent la route vers votre noyau, et vous les arrêtez en construisant des tours sur les cases autour. Chaque niveau a son ennemi principal et un boss toutes les dix vagues.' },
@@ -164,12 +171,11 @@ const games = [
       [{ en: 'Drag or scroll', fr: 'Glisser ou molette' }, { en: 'Move and zoom the map', fr: 'Déplacer et zoomer la carte' }],
       ['<kbd>P</kbd>', { en: 'Pause', fr: 'Pause' }]
     ],
-    facts: { platform: { en: 'Browser, phone and PC', fr: 'Navigateur, téléphone et PC' }, lang: 'EN / FR', price: { en: 'Free', fr: 'Gratuit' }, account: { en: 'Google sign-in', fr: 'Connexion Google' } },
-    tags: [{ en: 'Strategy', fr: 'Stratégie' }, { en: 'Free', fr: 'Gratuit' }, { en: 'Online', fr: 'En ligne', teal: 1 }, { en: 'EN / FR', fr: 'EN / FR', teal: 1 }]
   },
   {
     id: 'buzzworks', name: 'Buzzworks', icon: 'buzzworks.svg', url: 'https://buzzworks.novafox.fr', shots: ['buzzworks-1.jpg', 'buzzworks-2.jpg', 'buzzworks-3.jpg', 'buzzworks-4.jpg'],
-    kind: { en: 'Cozy idle game', fr: 'Jeu idle douillet' },
+    kind: { en: 'Idle game', fr: 'Jeu idle' },
+    genre: { en: 'Idle', fr: 'Idle' }, account: { en: 'Google sign-in optional', fr: 'Connexion Google facultative' }, saves: { en: 'On your device, online if signed in', fr: 'Sur votre appareil, en ligne si connecté' }, video: 'buzzworks.webm',
     short: { en: 'Build a honey empire, hatch a bee collection, climb weekly leagues and open new worlds.', fr: 'Bâtissez un empire du miel, faites éclore une collection d’abeilles, grimpez dans les ligues et ouvrez de nouveaux mondes.' },
     about: [
       { en: 'Buzzworks is a relaxing honey tycoon. Your bees collect nectar and turn it into honey even while you are away. Spend that honey on new buildings and upgrades, and watch the hive grow from a single box into a buzzing city.', fr: 'Buzzworks est un jeu de gestion de miel relaxant. Vos abeilles récoltent le nectar et le transforment en miel, même quand vous n’êtes pas là. Dépensez ce miel en bâtiments et améliorations, et regardez la ruche passer d’une simple boîte à une ville bourdonnante.' },
@@ -190,12 +196,11 @@ const games = [
     controls: [
       [{ en: 'Tap or click', fr: 'Toucher ou cliquer' }, { en: 'Collect, buy and open menus', fr: 'Récolter, acheter et ouvrir les menus' }]
     ],
-    facts: { platform: { en: 'Browser, phone and PC', fr: 'Navigateur, téléphone et PC' }, lang: 'EN / FR', price: { en: 'Free', fr: 'Gratuit' }, account: { en: 'Optional Google sign-in', fr: 'Connexion Google facultative' } },
-    tags: [{ en: 'Idle', fr: 'Idle' }, { en: 'Free', fr: 'Gratuit' }, { en: 'Casual', fr: 'Détente', teal: 1 }, { en: 'EN / FR', fr: 'EN / FR', teal: 1 }]
   },
   {
     id: 'emberhelm', name: 'Emberhelm', icon: 'emberhelm.svg', url: 'https://emberhelm.novafox.fr', shots: ['emberhelm-1.jpg', 'emberhelm-2.jpg', 'emberhelm-3.jpg', 'emberhelm-4.jpg'],
     kind: { en: 'Survival action game', fr: 'Jeu d’action et de survie' },
+    genre: { en: 'Action', fr: 'Action' }, account: { en: 'Not needed', fr: 'Aucun compte' }, saves: { en: 'On your device', fr: 'Sur votre appareil' }, video: 'emberhelm.webm',
     short: { en: 'An empty suit of armour kept alive by its last flame. Survive the night, beat its guardian and rebuild yourself piece by piece.', fr: 'Une armure vide gardée en vie par sa dernière flamme. Survivez à la nuit, battez son gardien et reconstruisez-vous pièce par pièce.' },
     about: [
       { en: 'Emberhelm is a top-down survival game with a dark fantasy mood. Each stage is one long night: hold out against waves of creatures until dawn, then face the guardian that rules the area.', fr: 'Emberhelm est un jeu de survie vu de dessus à l’ambiance dark fantasy. Chaque étape est une longue nuit : tenez face aux vagues de créatures jusqu’à l’aube, puis affrontez le gardien des lieux.' },
@@ -219,8 +224,6 @@ const games = [
       ['<kbd>Space</kbd>', { en: 'Dash', fr: 'Esquive' }],
       ['<kbd>Esc</kbd>', { en: 'Pause', fr: 'Pause' }]
     ],
-    facts: { platform: { en: 'Browser, phone and PC', fr: 'Navigateur, téléphone et PC' }, lang: 'EN / FR', price: { en: 'Free', fr: 'Gratuit' }, account: { en: 'None needed', fr: 'Aucun' } },
-    tags: [{ en: 'Action', fr: 'Action' }, { en: 'Free', fr: 'Gratuit' }, { en: 'Gamepad', fr: 'Manette', teal: 1 }, { en: 'EN / FR', fr: 'EN / FR', teal: 1 }]
   }
 ];
 
