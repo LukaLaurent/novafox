@@ -109,7 +109,7 @@ ${body}
 <footer class="foot">
   <div class="wrap">
     <nav aria-label="Footer">${foot}<button type="button" class="linkbtn" data-consent hidden>${x({ en: 'Cookie settings', fr: 'Réglages des cookies' })}</button></nav>
-    <span class="sig"><img src="/assets/media/nova.svg" alt="" width="20" height="20">Luka LAURENT</span>
+    <span class="sig"><img src="/assets/media/nova.svg" alt="" width="20" height="20">NovaFox</span>
   </div>
 </footer>
 <script type="application/json" id="i18n">${JSON.stringify(fr).replace(/</g, '\\u003c')}</script>
@@ -320,7 +320,7 @@ function build() {
     path: '/contact/', nav: 'contact', title: { en: 'Contact · NovaFox', fr: 'Contact · NovaFox' },
     desc: 'Contact NovaFox by email for questions, bug reports, feature ideas or data requests.',
     body: x => `<div class="wrap">
-  <div class="prose">${x({ en: 'Contact', fr: 'Contact' }, 'h1')}${x({ en: 'A question, an idea or a bug to report? Email is the best way to reach NovaFox.', fr: 'Une question, une idée ou un bug à signaler ? L’e-mail est le meilleur moyen de joindre NovaFox.' }, 'p', 'class="intro"')}</div>
+  <div class="prose">${x({ en: 'Contact', fr: 'Contact' }, 'h1')}${x({ en: 'NovaFox is run by Luka LAURENT. A question, an idea or a bug to report? Email is the best way to get in touch.', fr: 'NovaFox est tenu par Luka LAURENT. Une question, une idée ou un bug à signaler ? L’e-mail est le meilleur moyen de prendre contact.' }, 'p', 'class="intro"')}</div>
   <div class="socials block" style="margin-top:32px">
     <a class="social" href="mailto:studio.novafox@gmail.com"><span class="si">${ic('mail')}</span><span><b>Email</b><small>studio.novafox@gmail.com</small></span></a>
     <a class="social" href="https://github.com/LukaLaurent" rel="noopener"><span class="si">${ic('github')}</span><span><b>GitHub</b><small>LukaLaurent</small></span></a>
