@@ -143,7 +143,7 @@ const K = {
   about: { en: 'About', fr: 'Présentation' }, features: { en: 'Features', fr: 'Points forts' }, how: { en: 'How to play', fr: 'Comment jouer' }, start: { en: 'Getting started', fr: 'Pour commencer' },
   controls: { en: 'Controls', fr: 'Commandes' }, platform: { en: 'Platform', fr: 'Plateforme' }, lang: { en: 'Languages', fr: 'Langues' }, price: { en: 'Price', fr: 'Prix' },
   data: { en: 'Your data', fr: 'Vos données' }, code: { en: 'Source code', fr: 'Code source' }, account: { en: 'Account', fr: 'Compte' }, saves: { en: 'Saves', fr: 'Sauvegardes' },
-  more: { en: 'Learn more', fr: 'En savoir plus' }, free: { en: 'Free', fr: 'Gratuit' }, allGames: { en: 'All games', fr: 'Tous les jeux' }, allApps: { en: 'All apps', fr: 'Toutes les applis' }
+  more: { en: 'Learn more', fr: 'En savoir plus' }, free: { en: 'Free', fr: 'Gratuit' }, allGames: { en: 'All games', fr: 'Tous les jeux' }, allApps: { en: 'All apps', fr: 'Toutes les applis' }, seeAll: { en: 'See all', fr: 'Tout voir' }
 };
 const PLAT = {
   web: { tag: { en: 'Browser', fr: 'Navigateur' }, fact: { en: 'Web browser, any device', fr: 'Navigateur web, tout appareil' }, os: 'Web browser' },
@@ -209,11 +209,11 @@ function build() {
     <div class="mascot"><img src="/assets/media/nova.svg" alt="Nova, the NovaFox mascot" width="210" height="210"></div>
   </section>
   <section id="apps">
-    <div class="shead"><div>${x({ en: 'Apps and software', fr: 'Applis et logiciels' }, 'h2')}${x({ en: 'Free tools for the browser, Windows, Android and Chrome.', fr: 'Des outils gratuits pour le navigateur, Windows, Android et Chrome.' }, 'p')}</div><a class="btn btn-ghost btn-sm" href="/apps/">${x(K.allApps)}</a></div>
+    <div class="shead"><div>${x({ en: 'Apps and software', fr: 'Applis et logiciels' }, 'h2')}${x({ en: 'Free tools for the browser, Windows, Android and Chrome.', fr: 'Des outils gratuits pour le navigateur, Windows, Android et Chrome.' }, 'p')}</div><a class="btn btn-ghost btn-sm" href="/apps/">${x(K.seeAll)}</a></div>
     <div class="cards compact">${shownApps.map(a => cardApp(x, a)).join('')}</div>
   </section>
   <section class="block" id="games">
-    <div class="shead"><div>${x({ en: 'Games', fr: 'Jeux' }, 'h2')}${x({ en: 'Free games that run in your browser, with nothing to download.', fr: 'Des jeux gratuits qui tournent dans le navigateur, sans rien télécharger.' }, 'p')}</div><a class="btn btn-ghost btn-sm" href="/games/">${x(K.allGames)}</a></div>
+    <div class="shead"><div>${x({ en: 'Games', fr: 'Jeux' }, 'h2')}${x({ en: 'Free games that run in your browser, with nothing to download.', fr: 'Des jeux gratuits qui tournent dans le navigateur, sans rien télécharger.' }, 'p')}</div><a class="btn btn-ghost btn-sm" href="/games/">${x(K.seeAll)}</a></div>
     <div class="games compact">${games.map(g => cardGame(x, g)).join('')}</div>
   </section>
   <section class="block split">
