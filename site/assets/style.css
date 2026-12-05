@@ -341,7 +341,9 @@ footer.foot nav a:hover { color: var(--orange-text); }
   .chip { font-size: 13px; padding: 6px 12px; }
   .socials { gap: 10px; }
   .social { padding: 12px 14px; }
-  footer.foot { padding: 20px 0 calc(20px + env(safe-area-inset-bottom)); font-size: 13px; }
+  footer.foot { padding: 22px 0 calc(22px + env(safe-area-inset-bottom)); font-size: 13px; }
+  footer.foot .wrap { flex-direction: column; justify-content: center; gap: 14px; text-align: center; }
+  footer.foot nav { justify-content: center; gap: 8px 18px; }
 }
 @media (max-width: 420px) {
   .hero h1 { font-size: 25px; }
