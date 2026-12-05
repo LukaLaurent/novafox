@@ -1,9 +1,15 @@
 # NovaFox
 
-The NovaFox studio page at **https://novafox.fr**: cozy games and handy apps that run in the browser.
+The NovaFox studio sites: **https://novafox.fr** (apps, about, contact, privacy) and **https://play.novafox.fr** (games).
 
-DNS at IONOS: four A records on `@` to GitHub Pages (185.199.108.153 to .111), CNAME `www` to `lukalaurent.github.io`, CNAME `buzzworks` and CNAME `planizo` to `lukalaurent.github.io`. Custom domain and HTTPS are set in the repository Pages settings.
+Both sites are generated from this repo. Edit `tools/content.js` (apps and games, English and French), `src/style.css`, `src/site.js` or the page templates in `tools/build.js`, then run:
 
-The page lives in [`site/`](../site) and is published to GitHub Pages on every push to `main`. `site/ads.txt` authorizes Google AdSense for the domain.
+```
+node tools/build.js
+```
 
-Projects: [Buzzworks](https://buzzworks.novafox.fr), [Planizo](https://planizo.novafox.fr), [MouseFence](https://github.com/LukaLaurent/MouseFence), [ScreenCycle](https://github.com/LukaLaurent/ScreenCycle), [WiseKiosk](https://lukalaurent.github.io/WiseKiosk/), [TaskWeb](https://github.com/LukaLaurent/TaskWeb).
+It writes `site/` (novafox.fr, published to GitHub Pages on every push to `main`) and `play/` (play.novafox.fr). `play/` is its own git repo, [LukaLaurent/novafox-play](https://github.com/LukaLaurent/novafox-play), published from its `main` branch: commit and push inside `play/` after a build. Preview locally with `node tools/serve.js site 5240` or `node tools/serve.js play 5241`.
+
+Set `hidden: true` on an app in `tools/content.js` to keep it off the sites (Veyra for now). MoonVault is not listed and is only reached at moonvault.novafox.fr.
+
+DNS at IONOS: four A records on `@` to GitHub Pages (185.199.108.153 to .111), CNAME `www`, `play`, `buzzworks`, `planizo`, `hexline`, `emberhelm` and `moonvault` to `lukalaurent.github.io`. `src/ads.txt` authorizes Google AdSense for the domain.

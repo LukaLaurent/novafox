@@ -3,330 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NovaFox</title>
-<meta name="description" content="NovaFox makes cozy games and handy apps that you can play and use in your browser.">
+<title>NovaFox · Handy apps and cozy games</title>
+<meta name="description" content="NovaFox is a small independent studio making free apps and cozy games that run in your browser, on Windows and on Android.">
 <meta name="theme-color" content="#20252B">
 <meta name="google-adsense-account" content="ca-pub-1016489685314516">
-<link rel="icon" href="assets/nova.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="canonical" href="https://novafox.fr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NovaFox">
+<meta property="og:title" content="NovaFox · Handy apps and cozy games">
+<meta property="og:description" content="NovaFox is a small independent studio making free apps and cozy games that run in your browser, on Windows and on Android.">
+<meta property="og:url" content="https://novafox.fr/">
+<meta property="og:image" content="https://novafox.fr/assets/media/nova.svg">
+<link rel="icon" href="/assets/media/nova.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Poppins-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=mxa4wk4a">
+<script>(function(){try{var c=document.cookie,r=document.documentElement,t=c.match(/(?:^|; )nf_theme=([^;]*)/),l=c.match(/(?:^|; )nf_lang=([^;]*)/);t=t?t[1]:localStorage.getItem('novafox.theme');l=l?l[1]:localStorage.getItem('novafox.lang');r.dataset.theme=t==='dark'||t==='light'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.lang=l==='fr'||l==='en'?l:((navigator.language||'en').toLowerCase().indexOf('fr')===0?'fr':'en');}catch(e){}})();</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1016489685314516" crossorigin="anonymous"></script>
-<style>
-:root {
-  --orange: #F28C28; --orange-hover: #E07B18; --orange-soft: #FDEEDD; --on-orange: #20252B;
-  --teal: #527C82; --teal-soft: #E4EDEE; --charcoal: #20252B;
-  --bg: #F5F3EF; --surface: #FFFFFF; --surface-2: #FAF9F7; --border: #E5E7EB;
-  --text: #20252B; --text-muted: #5E656D; --text-faint: #9AA0A6;
-  --font-head: 'Poppins', 'Segoe UI', sans-serif; --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
-  --r-sm: 8px; --r-md: 14px; --r-lg: 20px; --r-full: 999px;
-  --shadow-md: 0 6px 20px rgba(32, 37, 43, 0.08); --shadow-lg: 0 16px 48px rgba(32, 37, 43, 0.14);
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-:root[data-theme="dark"] {
-  --orange-hover: #F59D47; --orange-soft: rgba(242, 140, 40, 0.14); --teal: #6A979D; --teal-soft: rgba(106, 151, 157, 0.16);
-  --bg: #16191D; --surface: #20252B; --surface-2: #2A3038; --border: #343B44;
-  --text: #F5F3EF; --text-muted: #A3AAB1; --text-faint: #6F767E;
-  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.35); --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
-}
-* { box-sizing: border-box; margin: 0; }
-html { background: var(--bg); color: var(--text); font: 400 16px/1.6 var(--font-body); -webkit-font-smoothing: antialiased; }
-body { min-height: 100vh; display: flex; flex-direction: column; }
-a { color: inherit; }
-.wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-header { padding: 20px 0; }
-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.brand { display: flex; align-items: center; gap: 10px; font: 600 20px/1 var(--font-head); text-decoration: none; }
-.brand img { width: 36px; height: 36px; }
-.brand b { color: var(--orange); font-weight: 600; }
-.lang { display: flex; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-full); padding: 3px; }
-.lang button { border: 0; background: none; color: var(--text-muted); font: 600 13px/1 var(--font-body); padding: 8px 12px; border-radius: var(--r-full); cursor: pointer; }
-.lang button.on { background: var(--orange); color: var(--on-orange); }
-.tools { display: flex; align-items: center; gap: 10px; }
-.themebtn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: color 160ms var(--ease), border-color 160ms var(--ease), transform 160ms var(--ease); }
-.themebtn:hover { color: var(--orange); border-color: var(--orange); transform: rotate(-12deg); }
-.themebtn svg { width: 20px; height: 20px; }
-.themebtn .moon { display: none; }
-:root[data-theme="dark"] .themebtn .sun { display: none; }
-:root[data-theme="dark"] .themebtn .moon { display: block; }
-#contact { margin-top: 56px; }
-#contact > p { color: var(--text-muted); margin: -8px 0 20px; max-width: 560px; }
-.socials { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 16px; }
-@media (max-width: 980px) { .socials { grid-template-columns: 1fr 1fr; } }
-.social { display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); text-decoration: none; transition: transform 160ms var(--ease), border-color 160ms var(--ease), box-shadow 160ms var(--ease); min-width: 0; }
-.social:hover { transform: translateY(-3px); border-color: var(--orange); box-shadow: var(--shadow-md); }
-.social .si { width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--orange-soft); color: var(--orange); display: flex; align-items: center; justify-content: center; }
-.social .si svg { width: 22px; height: 22px; }
-.social b { display: block; font: 600 16px/1.3 var(--font-head); }
-.social small { display: block; color: var(--text-muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.social span { min-width: 0; }
-.hero { padding: 64px 0 48px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
-.hero h1 { font: 700 44px/1.15 var(--font-head); letter-spacing: -0.5px; }
-.hero h1 span { color: var(--orange); }
-.hero p { margin-top: 16px; font-size: 18px; color: var(--text-muted); max-width: 480px; }
-.hero .cta { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
-.btn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 24px; border-radius: var(--r-md); font: 600 16px/1 var(--font-body); text-decoration: none; transition: transform 160ms var(--ease), background 160ms var(--ease); }
-.btn-primary { background: var(--orange); color: var(--on-orange); box-shadow: var(--shadow-md); }
-.btn-primary:hover { background: var(--orange-hover); transform: translateY(-2px); }
-.btn-ghost { border: 1px solid var(--border); background: var(--surface); }
-.btn-ghost:hover { transform: translateY(-2px); }
-.mascot { position: relative; justify-self: center; width: 280px; height: 280px; display: flex; align-items: center; justify-content: center; }
-.mascot::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, var(--orange-soft) 0%, transparent 70%); animation: glow 3s ease-in-out infinite alternate; }
-.mascot img { position: relative; width: 210px; animation: bob 3.2s ease-in-out infinite alternate; filter: drop-shadow(0 18px 30px rgba(32, 37, 43, 0.18)); }
-@keyframes bob { from { transform: translateY(-8px) rotate(-3deg); } to { transform: translateY(8px) rotate(3deg); } }
-@keyframes glow { from { transform: scale(0.9); } to { transform: scale(1.08); } }
-section h2 { font: 600 24px/1.3 var(--font-head); margin-bottom: 20px; }
-.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 16px; }
-.tile { position: relative; }
-.tile > a { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px 10px 14px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--border); text-decoration: none; text-align: center; height: 100%; transition: transform 200ms var(--ease), box-shadow 200ms var(--ease), border-color 200ms var(--ease); }
-.tile > a img { width: 64px; height: 64px; border-radius: 16px; }
-.tile > a b { font: 600 15px/1.25 var(--font-head); }
-.tile > a small { font-size: 12px; color: var(--text-faint); line-height: 1.35; }
-.tile:hover > a, .tile:focus-within > a { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--orange); }
-.tile.soon > a { border-style: dashed; color: var(--text-faint); cursor: default; }
-.tile.soon > a .plus { width: 64px; height: 64px; border-radius: 16px; background: var(--surface-2); display: flex; align-items: center; justify-content: center; font: 600 30px/1 var(--font-head); }
-.tile.soon:hover > a { transform: none; box-shadow: none; border-color: var(--border); }
-.pop { position: absolute; z-index: 20; top: calc(100% + 10px); left: 0; width: 360px; max-width: calc(100vw - 32px); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow-lg); overflow: hidden; display: none; }
-.tile.right .pop { left: auto; right: 0; }
-.tile.up .pop { top: auto; bottom: calc(100% + 10px); }
-.tile.up[data-id]::after { top: auto; bottom: 100%; }
-.tile:hover .pop, .tile:focus-within .pop { display: block; animation: popdown 180ms var(--ease); }
-.tile.up:hover .pop, .tile.up:focus-within .pop { animation-name: popup; }
-@keyframes popdown { from { opacity: 0; transform: translateY(-6px); } }
-@keyframes popup { from { opacity: 0; transform: translateY(6px); } }
-.tile[data-id]::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 12px; }
-.shots { position: relative; aspect-ratio: 16 / 8; background: var(--surface-2); overflow: hidden; }
-.shots img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity 600ms ease; }
-.shots img.on { opacity: 1; }
-.shots .dots { position: absolute; bottom: 8px; left: 0; right: 0; display: flex; justify-content: center; gap: 5px; }
-.shots .dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.5); box-shadow: 0 0 2px rgba(0,0,0,0.4); }
-.shots .dots i.on { background: #fff; }
-.pop .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; }
-.pop .head { display: flex; align-items: center; gap: 12px; }
-.pop .head img { width: 40px; height: 40px; border-radius: 10px; }
-.pop h3 { font: 600 18px/1.2 var(--font-head); }
-.pop .head small { color: var(--text-faint); font-size: 12px; }
-.pop p { color: var(--text-muted); font-size: 14px; line-height: 1.5; }
-.tags { display: flex; gap: 6px; flex-wrap: wrap; }
-.tag { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: var(--r-full); background: var(--orange-soft); color: var(--orange-hover); }
-.tag.teal { background: var(--teal-soft); color: var(--teal); }
-.pop .links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
-.pop .links a { height: 38px; padding: 0 16px; font-size: 14px; border-radius: var(--r-sm); }
-.sheet { position: fixed; inset: 0; z-index: 50; background: rgba(22, 25, 29, 0.55); display: flex; align-items: flex-end; justify-content: center; opacity: 0; visibility: hidden; transition: opacity 200ms, visibility 200ms; }
-.sheet.on { opacity: 1; visibility: visible; }
-.sheet .pop { display: block; position: relative; top: auto; left: auto; right: auto; width: 100%; max-width: 480px; transform: translateY(24px); border-radius: var(--r-lg) var(--r-lg) 0 0; transition: transform 250ms var(--ease); padding-bottom: env(safe-area-inset-bottom); }
-.sheet.on .pop { transform: none; }
-@media (hover: none) { .tile .pop { display: none; } }
-main { flex: 1; padding-bottom: 64px; }
-footer { border-top: 1px solid var(--border); padding: 24px 0; color: var(--text-faint); font-size: 13px; }
-footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.sig { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
-.sig img { width: 20px; height: 20px; }
-@media (max-width: 760px) {
-  .hero { grid-template-columns: 1fr; padding: 24px 0 40px; gap: 24px; text-align: center; }
-  .hero p { margin-left: auto; margin-right: auto; }
-  .hero .cta { justify-content: center; }
-  .hero h1 { font-size: 34px; }
-  .mascot { width: 200px; height: 200px; order: -1; }
-  .mascot img { width: 150px; }
-  .wrap { padding: 0 16px; }
-  .tiles { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 12px; }
-  .socials { gap: 12px; }
-}
-@media (max-width: 460px) { .socials { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
-</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"NovaFox","url":"https://novafox.fr","logo":"https://novafox.fr/assets/media/nova.svg","email":"studio.novafox@gmail.com"}</script>
 </head>
-<body>
-<header>
+<body class="main">
+<a class="skip" href="#content"><span data-t="t67">Skip to content</span></a>
+<header class="top">
   <div class="wrap">
-    <a class="brand" href="/"><img src="assets/nova.svg" alt=""><span>Nova<b>Fox</b></span></a>
-    <div class="tools">
-      <button class="themebtn" id="themeBtn" aria-label="Light or dark mode"><svg class="sun" viewBox="0 0 24 24"><path fill="currentColor" d="M12 7a5 5 0 1 1 0 10a5 5 0 0 1 0-10z M11 1h2v3h-2z M11 20h2v3h-2z M1 11h3v2H1z M20 11h3v2h-3z M3.5 5l1.5-1.5 2.1 2.1-1.5 1.5z M16.9 18.4l1.5-1.5 2.1 2.1-1.5 1.5z M3.5 19l2.1-2.1 1.5 1.5L5 20.5z M16.9 5.6L19 3.5l1.5 1.5-2.1 2.1z"/></svg><svg class="moon" viewBox="0 0 24 24"><path fill="currentColor" d="M15 3a9 9 0 1 0 6 15A8 8 0 0 1 15 3z"/></svg></button>
-      <div class="lang"><button data-lang="en">EN</button><button data-lang="fr">FR</button></div>
-    </div>
+    <a class="brand" href="/"><img src="/assets/media/nova.svg" alt="" width="36" height="36"><span>Nova<b>Fox</b></span></a>
+    <nav class="main" aria-label="Main"><a href="/" class="on" aria-current="page" data-t="t52">Home</a><a href="/apps/" data-t="t53">Apps</a><a href="https://play.novafox.fr/" data-t="t54">Games</a><a href="/about/" data-t="t55">About</a><a href="/contact/" data-t="t56">Contact</a></nav>
+    <div class="tools"><button class="iconbtn themebtn" type="button" data-theme-toggle aria-label="Light or dark theme" data-al-en="Light or dark theme" data-al-fr="Thème clair ou sombre"><svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><path fill="currentColor" d="M12 7a5 5 0 1 1 0 10a5 5 0 0 1 0-10z M11 1h2v3h-2z M11 20h2v3h-2z M1 11h3v2H1z M20 11h3v2h-3z M3.5 5l1.5-1.5 2.1 2.1-1.5 1.5z M16.9 18.4l1.5-1.5 2.1 2.1-1.5 1.5z M3.5 19l2.1-2.1 1.5 1.5L5 20.5z M16.9 5.6L19 3.5l1.5 1.5-2.1 2.1z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path fill="currentColor" d="M15 3a9 9 0 1 0 6 15A8 8 0 0 1 15 3z"/></svg></button><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button></div><button class="iconbtn menubtn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu" data-al-en="Open menu" data-al-fr="Ouvrir le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
   </div>
 </header>
-<main>
-  <div class="wrap">
-    <section class="hero">
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="shade"></div>
+  <aside>
+    <div class="dhead"><a class="brand" href="/"><img src="/assets/media/nova.svg" alt="" width="36" height="36"><span>Nova<b>Fox</b></span></a><button class="iconbtn" type="button" data-close aria-label="Close menu" data-al-en="Close menu" data-al-fr="Fermer le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <nav aria-label="Menu"><a href="/" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span data-t="t57">Home</span></a><a href="/apps/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span data-t="t58">Apps</span></a><a href="https://play.novafox.fr/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M7 8h10a4 4 0 0 1 4 4v3a3 3 0 0 1-5.4 1.8L14.5 15h-5l-1.1 1.8A3 3 0 0 1 3 15v-3a4 4 0 0 1 4-4zM8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/></svg><span data-t="t59">Games</span></a><a href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 11v5M12 7.5h.01"/></svg><span data-t="t60">About</span></a><a href="/contact/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.6V17h16V7.6l-8 5.3zM5.8 7l6.2 4.1L18.2 7z"/></svg><span data-t="t61">Contact</span></a></nav>
+    <div class="dfoot">
+      <div class="row"><span data-t="t68">Language</span><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button></div></div>
+      <div class="row"><span data-t="t69">Theme</span><button class="iconbtn themebtn" type="button" data-theme-toggle aria-label="Light or dark theme" data-al-en="Light or dark theme" data-al-fr="Thème clair ou sombre"><svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><path fill="currentColor" d="M12 7a5 5 0 1 1 0 10a5 5 0 0 1 0-10z M11 1h2v3h-2z M11 20h2v3h-2z M1 11h3v2H1z M20 11h3v2h-3z M3.5 5l1.5-1.5 2.1 2.1-1.5 1.5z M16.9 18.4l1.5-1.5 2.1 2.1-1.5 1.5z M3.5 19l2.1-2.1 1.5 1.5L5 20.5z M16.9 5.6L19 3.5l1.5 1.5-2.1 2.1z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path fill="currentColor" d="M15 3a9 9 0 1 0 6 15A8 8 0 0 1 15 3z"/></svg></button></div>
+    </div>
+  </aside>
+</div>
+<main id="content">
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <h1 data-t="t0">Handy apps and <span>cozy games</span>, made with care.</h1>
+      <p class="lead" data-t="t1">NovaFox is a small independent studio. The apps help with everyday work on Windows, Android and the web. The games run right in your browser, on phone and PC.</p>
+      <div class="cta"><a class="btn btn-primary" href="/apps/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span data-t="t2">Browse apps</span></a><a class="btn btn-ghost" href="https://play.novafox.fr/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M7 8h10a4 4 0 0 1 4 4v3a3 3 0 0 1-5.4 1.8L14.5 15h-5l-1.1 1.8A3 3 0 0 1 3 15v-3a4 4 0 0 1 4-4zM8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/></svg><span data-t="t3">Play games</span></a></div>
+    </div>
+    <div class="mascot"><img src="/assets/media/nova.svg" alt="Nova, the NovaFox mascot" width="210" height="210"></div>
+  </section>
+  <section id="apps">
+    <div class="shead"><div><h2 data-t="t4">Apps and software</h2><p data-t="t5">Free tools for the browser, Windows, Android and Chrome.</p></div><a class="btn btn-ghost btn-sm" href="/apps/"><span data-t="t6">All apps</span></a></div>
+    <div class="cards"><a class="card" href="/apps/planizo/"><div class="head"><img src="/assets/media/planizo.svg" alt="" width="52" height="52" loading="lazy"><span><h3>Planizo</h3><small data-t="t7">Web app for site plans</small></span></div><p data-t="t8">Draw a site plan, then place Wi-Fi antennas, printers or any equipment on top, each on its own layer.</p><div class="tags"><span class="tag" data-t="t9">Free</span><span class="tag teal" data-t="t10">Browser</span><span class="tag teal" data-t="t11">EN / FR</span></div><span class="more"><span data-t="t12">Learn more</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></span></a><a class="card" href="/apps/mousefence/"><div class="head"><img src="/assets/media/mousefence.svg" alt="" width="52" height="52" loading="lazy"><span><h3>MouseFence</h3><small data-t="t13">Windows app</small></span></div><p data-t="t14">Keeps your mouse on one screen. Press a shortcut to lock it, press it again to free it.</p><div class="tags"><span class="tag" data-t="t15">Free</span><span class="tag teal" data-t="t16">Windows 11</span><span class="tag teal" data-t="t17">EN / FR</span></div><span class="more"><span data-t="t18">Learn more</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></span></a><a class="card" href="/apps/screencycle/"><div class="head"><img src="/assets/media/screencycle.svg" alt="" width="52" height="52" loading="lazy"><span><h3>ScreenCycle</h3><small data-t="t19">Windows app</small></span></div><p data-t="t20">Turns a Windows PC into a display screen. Websites, documents and apps take turns, each for the time you choose.</p><div class="tags"><span class="tag" data-t="t21">Free</span><span class="tag teal" data-t="t22">Windows 11</span><span class="tag teal" data-t="t23">EN</span></div><span class="more"><span data-t="t24">Learn more</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></span></a><a class="card" href="/apps/switchdeck/"><div class="head"><img src="/assets/media/switchdeck.svg" alt="" width="52" height="52" loading="lazy"><span><h3>SwitchDeck</h3><small data-t="t25">Windows app for Cisco switches</small></span></div><p data-t="t26">Connects to Cisco switches over SSH or the serial console and pushes saved port templates in a few clicks.</p><div class="tags"><span class="tag" data-t="t27">Free</span><span class="tag teal" data-t="t28">Windows 11</span><span class="tag teal" data-t="t29">Cisco</span></div><span class="more"><span data-t="t30">Learn more</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></span></a><a class="card" href="/apps/wisekiosk/"><div class="head"><img src="/assets/media/wisekiosk.png" alt="" width="52" height="52" loading="lazy"><span><h3>WiseKiosk</h3><small data-t="t31">Android app</small></span></div><p data-t="t32">Turns an Android phone or tablet into a locked kiosk that shows one webpage, fullscreen and nothing else.</p><div class="tags"><span class="tag" data-t="t33">Free</span><span class="tag teal" data-t="t34">Android</span><span class="tag teal" data-t="t35">Kiosk</span></div><span class="more"><span data-t="t36">Learn more</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></span></a><a class="card" href="/apps/taskweb/"><div class="head"><img src="/assets/media/taskweb.png" alt="" width="52" height="52" loading="lazy"><span><h3>TaskWeb</h3><small data-t="t37">Chrome extension</small></span></div><p data-t="t38">Automates clicks, waits and simple conditions on any webpage with small scripts you build by pointing.</p><div class="tags"><span class="tag" data-t="t39">Free</span><span class="tag teal" data-t="t40">Chrome</span><span class="tag teal" data-t="t41">Automation</span></div><span class="more"><span data-t="t42">Learn more</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></span></a></div>
+  </section>
+  <section class="block" id="games">
+    <div class="gamesband">
       <div>
-        <h1 data-t="h1">Cozy games and <span>handy apps</span>, made with care.</h1>
-        <p data-t="lead">NovaFox is a small independent studio. Everything here runs right in your browser, on desktop and phone.</p>
-        <div class="cta">
-          <a class="btn btn-primary" href="https://buzzworks.novafox.fr" data-t="cta">Play Buzzworks</a>
-          <a class="btn btn-ghost" href="#projects" data-t="cta2">See the projects</a>
-        </div>
+        <h2 data-t="t43">Games live on NovaFox Play</h2>
+        <p data-t="t44">A tower defence, an idle honey tycoon and a survival action game. All free, no download needed.</p>
+        <div class="cta"><a class="btn btn-primary" href="https://play.novafox.fr/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M7 8h10a4 4 0 0 1 4 4v3a3 3 0 0 1-5.4 1.8L14.5 15h-5l-1.1 1.8A3 3 0 0 1 3 15v-3a4 4 0 0 1 4-4zM8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/></svg><span data-t="t45">Open NovaFox Play</span></a></div>
       </div>
-      <div class="mascot"><img src="assets/nova.svg" alt="Nova"></div>
-    </section>
-    <section id="projects">
-      <h2 data-t="projects">Projects</h2>
-      <div class="tiles" id="tiles"></div>
-    </section>
-    <section id="contact">
-      <h2 data-t="contact">Contact</h2>
-      <p data-t="contact_d">A question, an idea or a bug to report? Write to me or find me here.</p>
-      <div class="socials">
-        <a class="social" href="mailto:studio.novafox@gmail.com"><span class="si"><svg viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.6V17h16V7.6l-8 5.3zM5.8 7l6.2 4.1L18.2 7z"/></svg></span><span><b>Email</b><small>studio.novafox@gmail.com</small></span></a>
-        <a class="social" href="https://www.linkedin.com/in/lukalaurent" target="_blank" rel="noopener"><span class="si"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6.9 5.2a2.2 2.2 0 1 1-4.4 0a2.2 2.2 0 0 1 4.4 0z M2.8 9h3.9v12H2.8z M9.2 9h3.7v1.7h.1c.5-.9 1.8-1.9 3.7-1.9 4 0 4.7 2.6 4.7 6V21h-3.9v-5.6c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V21H9.2z"/></svg></span><span><b>LinkedIn</b><small>lukalaurent</small></span></a>
-        <a class="social" href="https://www.instagram.com/luka.lrnt53/" target="_blank" rel="noopener"><span class="si"><svg viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5a4.5 4.5 0 1 1 0 9a4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5a2.5 2.5 0 0 0 0-5zM17.5 5.3a1.2 1.2 0 1 1 0 2.4a1.2 1.2 0 0 1 0-2.4z"/></svg></span><span><b>Instagram</b><small>@luka.lrnt53</small></span></a>
-        <a class="social" href="https://github.com/LukaLaurent" target="_blank" rel="noopener"><span class="si"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></span><span><b>GitHub</b><small>LukaLaurent</small></span></a>
-      </div>
-    </section>
-  </div>
+      <div class="thumbs"><a href="https://play.novafox.fr/hexline/"><span class="ph"><img src="/assets/media/hexline-2.jpg" alt="" loading="lazy"></span><b><img src="/assets/media/hexline.svg" alt="" width="24" height="24"><span>The Hexline</span></b></a><a href="https://play.novafox.fr/buzzworks/"><span class="ph"><img src="/assets/media/buzzworks-2.jpg" alt="" loading="lazy"></span><b><img src="/assets/media/buzzworks.svg" alt="" width="24" height="24"><span>Buzzworks</span></b></a><a href="https://play.novafox.fr/emberhelm/"><span class="ph"><img src="/assets/media/emberhelm-2.jpg" alt="" loading="lazy"></span><b><img src="/assets/media/emberhelm.svg" alt="" width="24" height="24"><span>Emberhelm</span></b></a></div>
+    </div>
+  </section>
+  <section class="block split">
+    <div class="panel"><h3 data-t="t46">A one-person studio</h3><p data-t="t47">Every app and game here is designed, built and looked after by one developer, in English and French.</p><div class="cta"><a class="btn btn-ghost btn-sm" href="/about/"><span data-t="t48">About NovaFox</span></a></div></div>
+    <div class="panel"><h3 data-t="t49">Questions or ideas?</h3><p data-t="t50">Found a bug or want a feature? Send a message, every one is read.</p><div class="cta"><a class="btn btn-ghost btn-sm" href="/contact/"><span data-t="t51">Contact</span></a></div></div>
+  </section>
+</div>
 </main>
-<div class="sheet" id="sheet"></div>
-<footer>
+<footer class="foot">
   <div class="wrap">
-    <span>NovaFox · novafox.fr</span>
-    <span class="sig"><img src="assets/nova.svg" alt="">Luka LAURENT</span>
+    <nav aria-label="Footer"><a href="/about/" data-t="t62">About</a><a href="/contact/" data-t="t63">Contact</a><a href="/privacy/" data-t="t64">Privacy</a><a href="/apps/" data-t="t65">Apps</a><a href="https://play.novafox.fr/" data-t="t66">Games</a></nav>
+    <span class="sig"><img src="/assets/media/nova.svg" alt="" width="20" height="20">Luka LAURENT</span>
   </div>
 </footer>
-<script>
-(function () {
-  var T = {
-    fr: {
-      h1: 'Des jeux douillets et des <span>applis pratiques</span>, faits avec soin.',
-      lead: 'NovaFox est un petit studio indépendant. Tout ici fonctionne directement dans votre navigateur, sur ordinateur comme sur téléphone.',
-      cta: 'Jouer à Buzzworks', cta2: 'Voir les projets', projects: 'Projets', bz_kind: 'Jeu idle',
-      bz_d: 'Un jeu de gestion de miel tout doux. Agrandissez votre ruche, attrapez des abeilles dorées, collectionnez des abeilles, grimpez dans les ligues et ouvrez de nouveaux mondes.',
-      tag_free: 'Gratuit', tag_web: 'Navigateur', play: 'Jouer', contact: 'Contact', contact_d: 'Une question, une idée ou un bug à signaler ? Écrivez-moi ou retrouvez-moi ici.', soon: 'D\'autres jeux et applis arrivent bientôt.'
-    }
-  };
-  var SOON = { en: 'More games and apps are on the way.', fr: 'D\'autres jeux et applis arrivent bientôt.' };
-  var P = [
-    { id: 'buzzworks', name: 'Buzzworks', icon: 'assets/buzzworks.svg', url: 'https://buzzworks.novafox.fr', src: 'https://github.com/LukaLaurent/buzzworks', shots: ['assets/buzzworks-1.jpg', 'assets/buzzworks-2.jpg', 'assets/buzzworks-3.jpg', 'assets/buzzworks-4.jpg'],
-      kind: { en: 'Idle game', fr: 'Jeu idle' },
-      desc: { en: 'A cozy honey tycoon. Build your hive, catch lucky bees, hatch a bee collection, climb weekly leagues and open new worlds.', fr: 'Un jeu de gestion de miel tout doux. Agrandissez votre ruche, attrapez des abeilles dorées, collectionnez des abeilles, grimpez dans les ligues et ouvrez de nouveaux mondes.' },
-      tags: [{ en: 'Game', fr: 'Jeu' }, { en: 'Free to play', fr: 'Gratuit' }, { en: 'Browser', fr: 'Navigateur', teal: 1 }, { en: 'EN / FR', fr: 'EN / FR', teal: 1 }],
-      open: { en: 'Play', fr: 'Jouer' } },
-    { id: 'emberhelm', name: 'Emberhelm', icon: 'assets/emberhelm.svg', url: 'https://emberhelm.novafox.fr', src: 'https://github.com/LukaLaurent/emberhelm', shots: ['assets/emberhelm-1.jpg', 'assets/emberhelm-2.jpg', 'assets/emberhelm-3.jpg', 'assets/emberhelm-4.jpg'],
-      kind: { en: 'Action game', fr: 'Jeu d\'action' },
-      desc: { en: 'An empty suit of armour kept alive by its last flame. Survive the night, defeat its guardian at dawn, loot gear and take back your armour piece by piece.', fr: 'Une armure vide gardée en vie par sa dernière flamme. Survivez à la nuit, battez son gardien à l\'aube, récupérez du butin et reprenez votre armure pièce par pièce.' },
-      tags: [{ en: 'Game', fr: 'Jeu' }, { en: 'Free to play', fr: 'Gratuit' }, { en: 'Browser', fr: 'Navigateur', teal: 1 }, { en: 'EN / FR', fr: 'EN / FR', teal: 1 }],
-      open: { en: 'Play', fr: 'Jouer' } },
-    { id: 'hexline', name: 'The Hexline', icon: 'assets/hexline.svg', url: 'https://hexline.novafox.fr', src: 'https://github.com/LukaLaurent/the-hexline', shots: ['assets/hexline-1.jpg', 'assets/hexline-2.jpg', 'assets/hexline-3.jpg', 'assets/hexline-4.jpg'],
-      kind: { en: 'Tower defence', fr: 'Tower defense' },
-      desc: { en: 'A neon tower defence. Hold the line across sectors, grow a huge research tree, open chests, place tiles and climb the daily, weekly and level leaderboards. Every run is checked by the server.', fr: 'Un tower defense néon. Tenez la ligne secteur après secteur, développez un immense arbre de recherche, ouvrez des caisses, posez des tuiles et grimpez dans les classements du jour, de la semaine et de chaque niveau. Chaque partie est vérifiée par le serveur.' },
-      tags: [{ en: 'Game', fr: 'Jeu' }, { en: 'Free to play', fr: 'Gratuit' }, { en: 'Browser', fr: 'Navigateur', teal: 1 }, { en: 'Online', fr: 'En ligne', teal: 1 }, { en: 'EN / FR', fr: 'EN / FR', teal: 1 }],
-      open: { en: 'Play', fr: 'Jouer' } },
-    { id: 'moonvault', name: 'MoonVault', icon: 'assets/moonvault.svg', url: 'https://moonvault.novafox.fr', src: 'https://github.com/LukaLaurent/moonvault', shots: ['assets/moonvault-1.jpg', 'assets/moonvault-2.jpg', 'assets/moonvault-3.jpg', 'assets/moonvault-4.jpg'],
-      kind: { en: 'Play money casino', fr: 'Casino en argent fictif' },
-      desc: { en: 'Twelve original casino games played with free MoonCoins that can never be bought or cashed out. Open a gift every day, climb the VIP tiers, turn MoonCoins into MoonPoints for permanent upgrades and race up the online leaderboard.', fr: 'Douze jeux de casino originaux joués avec des MoonCoins gratuits, impossibles à acheter ou à encaisser. Ouvrez un cadeau chaque jour, grimpez les rangs VIP, échangez vos MoonCoins contre des MoonPoints pour des améliorations permanentes et montez au classement en ligne.' },
-      tags: [{ en: 'Game', fr: 'Jeu' }, { en: 'Free to play', fr: 'Gratuit' }, { en: 'Browser', fr: 'Navigateur', teal: 1 }, { en: 'Online', fr: 'En ligne', teal: 1 }, { en: 'EN / FR', fr: 'EN / FR', teal: 1 }],
-      open: { en: 'Play', fr: 'Jouer' } },
-    { id: 'planizo', name: 'Planizo', icon: 'assets/planizo.svg', url: 'https://planizo.novafox.fr', src: 'https://github.com/LukaLaurent/Planizo', shots: ['assets/planizo-1.png'],
-      kind: { en: 'Site plans', fr: 'Plans de site' },
-      desc: { en: 'Draw your site plan, then place Wi-Fi antennas, printers or any equipment on top, each on its own layer. Plans stay on your computer and never go to a server.', fr: 'Dessinez le plan de votre site, puis placez antennes Wi-Fi, imprimantes ou tout autre équipement, chacun sur son calque. Les plans restent sur votre ordinateur et ne partent jamais sur un serveur.' },
-      tags: [{ en: 'Web app', fr: 'Appli web' }, { en: 'Free', fr: 'Gratuit' }, { en: 'Browser', fr: 'Navigateur', teal: 1 }, { en: 'EN / FR', fr: 'EN / FR', teal: 1 }],
-      open: { en: 'Open', fr: 'Ouvrir' } },
-    { id: 'mousefence', name: 'MouseFence', icon: 'assets/mousefence.svg', url: 'https://github.com/LukaLaurent/MouseFence', dl: 'https://github.com/LukaLaurent/MouseFence/archive/refs/heads/main.zip', src: 'https://github.com/LukaLaurent/MouseFence', shots: ['assets/mousefence-1.svg'],
-      kind: { en: 'Windows app', fr: 'Appli Windows' },
-      desc: { en: 'Keeps your mouse on one screen. Press a shortcut and the mouse stays on the screen it is on, press it again to free it. Made for PCs with two or more screens, lives in the system tray.', fr: 'Garde la souris sur un seul écran. Un raccourci et la souris reste sur l\'écran où elle est, un autre appui la libère. Pensé pour les PC à deux écrans ou plus, vit dans la zone de notification.' },
-      tags: [{ en: 'App', fr: 'Appli' }, { en: 'Free', fr: 'Gratuit' }, { en: 'Windows 11', fr: 'Windows 11', teal: 1 }, { en: 'Tray', fr: 'Notification', teal: 1 }, { en: 'EN / FR', fr: 'EN / FR', teal: 1 }],
-      open: { en: 'Download', fr: 'Télécharger' } },
-    { id: 'screencycle', name: 'ScreenCycle', icon: 'assets/screencycle.svg', url: 'https://github.com/LukaLaurent/ScreenCycle', dl: 'https://github.com/LukaLaurent/ScreenCycle/archive/refs/heads/main.zip', src: 'https://github.com/LukaLaurent/ScreenCycle', shots: ['assets/screencycle-1.svg', 'assets/screencycle-2.svg'],
-      kind: { en: 'Windows app', fr: 'Appli Windows' },
-      desc: { en: 'Turns a Windows PC into a display screen. Websites, documents, apps and windows take turns on screen, each for the time you choose. Great for waiting rooms and info screens.', fr: 'Transforme un PC Windows en écran d\'affichage. Sites, documents, applis et fenêtres passent à tour de rôle, chacun le temps choisi. Idéal pour les salles d\'attente et les écrans d\'information.' },
-      tags: [{ en: 'App', fr: 'Appli' }, { en: 'Free', fr: 'Gratuit' }, { en: 'Windows 11', fr: 'Windows 11', teal: 1 }, { en: 'Tray', fr: 'Notification', teal: 1 }, { en: 'EN', fr: 'EN', teal: 1 }],
-      open: { en: 'Download', fr: 'Télécharger' } },
-    { id: 'switchdeck', name: 'SwitchDeck', icon: 'assets/switchdeck.svg', url: 'https://github.com/LukaLaurent/SwitchDeck', dl: 'https://github.com/LukaLaurent/SwitchDeck/archive/refs/heads/main.zip', src: 'https://github.com/LukaLaurent/SwitchDeck', shots: ['assets/switchdeck-1.jpg', 'assets/switchdeck-2.jpg', 'assets/switchdeck-3.jpg', 'assets/switchdeck-4.jpg'],
-      kind: { en: 'Windows app', fr: 'Appli Windows' },
-      desc: { en: 'Connects to your Cisco switches over SSH or the serial console and pushes saved port templates in a few clicks. Pick the ports on a picture of the switch, SwitchDeck types the commands. Includes lab switches to try it without hardware.', fr: 'Se connecte à vos switchs Cisco en SSH ou par la console série et déploie des modèles de port enregistrés en quelques clics. Choisissez les ports sur une image du switch, SwitchDeck tape les commandes. Inclut des switchs de test pour essayer sans matériel.' },
-      tags: [{ en: 'App', fr: 'Appli' }, { en: 'Free', fr: 'Gratuit' }, { en: 'Windows 11', fr: 'Windows 11', teal: 1 }, { en: 'Cisco', fr: 'Cisco', teal: 1 }, { en: 'EN / FR', fr: 'EN / FR', teal: 1 }],
-      open: { en: 'Download', fr: 'Télécharger' } },
-    { id: 'wisekiosk', name: 'WiseKiosk', icon: 'assets/wisekiosk.png', url: 'https://lukalaurent.github.io/WiseKiosk/', src: 'https://github.com/LukaLaurent/WiseKiosk', shots: ['assets/wisekiosk-1.jpg'],
-      kind: { en: 'Android app', fr: 'Appli Android' },
-      desc: { en: 'Turns any Android phone or tablet into a locked kiosk screen that shows one webpage, fullscreen and nothing else. Saved pages, apps, a settings password and start on boot.', fr: 'Transforme un téléphone ou une tablette Android en écran kiosque verrouillé qui affiche une seule page web, en plein écran. Pages enregistrées, applis, mot de passe des réglages et démarrage automatique.' },
-      tags: [{ en: 'App', fr: 'Appli' }, { en: 'Free', fr: 'Gratuit' }, { en: 'Android', fr: 'Android', teal: 1 }, { en: 'Kiosk', fr: 'Kiosque', teal: 1 }, { en: 'EN', fr: 'EN', teal: 1 }],
-      open: { en: 'Download', fr: 'Télécharger' } },
-    { id: 'taskweb', name: 'TaskWeb', icon: 'assets/taskweb.png', url: 'https://github.com/LukaLaurent/TaskWeb', dl: 'https://github.com/LukaLaurent/TaskWeb/archive/refs/heads/main.zip', src: 'https://github.com/LukaLaurent/TaskWeb', shots: ['assets/taskweb-1.jpg'],
-      kind: { en: 'Chrome extension', fr: 'Extension Chrome' },
-      desc: { en: 'Automates clicks, waits and simple conditions on any webpage with small scripts. Pick elements on the page, save scripts in a library and run them in one click.', fr: 'Automatise clics, attentes et conditions simples sur n\'importe quelle page web avec de petits scripts. Choisissez les éléments sur la page, gardez vos scripts dans une bibliothèque et lancez-les en un clic.' },
-      tags: [{ en: 'Extension', fr: 'Extension' }, { en: 'Free', fr: 'Gratuit' }, { en: 'Chrome', fr: 'Chrome', teal: 1 }, { en: 'Automation', fr: 'Automatisation', teal: 1 }, { en: 'EN', fr: 'EN', teal: 1 }],
-      open: { en: 'Download', fr: 'Télécharger' } },
-    { id: 'veyra', name: 'Veyra', icon: 'assets/veyra.svg', url: 'https://github.com/LukaLaurent/Veyra', dl: 'https://github.com/LukaLaurent/Veyra/archive/refs/heads/main.zip', src: 'https://github.com/LukaLaurent/Veyra', shots: ['assets/veyra-1.jpg', 'assets/veyra-2.jpg', 'assets/veyra-3.jpg'],
-      kind: { en: 'OSINT toolkit', fr: 'Boîte à outils OSINT' },
-      desc: { en: 'A self-hosted OSINT toolkit that runs on your own computer and opens in your browser. Username, email and phone lookups across 1,160 sites, Google account and Drive metadata, certificate, DNS and IP tools. For your own accounts and authorized research.', fr: 'Une boîte à outils OSINT qui tourne sur votre propre ordinateur et s\'ouvre dans le navigateur. Recherche de pseudo, e-mail et téléphone sur 1 160 sites, métadonnées de compte Google et de Drive, outils certificats, DNS et IP. Pour vos propres comptes et des recherches autorisées.' },
-      tags: [{ en: 'App', fr: 'Appli' }, { en: 'Free', fr: 'Gratuit' }, { en: 'Python', fr: 'Python', teal: 1 }, { en: 'Windows / macOS / Linux', fr: 'Windows / macOS / Linux', teal: 1 }, { en: 'EN', fr: 'EN', teal: 1 }],
-      open: { en: 'Download', fr: 'Télécharger' } }
-  ];
-  var L = 'en';
-  function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function popHtml(p) {
-    return '<div class="pop"><div class="shots">' + p.shots.map(function (u, i) { return '<img src="' + u + '" alt=""' + (i ? '' : ' class="on"') + '>'; }).join('') +
-      (p.shots.length > 1 ? '<span class="dots">' + p.shots.map(function (u, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</span>' : '') + '</div>' +
-      '<div class="body"><div class="head"><img src="' + p.icon + '" alt=""><div><h3>' + esc(p.name) + '</h3><small>' + esc(p.kind[L]) + '</small></div></div><p>' + esc(p.desc[L]) + '</p>' +
-      '<div class="tags">' + p.tags.map(function (t) { return '<span class="tag' + (t.teal ? ' teal' : '') + '">' + esc(t[L]) + '</span>'; }).join('') + '</div>' +
-      '<div class="links"><a class="btn btn-primary" href="' + (p.dl || p.url) + '">' + esc(p.open[L]) + '</a><a class="btn btn-ghost" href="' + p.src + '">GitHub</a></div></div></div>';
-  }
-  var timer = 0;
-  function startShots(root) {
-    clearInterval(timer);
-    var imgs = root.querySelectorAll('.shots img'), dots = root.querySelectorAll('.shots .dots i');
-    if (imgs.length < 2) return;
-    var k = 0;
-    timer = setInterval(function () {
-      imgs[k].classList.remove('on'); if (dots[k]) dots[k].classList.remove('on');
-      k = (k + 1) % imgs.length;
-      imgs[k].classList.add('on'); if (dots[k]) dots[k].classList.add('on');
-    }, 1800);
-  }
-  function openSheet(id) {
-    var p = P.filter(function (x) { return x.id === id; })[0];
-    var sh = document.getElementById('sheet');
-    sh.innerHTML = popHtml(p);
-    void sh.offsetWidth;
-    sh.classList.add('on');
-    startShots(sh);
-  }
-  function render() {
-    var box = document.getElementById('tiles');
-    box.innerHTML = P.map(function (p) { return '<div class="tile" data-id="' + p.id + '"><a href="' + p.url + '"><img src="' + p.icon + '" alt=""><b>' + esc(p.name) + '</b><small>' + esc(p.kind[L]) + '</small></a>' + popHtml(p) + '</div>'; }).join('') +
-      '<div class="tile soon"><a><span class="plus">+</span><small>' + esc(SOON[L]) + '</small></a></div>';
-    box.querySelectorAll('.tile[data-id]').forEach(function (el) {
-      el.addEventListener('mouseenter', function () {
-        var r = el.getBoundingClientRect();
-        el.classList.toggle('right', r.left + 360 > window.innerWidth - 16);
-        el.classList.toggle('up', r.bottom + 430 > window.innerHeight && r.top > 430);
-        startShots(el);
-      });
-      el.addEventListener('mouseleave', function () { clearInterval(timer); });
-      el.addEventListener('focusin', function () { startShots(el); });
-      el.querySelector('a').addEventListener('click', function (e) {
-        if (window.matchMedia('(hover: none)').matches) { e.preventDefault(); openSheet(el.dataset.id); }
-      });
-    });
-  }
-  document.getElementById('sheet').addEventListener('click', function (e) { if (e.target.id === 'sheet') { e.currentTarget.classList.remove('on'); clearInterval(timer); } });
-  var en = {};
-  document.querySelectorAll('[data-t]').forEach(function (el) { en[el.dataset.t] = el.innerHTML; });
-  T.en = en;
-  function setLang(l) {
-    document.documentElement.lang = l;
-    document.querySelectorAll('[data-t]').forEach(function (el) { var v = T[l][el.dataset.t]; if (v) el.innerHTML = v; });
-    document.querySelectorAll('.lang button').forEach(function (b) { b.classList.toggle('on', b.dataset.lang === l); });
-    L = l;
-    render();
-    try { localStorage.setItem('novafox.lang', l); } catch (e) {}
-  }
-  var saved = null;
-  try { saved = localStorage.getItem('novafox.lang'); } catch (e) {}
-  setLang(saved || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en'));
-  document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = function () { setLang(b.dataset.lang); }; });
-  var mq = window.matchMedia('(prefers-color-scheme: dark)');
-  var pick = null;
-  try { pick = localStorage.getItem('novafox.theme'); } catch (e) {}
-  function theme() { document.documentElement.dataset.theme = pick || (mq.matches ? 'dark' : 'light'); }
-  theme();
-  if (mq.addEventListener) mq.addEventListener('change', theme);
-  document.getElementById('themeBtn').onclick = function () {
-    pick = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('novafox.theme', pick); } catch (e) {}
-    theme();
-  };
-})();
-</script>
+<script type="application/json" id="i18n">{"t0":"Des applis pratiques et des \u003cspan>jeux douillets\u003c/span>, faits avec soin.","t1":"NovaFox est un petit studio indépendant. Les applis aident au quotidien sur Windows, Android et le web. Les jeux tournent directement dans le navigateur, sur téléphone et PC.","t2":"Voir les applis","t3":"Jouer aux jeux","t4":"Applis et logiciels","t5":"Des outils gratuits pour le navigateur, Windows, Android et Chrome.","t6":"Toutes les applis","t7":"Appli web de plans de site","t8":"Dessinez un plan de site, puis placez antennes Wi-Fi, imprimantes ou tout autre équipement, chacun sur son calque.","t9":"Gratuit","t10":"Navigateur","t11":"EN / FR","t12":"En savoir plus","t13":"Appli Windows","t14":"Garde la souris sur un seul écran. Un raccourci pour la bloquer, un autre appui pour la libérer.","t15":"Gratuit","t16":"Windows 11","t17":"EN / FR","t18":"En savoir plus","t19":"Appli Windows","t20":"Transforme un PC Windows en écran d’affichage. Sites, documents et applis passent à tour de rôle, chacun le temps choisi.","t21":"Gratuit","t22":"Windows 11","t23":"EN","t24":"En savoir plus","t25":"Appli Windows pour switchs Cisco","t26":"Se connecte aux switchs Cisco en SSH ou par la console série et déploie des modèles de port en quelques clics.","t27":"Gratuit","t28":"Windows 11","t29":"Cisco","t30":"En savoir plus","t31":"Appli Android","t32":"Transforme un téléphone ou une tablette Android en kiosque verrouillé qui affiche une seule page web, en plein écran.","t33":"Gratuit","t34":"Android","t35":"Kiosque","t36":"En savoir plus","t37":"Extension Chrome","t38":"Automatise clics, attentes et conditions simples sur une page web avec de petits scripts créés en pointant.","t39":"Gratuit","t40":"Chrome","t41":"Automatisation","t42":"En savoir plus","t43":"Les jeux sont sur NovaFox Play","t44":"Un tower defense, un jeu idle autour du miel et un jeu d’action et de survie. Tous gratuits, sans téléchargement.","t45":"Ouvrir NovaFox Play","t46":"Un studio d’une personne","t47":"Chaque appli et chaque jeu est conçu, développé et entretenu par un seul développeur, en anglais et en français.","t48":"À propos de NovaFox","t49":"Une question ou une idée ?","t50":"Un bug ou une envie de fonctionnalité ? Envoyez un message, chacun est lu.","t51":"Contact","_title":"NovaFox · Applis pratiques et jeux douillets","t52":"Accueil","t53":"Applis","t54":"Jeux","t55":"À propos","t56":"Contact","t57":"Accueil","t58":"Applis","t59":"Jeux","t60":"À propos","t61":"Contact","t62":"À propos","t63":"Contact","t64":"Confidentialité","t65":"Applis","t66":"Jeux","t67":"Aller au contenu","t68":"Langue","t69":"Thème"}</script>
+<script src="/assets/site.js?v=mxa4wk4a"></script>
 </body>
 </html>
