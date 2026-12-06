@@ -169,6 +169,32 @@ const apps = [
 
 const games = [
   {
+    id: 'ninefold', name: 'Ninefold', icon: 'ninefold.svg', url: 'https://ninefold.novafox.fr', shots: ['ninefold-1.jpg', 'ninefold-2.jpg', 'ninefold-3.jpg', 'ninefold-4.jpg'],
+    kind: { en: 'Daily games', fr: 'Jeux du jour' },
+    genre: { en: 'Puzzle', fr: 'Réflexion' }, account: { en: 'Not needed', fr: 'Aucun compte' }, saves: { en: 'On your device', fr: 'Sur votre appareil' },
+    short: { en: 'Nine small games on one board, new every day. One try each, and the board fills with colour as you play.', fr: 'Neuf petits jeux sur un plateau, renouvelés chaque jour. Un seul essai par jeu, et le plateau se colore au fil des parties.' },
+    about: [
+      { en: 'Ninefold brings nine quick games together on a three by three board. Each day at midnight, every game gets a new puzzle, and you have one try at each. Most take a minute or two.', fr: 'Ninefold réunit neuf jeux rapides sur un plateau de trois sur trois. Chaque jour à minuit, chaque jeu propose une nouvelle partie, avec un seul essai. La plupart durent une minute ou deux.' },
+      { en: 'Some games make you think, like Lanterns, Trail, Quilt and Cipher. Others test your eye and your timing, like Hue, Stop, Stack and Putt. Word is the five-letter guessing game, in English or French.', fr: 'Certains jeux font réfléchir, comme Lanternes, Tracé, Patchwork et Code. D’autres testent l’œil et les réflexes, comme Teinte, Chrono, Pile et Golf. Mot est le jeu du mot de cinq lettres, en français ou en anglais.' }
+    ],
+    features: [
+      { en: '<b>Nine games a day.</b> Logic, words, mini golf, reflexes and colours.', fr: '<b>Neuf jeux par jour.</b> Logique, mots, mini-golf, réflexes et couleurs.' },
+      { en: '<b>The same for everyone.</b> Compare your day with friends on the same puzzles.', fr: '<b>Les mêmes pour tous.</b> Comparez votre journée avec vos amis sur les mêmes parties.' },
+      { en: '<b>Stars and streaks.</b> Up to 27 stars a day, with your last 28 days at a glance.', fr: '<b>Étoiles et séries.</b> Jusqu’à 27 étoiles par jour, et vos 28 derniers jours en un coup d’œil.' },
+      { en: '<b>Share your board.</b> Get a clean picture of your day and your score.', fr: '<b>Partagez votre plateau.</b> Obtenez une belle image de votre journée et de votre score.' }
+    ],
+    steps: [
+      { en: 'Pick any tile on the board. The rules fit in a few lines.', fr: 'Choisissez une case du plateau. Les règles tiennent en quelques lignes.' },
+      { en: 'Play your one try of the day. You can leave and come back to it.', fr: 'Jouez votre essai du jour. Vous pouvez quitter et reprendre plus tard.' },
+      { en: 'Earn up to three stars per game and fill the board.', fr: 'Gagnez jusqu’à trois étoiles par jeu et remplissez le plateau.' },
+      { en: 'Come back tomorrow to keep your streak.', fr: 'Revenez demain pour garder votre série.' }
+    ],
+    controls: [
+      [{ en: 'Tap, click or drag', fr: 'Toucher, cliquer ou glisser' }, { en: 'Play every game', fr: 'Jouer à tous les jeux' }],
+      [{ en: 'Keyboard', fr: 'Clavier' }, { en: 'Type letters in Word, arrow keys on the grids', fr: 'Taper les lettres dans Mot, flèches sur les grilles' }]
+    ],
+  },
+  {
     id: 'hexline', name: 'The Hexline', icon: 'hexline.svg', url: 'https://hexline.novafox.fr', shots: ['hexline-1.jpg', 'hexline-2.jpg', 'hexline-3.jpg'],
     kind: { en: 'Tower defence game', fr: 'Jeu de tower defense' },
     genre: { en: 'Strategy', fr: 'Stratégie' }, account: { en: 'Google sign-in required', fr: 'Connexion Google obligatoire' }, saves: { en: 'Online, on our server', fr: 'En ligne, sur notre serveur' }, video: 'hexline.webm',

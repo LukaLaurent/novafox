@@ -352,3 +352,4 @@ footer.foot nav a:hover, .linkbtn:hover { color: var(--orange-text); }
   .dhero .cta .btn { flex: 1 1 100%; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+@media (min-width: 701px) { .games:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
