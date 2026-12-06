@@ -275,7 +275,7 @@ const games = [
     ],
   },
   {
-    id: 'deepfox', name: 'Deepfox', icon: 'deepfox.svg', url: 'https://lukalaurent.github.io/deepfox/', shots: ['deepfox-1.jpg', 'deepfox-2.jpg', 'deepfox-3.jpg', 'deepfox-4.jpg'],
+    id: 'deepfox', name: 'Deepfox', icon: 'deepfox.svg', url: 'https://deepfox.novafox.fr', shots: ['deepfox-1.jpg', 'deepfox-2.jpg', 'deepfox-3.jpg', 'deepfox-4.jpg'],
     kind: { en: 'Digging game (test version)', fr: 'Jeu de forage (version test)' },
     genre: { en: 'Test version', fr: 'Version test' }, account: { en: 'Not needed', fr: 'Aucun compte' }, saves: { en: 'On your device', fr: 'Sur votre appareil' },
     short: { en: 'Dig into alien planets, bring your ore home before the fuel runs out, and face what sleeps at each core.', fr: 'Creusez des planètes inconnues, rapportez votre minerai avant la panne sèche et affrontez ce qui dort au cœur de chacune.' },
