@@ -273,6 +273,34 @@ const games = [
       ['<kbd>Space</kbd>', { en: 'Dash', fr: 'Esquive' }],
       ['<kbd>Esc</kbd>', { en: 'Pause', fr: 'Pause' }]
     ],
+  },
+  {
+    id: 'deepfox', name: 'Deepfox', icon: 'deepfox.svg', url: 'https://lukalaurent.github.io/deepfox/', shots: ['deepfox-1.jpg', 'deepfox-2.jpg', 'deepfox-3.jpg', 'deepfox-4.jpg'],
+    kind: { en: 'Digging game (test version)', fr: 'Jeu de forage (version test)' },
+    genre: { en: 'Test version', fr: 'Version test' }, account: { en: 'Not needed', fr: 'Aucun compte' }, saves: { en: 'On your device', fr: 'Sur votre appareil' },
+    short: { en: 'Dig into alien planets, bring your ore home before the fuel runs out, and face what sleeps at each core.', fr: 'Creusez des planètes inconnues, rapportez votre minerai avant la panne sèche et affrontez ce qui dort au cœur de chacune.' },
+    about: [
+      { en: 'Deepfox puts you in a small drilling pod with a fox at the controls. Every trip is a choice: turn back with what you have, or go a little deeper for something rarer. The further down you go, the less you can see.', fr: 'Dans Deepfox, vous pilotez une petite capsule de forage avec un renard aux commandes. Chaque sortie est un choix : rentrer avec ce que vous avez, ou descendre un peu plus pour un minerai plus rare. Plus vous descendez, moins vous y voyez.' },
+      { en: 'This is an early test version. The whole game is playable, but balance may still change. Your progress stays in this browser, and may not carry over to the final version.', fr: 'Ceci est une première version de test. Tout le jeu est jouable, mais l’équilibrage peut encore changer. Votre progression reste dans ce navigateur et pourrait ne pas être reprise dans la version finale.' }
+    ],
+    features: [
+      { en: '<b>Four planets, four bosses.</b> Each world has its own ground, ore, creatures and dangers.', fr: '<b>Quatre planètes, quatre boss.</b> Chaque monde a son sol, ses minerais, ses créatures et ses dangers.' },
+      { en: '<b>Nine upgrades.</b> Drill, jetpack, fuel, light and more, all bought with what you dig up.', fr: '<b>Neuf améliorations.</b> Foreuse, jetpack, carburant, lumière et plus, toutes payées avec votre récolte.' },
+      { en: '<b>Real stakes.</b> Run dry and your cargo stays in a wreck you have to dig back to.', fr: '<b>De vrais risques.</b> En cas de panne, votre cargaison reste dans une épave qu’il faut retourner chercher.' },
+      { en: '<b>Plenty to find.</b> Relics, fossils, vaults, lost miners and treasure maps.', fr: '<b>Beaucoup à découvrir.</b> Reliques, fossiles, coffres, mineurs perdus et cartes au trésor.' }
+    ],
+    steps: [
+      { en: 'Drive off the pad and drill down. A short tutorial guides your first trip.', fr: 'Quittez la plateforme et creusez vers le bas. Un court tutoriel guide votre première sortie.' },
+      { en: 'Collect ore and keep an eye on your fuel.', fr: 'Ramassez du minerai et surveillez votre carburant.' },
+      { en: 'Fly back to the pad to sell everything and refuel.', fr: 'Remontez à la plateforme pour tout vendre et faire le plein.' },
+      { en: 'Upgrade the pod, then go deeper.', fr: 'Améliorez la capsule, puis descendez plus bas.' }
+    ],
+    controls: [
+      [{ en: 'Arrow keys', fr: 'Flèches' }, { en: 'Drive, drill and fly', fr: 'Rouler, forer et voler' }],
+      [{ en: '1 to 4', fr: '1 à 4' }, { en: 'Use a supply', fr: 'Utiliser une provision' }],
+      [{ en: 'E', fr: 'E' }, { en: 'Open the base', fr: 'Ouvrir la base' }],
+      [{ en: 'Drag (phone)', fr: 'Glisser (téléphone)' }, { en: 'Move in any direction', fr: 'Se déplacer dans toutes les directions' }]
+    ],
   }
 ];
 

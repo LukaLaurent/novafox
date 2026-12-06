@@ -265,7 +265,7 @@ function build() {
 
   page({
     path: '/games/', nav: 'games', title: { en: 'Free browser games · NovaFox', fr: 'Jeux gratuits dans le navigateur · NovaFox' },
-    desc: 'Free NovaFox games that run in your browser on phone and PC: the Ninefold daily games, The Hexline tower defence, the Buzzworks idle game and the Emberhelm survival action game.',
+    desc: 'Free NovaFox games that run in your browser on phone and PC: the Ninefold daily games, The Hexline tower defence, the Buzzworks idle game, the Emberhelm survival action game and the Deepfox digging game.',
     ld: { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: games.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: `${HOST}/games/${g.id}/`, name: g.name })) },
     body: (x, al) => `<div class="wrap">
   <div class="prose">${x({ en: 'Games', fr: 'Jeux' }, 'h1')}${x({ en: 'Free games that run right in your browser. No download and no install: play on your phone or your PC, in English or French.', fr: 'Des jeux gratuits qui tournent directement dans le navigateur. Sans téléchargement ni installation : jouez sur téléphone ou PC, en anglais ou en français.' }, 'p', 'class="intro"')}</div>
@@ -377,11 +377,11 @@ function privacyBody(x) {
     { en: 'Opt out of personalised ads from many other companies: <a href="https://www.youronlinechoices.eu" rel="noopener">youronlinechoices.eu</a>', fr: 'Refuser les annonces personnalisées de nombreuses autres sociétés : <a href="https://www.youronlinechoices.eu" rel="noopener">youronlinechoices.eu</a>' }
   ])}
   ${h({ en: 'Games', fr: 'Jeux' })}
-  ${p({ en: 'Ninefold, Buzzworks and Emberhelm save your progress in your browser storage, on your device. Clearing your browser data removes that local progress.', fr: 'Ninefold, Buzzworks et Emberhelm enregistrent votre progression dans le stockage du navigateur, sur votre appareil. Effacer les données du navigateur supprime cette progression locale.' })}
+  ${p({ en: 'Ninefold, Buzzworks, Emberhelm and Deepfox save your progress in your browser storage, on your device. Clearing your browser data removes that local progress.', fr: 'Ninefold, Buzzworks, Emberhelm et Deepfox enregistrent votre progression dans le stockage du navigateur, sur votre appareil. Effacer les données du navigateur supprime cette progression locale.' })}
   ${li([
     { en: '<b>The Hexline</b> uses a Google sign-in to keep your progress on our server, run leaderboards and events, and check ranked runs. It stores your account id, the display name you choose, your progress, scores and any messages you post in the game. It does not store your email address in its game tables. The server runs on Supabase, hosted in the European Union.', fr: '<b>The Hexline</b> utilise une connexion Google pour garder votre progression sur notre serveur, gérer classements et événements, et vérifier les parties classées. Il enregistre l’identifiant de votre compte, le nom que vous choisissez, votre progression, vos scores et les messages que vous publiez dans le jeu. Il n’enregistre pas votre adresse e-mail dans ses tables de jeu. Le serveur tourne sur Supabase, hébergé dans l’Union européenne.' },
     { en: '<b>Buzzworks</b> works without an account. If you choose to sign in with Google, your save, display name and league scores are stored with Google Firebase so you can play on several devices and join weekly leagues.', fr: '<b>Buzzworks</b> fonctionne sans compte. Si vous choisissez de vous connecter avec Google, votre sauvegarde, votre nom et vos scores de ligue sont enregistrés chez Google Firebase pour jouer sur plusieurs appareils et participer aux ligues de la semaine.' },
-    { en: '<b>Ninefold</b> and <b>Emberhelm</b> have no account and keep everything on your device.', fr: '<b>Ninefold</b> et <b>Emberhelm</b> n’ont pas de compte et gardent tout sur votre appareil.' }
+    { en: '<b>Ninefold</b>, <b>Emberhelm</b> and <b>Deepfox</b> have no account and keep everything on your device.', fr: '<b>Ninefold</b>, <b>Emberhelm</b> et <b>Deepfox</b> n’ont pas de compte et gardent tout sur votre appareil.' }
   ])}
   ${p({ en: 'Display names and scores appear publicly on leaderboards. Online game data is kept while your account is in use and deleted when you ask for it.', fr: 'Les noms et scores apparaissent publiquement dans les classements. Les données des jeux en ligne sont conservées tant que votre compte est utilisé et supprimées sur demande.' })}
   ${h({ en: 'Apps', fr: 'Applis' })}
