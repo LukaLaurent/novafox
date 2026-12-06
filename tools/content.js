@@ -22,6 +22,29 @@ const apps = [
     source: 'https://github.com/LukaLaurent/Planizo'
   },
   {
+    id: 'myora', name: 'Myora', icon: 'myora.svg', shots: ['myora-1.jpg', 'myora-2.jpg', 'myora-3.jpg', 'myora-4.jpg'],
+    kind: { en: 'Web and Android app for muscle recovery', fr: 'Appli web et Android pour la récupération musculaire' },
+    platform: 'web', langs: 'EN / FR',
+    short: { en: 'Tap the muscles you trained. Each one turns red, then recovers on its own, so you always know what is ready.', fr: 'Touchez les muscles travaillés. Chacun passe en rouge puis récupère tout seul, pour savoir à tout moment ce qui est prêt.' },
+    about: [
+      { en: 'Myora shows your body as a muscle map, front and back. After a workout, tap each muscle you trained: it turns red and fades back as it recovers, over a rest time you choose.', fr: 'Myora affiche votre corps sous forme de carte des muscles, de face et de dos. Après une séance, touchez chaque muscle travaillé : il passe en rouge puis s’estompe au fil de la récupération, selon le temps de repos choisi.' },
+      { en: 'Each muscle has its name in English or French, its Latin name and its role. The exercise library lists 155 exercises with the muscles they work and the equipment they need, checked against reference exercise sources.', fr: 'Chaque muscle a son nom en français ou en anglais, son nom latin et son rôle. La bibliothèque compte 155 exercices avec les muscles travaillés et le matériel nécessaire, vérifiés auprès de sources de référence.' }
+    ],
+    features: [
+      { en: '<b>Recovery at a glance.</b> Red muscles are still recovering, grey ones are ready.', fr: '<b>Récupération en un coup d’œil.</b> Les muscles rouges récupèrent encore, les gris sont prêts.' },
+      { en: '<b>155 exercises.</b> Filter by muscle or equipment, with animated figures for most of them.', fr: '<b>155 exercices.</b> Filtrez par muscle ou par matériel, avec des figures animées pour la plupart.' },
+      { en: '<b>Android app.</b> <a href="https://github.com/LukaLaurent/myora/releases/latest/download/myora.apk">Download it</a> for a full screen app on your phone.', fr: '<b>Appli Android.</b> <a href="https://github.com/LukaLaurent/myora/releases/latest/download/myora.apk">Téléchargez-la</a> pour une appli plein écran sur votre téléphone.' },
+      { en: '<b>Stays on your device.</b> No account, your workouts are never sent anywhere.', fr: '<b>Reste sur votre appareil.</b> Aucun compte, vos séances ne sont envoyées nulle part.' }
+    ],
+    steps: [
+      { en: 'Open <b>myora.novafox.fr</b> in any web browser, or install the Android app.', fr: 'Ouvrez <b>myora.novafox.fr</b> dans n’importe quel navigateur, ou installez l’appli Android.' },
+      { en: 'After a workout, tap each muscle you trained and press <b>I trained it</b>.', fr: 'Après une séance, touchez chaque muscle travaillé et appuyez sur <b>Je l’ai entraîné</b>.' },
+      { en: 'Come back before the next session to see what is ready, and pick exercises for it.', fr: 'Revenez avant la séance suivante pour voir ce qui est prêt, et choisir des exercices.' }
+    ],
+    primary: { url: 'https://myora.novafox.fr', label: { en: 'Open Myora', fr: 'Ouvrir Myora' }, icon: 'open' },
+    source: 'https://github.com/LukaLaurent/myora'
+  },
+  {
     id: 'mousefence', name: 'MouseFence', icon: 'mousefence.svg', shots: ['mousefence-1.jpg', 'mousefence-2.jpg'],
     kind: { en: 'Windows app for multiple screens', fr: 'Appli Windows pour plusieurs écrans' },
     platform: 'windows', langs: 'EN / FR',
