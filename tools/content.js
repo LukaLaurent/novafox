@@ -112,6 +112,29 @@ const apps = [
     source: 'https://github.com/LukaLaurent/SwitchDeck',
   },
   {
+    id: 'edgeview', name: 'Edgeview', icon: 'edgeview.svg', shots: ['edgeview-1.jpg', 'edgeview-2.jpg'],
+    kind: { en: 'Android app for full screen websites', fr: 'Appli Android pour sites en plein écran' },
+    platform: 'android', langs: 'EN / FR',
+    short: { en: 'Shows your websites in full screen on your phone. Swipe down from the top to switch between them.', fr: 'Affiche vos sites en plein écran sur votre téléphone. Glissez depuis le haut pour passer de l’un à l’autre.' },
+    about: [
+      { en: 'Edgeview removes the address bar and the Android bars, so a website gets the whole screen. Save the sites you use most, then swipe down from the top of the screen to pick another one.', fr: 'Edgeview retire la barre d’adresse et les barres Android pour laisser tout l’écran au site. Enregistrez vos sites préférés, puis glissez depuis le haut de l’écran pour en choisir un autre.' },
+      { en: 'Sites you opened stay loaded when you switch. It also works with servers on your own network, like a home dashboard or a media server.', fr: 'Les sites ouverts restent chargés quand vous changez. L’appli marche aussi avec les serveurs de votre réseau, comme un tableau de bord domotique ou un serveur multimédia.' }
+    ],
+    features: [
+      { en: '<b>One swipe to switch.</b> The menu slides down over the page, then gets out of the way.', fr: '<b>Un geste pour changer.</b> Le menu glisse par-dessus la page, puis disparaît.' },
+      { en: '<b>Works like a browser.</b> File uploads, downloads, passwords and full screen videos.', fr: '<b>Comme un navigateur.</b> Envoi de fichiers, téléchargements, mots de passe et vidéos en plein écran.' },
+      { en: '<b>Your way.</b> Keep the screen on, lock the rotation, change the text size.', fr: '<b>À votre façon.</b> Gardez l’écran allumé, bloquez la rotation, changez la taille du texte.' },
+      { en: '<b>Stays on your device.</b> Your sites and settings are never sent to NovaFox.', fr: '<b>Reste sur votre appareil.</b> Vos sites et réglages ne sont jamais envoyés à NovaFox.' }
+    ],
+    steps: [
+      { en: 'On your phone, download <b>edgeview.apk</b>. It needs Android 11 or newer.', fr: 'Sur votre téléphone, téléchargez <b>edgeview.apk</b>. Il faut Android 11 ou plus récent.' },
+      { en: 'Open the file and allow the install when Android asks.', fr: 'Ouvrez le fichier et autorisez l’installation quand Android le demande.' },
+      { en: 'Tap <b>Add site</b> and type an address. Swipe down from the top to switch.', fr: 'Touchez <b>Ajouter</b> et tapez une adresse. Glissez depuis le haut pour changer de site.' }
+    ],
+    primary: { url: 'https://github.com/LukaLaurent/edgeview/releases/latest/download/edgeview.apk', label: { en: 'Download', fr: 'Télécharger' }, icon: 'download' },
+    source: 'https://github.com/LukaLaurent/edgeview'
+  },
+  {
     id: 'wisekiosk', name: 'WiseKiosk', icon: 'wisekiosk.png', shots: ['wisekiosk-1.jpg'],
     kind: { en: 'Android app for kiosks', fr: 'Appli Android pour kiosques' },
     platform: 'android', langs: 'EN',
