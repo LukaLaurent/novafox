@@ -158,6 +158,30 @@ const apps = [
     source: 'https://github.com/LukaLaurent/edgeview'
   },
   {
+    id: 'twinphone', name: 'Twinphone', icon: 'twinphone.svg', shots: ['twinphone-1.jpg', 'twinphone-2.jpg', 'twinphone-3.jpg'],
+    kind: { en: 'Windows and Android app for a second phone', fr: 'Appli Windows et Android pour un second téléphone' },
+    platform: 'pcphone', langs: 'EN / FR',
+    short: { en: 'Runs Android phones on your PC and opens them full screen on your real phone, like a second phone.', fr: 'Fait tourner des téléphones Android sur votre PC et les ouvre en plein écran sur votre vrai téléphone, comme un second téléphone.' },
+    about: [
+      { en: 'Twinphone sits in the Windows tray and runs virtual Android phones with Google’s official emulator. Create one in a few clicks, or use one you already have, MuMu Player included.', fr: 'Twinphone se place dans la barre des tâches de Windows et fait tourner des téléphones Android virtuels avec l’émulateur officiel de Google. Créez-en un en quelques clics, ou utilisez celui que vous avez déjà, MuMu Player compris.' },
+      { en: 'The phone app finds your PC on the Wi-Fi and shows the virtual phone full screen, with touch, sound and rotation. Tap with three fingers to open a small menu, and Lock me in keeps your gestures inside.', fr: 'L’appli du téléphone trouve votre PC sur le Wi-Fi et affiche le téléphone virtuel en plein écran, avec le toucher, le son et la rotation. Touchez avec trois doigts pour ouvrir un petit menu, et Me garder dedans garde vos gestes à l’intérieur.' }
+    ],
+    features: [
+      { en: '<b>A second phone.</b> Other apps and accounts, on the phone you already carry.', fr: '<b>Un second téléphone.</b> D’autres applis et comptes, sur le téléphone que vous avez déjà.' },
+      { en: '<b>Fits your screen.</b> The virtual phone takes the size and shape of your real one.', fr: '<b>À la taille de votre écran.</b> Le téléphone virtuel prend la taille et la forme du vôtre.' },
+      { en: '<b>Starts when you need it.</b> Open a phone that is off and the PC starts it for you.', fr: '<b>Démarre quand il faut.</b> Ouvrez un téléphone éteint et le PC le démarre pour vous.' },
+      { en: '<b>Stays on your network.</b> Your phone and PC talk directly over your Wi-Fi. Nothing is sent to NovaFox.', fr: '<b>Reste sur votre réseau.</b> Votre téléphone et votre PC se parlent directement par votre Wi-Fi. Rien n’est envoyé à NovaFox.' }
+    ],
+    steps: [
+      { en: 'On your Windows PC, download the zip, extract it and double-click <b>Twinphone.cmd</b>. Install the Android emulator when it asks, then create a phone.', fr: 'Sur votre PC Windows, téléchargez le zip, extrayez-le et double-cliquez sur <b>Twinphone.cmd</b>. Installez l’émulateur Android quand il le propose, puis créez un téléphone.' },
+      { en: 'On your phone, download <b>twinphone.apk</b> and install it. It needs Android 11 or newer.', fr: 'Sur votre téléphone, téléchargez <b>twinphone.apk</b> et installez-le. Il faut Android 11 ou plus récent.' },
+      { en: 'Connect both to the same Wi-Fi, choose your PC in the app and type the code it shows.', fr: 'Connectez les deux au même Wi-Fi, choisissez votre PC dans l’appli et tapez le code qu’il affiche.' }
+    ],
+    primary: { url: 'https://github.com/LukaLaurent/twinphone/archive/refs/heads/main.zip', label: { en: 'Download for Windows', fr: 'Télécharger pour Windows' }, icon: 'download' },
+    secondary: { url: 'https://github.com/LukaLaurent/twinphone/releases/latest/download/twinphone.apk', label: { en: 'Download for Android', fr: 'Télécharger pour Android' }, icon: 'download' },
+    source: 'https://github.com/LukaLaurent/twinphone'
+  },
+  {
     id: 'wisekiosk', name: 'WiseKiosk', icon: 'wisekiosk.png', shots: ['wisekiosk-1.jpg'],
     kind: { en: 'Android app for kiosks', fr: 'Appli Android pour kiosques' },
     platform: 'android', langs: 'EN',

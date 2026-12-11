@@ -149,10 +149,12 @@ const PLAT = {
   web: { tag: { en: 'Browser', fr: 'Navigateur' }, fact: { en: 'Web browser, any device', fr: 'Navigateur web, tout appareil' }, os: 'Web browser' },
   windows: { tag: { en: 'Windows', fr: 'Windows' }, fact: { en: 'Windows', fr: 'Windows' }, os: 'Windows' },
   android: { tag: { en: 'Android', fr: 'Android' }, fact: { en: 'Android', fr: 'Android' }, os: 'Android' },
-  chrome: { tag: { en: 'Chrome', fr: 'Chrome' }, fact: { en: 'Google Chrome', fr: 'Google Chrome' }, os: 'Google Chrome' }
+  chrome: { tag: { en: 'Chrome', fr: 'Chrome' }, fact: { en: 'Google Chrome', fr: 'Google Chrome' }, os: 'Google Chrome' },
+  pcphone: { tag: { en: 'Windows + Android', fr: 'Windows + Android' }, fact: { en: 'Windows PC and Android phone', fr: 'PC Windows et téléphone Android' }, os: 'Windows, Android', covers: ['windows', 'android'] }
 };
 const LANGS = { 'EN / FR': { en: 'English, French', fr: 'Anglais, français' }, EN: { en: 'English', fr: 'Anglais' } };
 
+const covers = a => PLAT[a.platform].covers || [a.platform];
 const appTags = a => [{ ...K.free, teal: true }, PLAT[a.platform].tag, a.langs];
 const gameTags = g => [{ ...K.free, teal: true }, g.genre, { en: 'Phone and PC', fr: 'Téléphone et PC' }];
 const tags = (x, list) => `<div class="tags">${list.map(t => x(t, 'span', `class="tag${t.teal ? ' teal' : ''}"`)).join('')}</div>`;
@@ -166,7 +168,7 @@ const gameFacts = g => [
 ];
 
 function cardApp(x, a) {
-  return `<a class="card" href="/apps/${a.id}/" data-platform="${a.platform}" data-fr="${a.langs.includes('FR') ? 1 : 0}"><div class="head"><img src="/assets/media/${a.icon}" alt="" width="52" height="52" loading="lazy"><span>${x(a.name, 'h3')}${x(a.kind, 'small')}</span></div>${x(a.short, 'p')}${tags(x, appTags(a))}<span class="more">${x(K.more)}${ic('next')}</span></a>`;
+  return `<a class="card" href="/apps/${a.id}/" data-platform="${covers(a).join(' ')}" data-fr="${a.langs.includes('FR') ? 1 : 0}"><div class="head"><img src="/assets/media/${a.icon}" alt="" width="52" height="52" loading="lazy"><span>${x(a.name, 'h3')}${x(a.kind, 'small')}</span></div>${x(a.short, 'p')}${tags(x, appTags(a))}<span class="more">${x(K.more)}${ic('next')}</span></a>`;
 }
 function cardGame(x, g) {
   return `<article class="game"><a class="ban" href="/games/${g.id}/" tabindex="-1" aria-hidden="true"><img src="/assets/media/${g.shots[0]}" alt="" width="1920" height="1080" loading="lazy"></a><div class="gb"><div class="head"><img src="/assets/media/${g.icon}" alt="" width="48" height="48"><span><h3><a href="/games/${g.id}/">${esc(g.name)}</a></h3>${x(g.kind, 'small')}</span></div>${x(g.short, 'p')}${tags(x, gameTags(g))}<div class="acts"><a class="btn btn-primary btn-sm" href="${g.url}">${ic('play')}${x(K.play)}</a><a class="btn btn-ghost btn-sm" href="/games/${g.id}/">${x(K.details)}</a></div></div></article>`;
@@ -225,10 +227,10 @@ function build() {
 
   const chips = [
     ['web', PLAT.web.tag], ['windows', PLAT.windows.tag], ['android', PLAT.android.tag], ['chrome', PLAT.chrome.tag]
-  ].filter(([p]) => shownApps.some(a => a.platform === p));
+  ].filter(([p]) => shownApps.some(a => covers(a).includes(p)));
   page({
     path: '/apps/', nav: 'apps', title: { en: 'Apps and software · NovaFox', fr: 'Applis et logiciels · NovaFox' },
-    desc: 'Free NovaFox apps: Planizo for site plans, Catalab to practise on a Cisco switch, MouseFence, ScreenCycle and SwitchDeck for Windows, Edgeview and WiseKiosk for Android and TaskWeb for Chrome.',
+    desc: 'Free NovaFox apps: Planizo for site plans, Catalab to practise on a Cisco switch, MouseFence, ScreenCycle and SwitchDeck for Windows, Twinphone for Windows and Android, Edgeview and WiseKiosk for Android and TaskWeb for Chrome.',
     ld: { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: shownApps.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${HOST}/apps/${a.id}/`, name: a.name })) },
     body: (x, al) => `<div class="wrap">
   <div class="prose">${x({ en: 'Apps and software', fr: 'Applis et logiciels' }, 'h1')}${x({ en: 'Free tools that each solve one problem well. Their code is public on GitHub, and none of them send your data to NovaFox.', fr: 'Des outils gratuits qui règlent chacun bien un problème. Leur code est public sur GitHub, et aucun n’envoie vos données à NovaFox.' }, 'p', 'class="intro"')}</div>
@@ -251,7 +253,7 @@ function build() {
       desc: `${a.name}: ${a.short.en}`,
       ld: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: a.name, description: a.short.en, applicationCategory: a.id === 'planizo' ? 'DesignApplication' : 'UtilitiesApplication', operatingSystem: PLAT[a.platform].os, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, url: `${HOST}/apps/${a.id}/`, image: `${HOST}/assets/media/${a.shots[0]}` },
       body: x => {
-        const pr = `<a class="btn btn-primary" href="${a.primary.url}">${ic(a.primary.icon)}${x(a.primary.label)}</a>${a.source ? `<a class="btn btn-ghost" href="${a.source}">${ic('github')}${x(K.src)}</a>` : ''}`;
+        const pr = `<a class="btn btn-primary" href="${a.primary.url}">${ic(a.primary.icon)}${x(a.primary.label)}</a>${a.secondary ? `<a class="btn btn-primary" href="${a.secondary.url}">${ic(a.secondary.icon)}${x(a.secondary.label)}</a>` : ''}${a.source ? `<a class="btn btn-ghost" href="${a.source}">${ic('github')}${x(K.src)}</a>` : ''}`;
         return `<div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/apps/">${x({ en: 'Apps', fr: 'Applis' })}</a>${ic('next')}<span>${esc(a.name)}</span></nav>
   <div class="dhero"><img src="/assets/media/${a.icon}" alt="" width="88" height="88"><div class="t"><h1>${esc(a.name)}</h1>${x(a.short, 'p')}${tags(x, appTags(a))}</div></div>

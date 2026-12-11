@@ -101,7 +101,8 @@
       var fr = frBtn && frBtn.classList.contains('on');
       set(allBtn, !picked.length && !fr);
       cards.forEach(function (c) {
-        var ok = (!picked.length || picked.indexOf(c.dataset.platform) >= 0) && (!fr || c.dataset.fr === '1');
+        var plats = c.dataset.platform.split(' ');
+        var ok = (!picked.length || picked.some(function (p) { return plats.indexOf(p) >= 0; })) && (!fr || c.dataset.fr === '1');
         c.hidden = !ok; if (ok) shown++;
       });
       if (none) none.hidden = shown > 0;
