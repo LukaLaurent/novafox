@@ -108,7 +108,8 @@ const apps = [
       { en: 'Press Enter in the console, type <b>enable</b>, then configure the switch like a real one.', fr: 'Appuyez sur Entrée dans la console, tapez <b>enable</b>, puis configurez le switch comme un vrai.' },
       { en: 'Open the Ports tab to plug devices in, and use <b>Reset</b> to start again from a blank switch.', fr: 'Ouvrez l’onglet Ports pour brancher des appareils, et utilisez <b>Réinitialiser</b> pour repartir d’un switch vierge.' }
     ],
-    primary: { url: 'https://catalab.novafox.fr', label: { en: 'Open Catalab', fr: 'Ouvrir Catalab' }, icon: 'open' }
+    primary: { url: 'https://catalab.novafox.fr', label: { en: 'Open Catalab', fr: 'Ouvrir Catalab' }, icon: 'open' },
+    source: 'https://github.com/LukaLaurent/Catalab'
   },
   {
     id: 'switchdeck', name: 'SwitchDeck', icon: 'switchdeck.svg', shots: ['switchdeck-1.jpg', 'switchdeck-2.jpg', 'switchdeck-3.jpg', 'switchdeck-4.jpg'],

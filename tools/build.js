@@ -231,7 +231,7 @@ function build() {
     desc: 'Free NovaFox apps: Planizo for site plans, Catalab to practise on a Cisco switch, MouseFence, ScreenCycle and SwitchDeck for Windows, Edgeview and WiseKiosk for Android and TaskWeb for Chrome.',
     ld: { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: shownApps.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${HOST}/apps/${a.id}/`, name: a.name })) },
     body: (x, al) => `<div class="wrap">
-  <div class="prose">${x({ en: 'Apps and software', fr: 'Applis et logiciels' }, 'h1')}${x({ en: 'Free tools that each solve one problem well. Most have public code on GitHub, and none of them send your data to NovaFox.', fr: 'Des outils gratuits qui règlent chacun bien un problème. La plupart ont leur code public sur GitHub, et aucun n’envoie vos données à NovaFox.' }, 'p', 'class="intro"')}</div>
+  <div class="prose">${x({ en: 'Apps and software', fr: 'Applis et logiciels' }, 'h1')}${x({ en: 'Free tools that each solve one problem well. Their code is public on GitHub, and none of them send your data to NovaFox.', fr: 'Des outils gratuits qui règlent chacun bien un problème. Leur code est public sur GitHub, et aucun n’envoie vos données à NovaFox.' }, 'p', 'class="intro"')}</div>
   <div class="filters" role="group" ${al({ en: 'Filter apps', fr: 'Filtrer les applis' })}>
     <button type="button" class="chip on" data-all aria-pressed="true">${x({ en: 'All', fr: 'Toutes' })}</button>
     ${chips.map(([p, l]) => `<button type="button" class="chip" data-platform="${p}" aria-pressed="false">${x(l)}</button>`).join('')}
