@@ -89,6 +89,28 @@ const apps = [
     source: 'https://github.com/LukaLaurent/ScreenCycle',
   },
   {
+    id: 'catalab', name: 'Catalab', icon: 'catalab.svg', shots: ['catalab-1.jpg', 'catalab-2.jpg', 'catalab-3.jpg'],
+    kind: { en: 'Web app to practise on a Cisco switch', fr: 'Appli web pour s’entraîner sur un switch Cisco' },
+    platform: 'web', langs: 'EN / FR',
+    short: { en: 'A Cisco Catalyst 9200L in your browser. Type real IOS XE commands and plug devices into its ports.', fr: 'Un Cisco Catalyst 9200L dans votre navigateur. Tapez de vraies commandes IOS XE et branchez des appareils sur ses ports.' },
+    about: [
+      { en: 'Catalab simulates a Catalyst C9200L-48P-4X with 48 PoE+ ports and 4 SFP+ uplinks. It boots like the real switch and answers like IOS XE 17.9, with abbreviations, ? help, Tab completion, error markers and output filters.', fr: 'Catalab simule un Catalyst C9200L-48P-4X avec 48 ports PoE+ et 4 uplinks SFP+. Il démarre comme le vrai switch et répond comme IOS XE 17.9, avec les abréviations, l’aide ?, la complétion par Tab, les marqueurs d’erreur et les filtres de sortie.' },
+      { en: 'Click a port to plug in a PC, an IP phone or another switch, and watch spanning tree, port security, BPDU guard, PoE and CDP react like they do on real hardware.', fr: 'Cliquez sur un port pour brancher un PC, un téléphone IP ou un autre switch, et regardez le spanning tree, la sécurité de port, le BPDU guard, le PoE et le CDP réagir comme sur du vrai matériel.' }
+    ],
+    features: [
+      { en: '<b>Real CLI.</b> VLANs, trunks, EtherChannel, SVIs, ACLs, SSH, users and much more.', fr: '<b>Vraie CLI.</b> VLAN, trunks, EtherChannel, SVI, ACL, SSH, utilisateurs et bien plus.' },
+      { en: '<b>Live front panel.</b> Port LEDs follow the link and spanning tree state.', fr: '<b>Façade vivante.</b> Les LED des ports suivent l’état du lien et du spanning tree.' },
+      { en: '<b>Saves like a switch.</b> write memory, reload and erase startup-config behave as expected.', fr: '<b>Enregistre comme un switch.</b> write memory, reload et erase startup-config se comportent comme prévu.' },
+      { en: '<b>Stays on your device.</b> The saved config lives in your browser, nothing goes online.', fr: '<b>Reste sur votre appareil.</b> La config enregistrée reste dans votre navigateur, rien ne part en ligne.' }
+    ],
+    steps: [
+      { en: 'Open <b>catalab.novafox.fr</b> in any web browser.', fr: 'Ouvrez <b>catalab.novafox.fr</b> dans n’importe quel navigateur.' },
+      { en: 'Press Enter in the console, type <b>enable</b>, then configure the switch like a real one.', fr: 'Appuyez sur Entrée dans la console, tapez <b>enable</b>, puis configurez le switch comme un vrai.' },
+      { en: 'Open the Ports tab to plug devices in, and use <b>Reset</b> to start again from a blank switch.', fr: 'Ouvrez l’onglet Ports pour brancher des appareils, et utilisez <b>Réinitialiser</b> pour repartir d’un switch vierge.' }
+    ],
+    primary: { url: 'https://catalab.novafox.fr', label: { en: 'Open Catalab', fr: 'Ouvrir Catalab' }, icon: 'open' }
+  },
+  {
     id: 'switchdeck', name: 'SwitchDeck', icon: 'switchdeck.svg', shots: ['switchdeck-1.jpg', 'switchdeck-2.jpg', 'switchdeck-3.jpg', 'switchdeck-4.jpg'],
     kind: { en: 'Windows app for Cisco switches', fr: 'Appli Windows pour switchs Cisco' },
     platform: 'windows', langs: 'EN / FR',

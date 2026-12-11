@@ -228,10 +228,10 @@ function build() {
   ].filter(([p]) => shownApps.some(a => a.platform === p));
   page({
     path: '/apps/', nav: 'apps', title: { en: 'Apps and software · NovaFox', fr: 'Applis et logiciels · NovaFox' },
-    desc: 'Free NovaFox apps: Planizo for site plans, MouseFence, ScreenCycle and SwitchDeck for Windows, Edgeview and WiseKiosk for Android and TaskWeb for Chrome.',
+    desc: 'Free NovaFox apps: Planizo for site plans, Catalab to practise on a Cisco switch, MouseFence, ScreenCycle and SwitchDeck for Windows, Edgeview and WiseKiosk for Android and TaskWeb for Chrome.',
     ld: { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: shownApps.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${HOST}/apps/${a.id}/`, name: a.name })) },
     body: (x, al) => `<div class="wrap">
-  <div class="prose">${x({ en: 'Apps and software', fr: 'Applis et logiciels' }, 'h1')}${x({ en: 'Free tools that each solve one problem well. Their code is public on GitHub, and none of them send your data to NovaFox.', fr: 'Des outils gratuits qui règlent chacun bien un problème. Leur code est public sur GitHub, et aucun n’envoie vos données à NovaFox.' }, 'p', 'class="intro"')}</div>
+  <div class="prose">${x({ en: 'Apps and software', fr: 'Applis et logiciels' }, 'h1')}${x({ en: 'Free tools that each solve one problem well. Most have public code on GitHub, and none of them send your data to NovaFox.', fr: 'Des outils gratuits qui règlent chacun bien un problème. La plupart ont leur code public sur GitHub, et aucun n’envoie vos données à NovaFox.' }, 'p', 'class="intro"')}</div>
   <div class="filters" role="group" ${al({ en: 'Filter apps', fr: 'Filtrer les applis' })}>
     <button type="button" class="chip on" data-all aria-pressed="true">${x({ en: 'All', fr: 'Toutes' })}</button>
     ${chips.map(([p, l]) => `<button type="button" class="chip" data-platform="${p}" aria-pressed="false">${x(l)}</button>`).join('')}
@@ -251,7 +251,7 @@ function build() {
       desc: `${a.name}: ${a.short.en}`,
       ld: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: a.name, description: a.short.en, applicationCategory: a.id === 'planizo' ? 'DesignApplication' : 'UtilitiesApplication', operatingSystem: PLAT[a.platform].os, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, url: `${HOST}/apps/${a.id}/`, image: `${HOST}/assets/media/${a.shots[0]}` },
       body: x => {
-        const pr = `<a class="btn btn-primary" href="${a.primary.url}">${ic(a.primary.icon)}${x(a.primary.label)}</a><a class="btn btn-ghost" href="${a.source}">${ic('github')}${x(K.src)}</a>`;
+        const pr = `<a class="btn btn-primary" href="${a.primary.url}">${ic(a.primary.icon)}${x(a.primary.label)}</a>${a.source ? `<a class="btn btn-ghost" href="${a.source}">${ic('github')}${x(K.src)}</a>` : ''}`;
         return `<div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/apps/">${x({ en: 'Apps', fr: 'Applis' })}</a>${ic('next')}<span>${esc(a.name)}</span></nav>
   <div class="dhero"><img src="/assets/media/${a.icon}" alt="" width="88" height="88"><div class="t"><h1>${esc(a.name)}</h1>${x(a.short, 'p')}${tags(x, appTags(a))}</div></div>
@@ -385,7 +385,7 @@ function privacyBody(x) {
   ])}
   ${p({ en: 'Display names and scores appear publicly on leaderboards. Online game data is kept while your account is in use and deleted when you ask for it.', fr: 'Les noms et scores apparaissent publiquement dans les classements. Les données des jeux en ligne sont conservées tant que votre compte est utilisé et supprimées sur demande.' })}
   ${h({ en: 'Apps', fr: 'Applis' })}
-  ${p({ en: 'Planizo runs in your browser and saves plans as files on your device. MouseFence, ScreenCycle, SwitchDeck, Edgeview, WiseKiosk and TaskWeb run on your own device. None of them send your files or settings to NovaFox.', fr: 'Planizo tourne dans votre navigateur et enregistre les plans en fichiers sur votre appareil. MouseFence, ScreenCycle, SwitchDeck, Edgeview, WiseKiosk et TaskWeb tournent sur votre propre appareil. Aucune ne transmet vos fichiers ou réglages à NovaFox.' })}
+  ${p({ en: 'Planizo runs in your browser and saves plans as files on your device. Catalab runs in your browser and keeps its config there. MouseFence, ScreenCycle, SwitchDeck, Edgeview, WiseKiosk and TaskWeb run on your own device. None of them send your files or settings to NovaFox.', fr: 'Planizo tourne dans votre navigateur et enregistre les plans en fichiers sur votre appareil. Catalab tourne dans votre navigateur et y garde sa config. MouseFence, ScreenCycle, SwitchDeck, Edgeview, WiseKiosk et TaskWeb tournent sur votre propre appareil. Aucune ne transmet vos fichiers ou réglages à NovaFox.' })}
   ${h({ en: 'Children', fr: 'Enfants' })}
   ${p({ en: 'The games are made for a general audience. If you are under 15, please ask a parent before signing in to an online game.', fr: 'Les jeux s’adressent à tous les publics. Si vous avez moins de 15 ans, demandez à un parent avant de vous connecter à un jeu en ligne.' })}
   ${h({ en: 'Your rights', fr: 'Vos droits' })}
