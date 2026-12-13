@@ -150,6 +150,7 @@ const PLAT = {
   windows: { tag: { en: 'Windows', fr: 'Windows' }, fact: { en: 'Windows', fr: 'Windows' }, os: 'Windows' },
   android: { tag: { en: 'Android', fr: 'Android' }, fact: { en: 'Android', fr: 'Android' }, os: 'Android' },
   chrome: { tag: { en: 'Chrome', fr: 'Chrome' }, fact: { en: 'Google Chrome', fr: 'Google Chrome' }, os: 'Google Chrome' },
+  minecraft: { tag: { en: 'Minecraft mod', fr: 'Mod Minecraft' }, fact: { en: 'Minecraft Java 1.21.11 with Fabric', fr: 'Minecraft Java 1.21.11 avec Fabric' }, os: 'Minecraft Java Edition' },
   pcphone: { tag: { en: 'Windows + Android', fr: 'Windows + Android' }, fact: { en: 'Windows PC and Android phone', fr: 'PC Windows et téléphone Android' }, os: 'Windows, Android', covers: ['windows', 'android'] }
 };
 const LANGS = { 'EN / FR': { en: 'English, French', fr: 'Anglais, français' }, EN: { en: 'English', fr: 'Anglais' } };
@@ -226,11 +227,11 @@ function build() {
   });
 
   const chips = [
-    ['web', PLAT.web.tag], ['windows', PLAT.windows.tag], ['android', PLAT.android.tag], ['chrome', PLAT.chrome.tag]
+    ['web', PLAT.web.tag], ['windows', PLAT.windows.tag], ['android', PLAT.android.tag], ['chrome', PLAT.chrome.tag], ['minecraft', PLAT.minecraft.tag]
   ].filter(([p]) => shownApps.some(a => covers(a).includes(p)));
   page({
     path: '/apps/', nav: 'apps', title: { en: 'Apps and software · NovaFox', fr: 'Applis et logiciels · NovaFox' },
-    desc: 'Free NovaFox apps: Planizo for site plans, Catalab to practise on a Cisco switch, MouseFence, ScreenCycle and SwitchDeck for Windows, Twinphone for Windows and Android, Edgeview and WiseKiosk for Android and TaskWeb for Chrome.',
+    desc: 'Free NovaFox apps: Planizo for site plans, Catalab to practise on a Cisco switch, MouseFence, ScreenCycle and SwitchDeck for Windows, Twinphone for Windows and Android, Edgeview and WiseKiosk for Android, TaskWeb for Chrome and TaskBlocks for Minecraft.',
     ld: { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: shownApps.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${HOST}/apps/${a.id}/`, name: a.name })) },
     body: (x, al) => `<div class="wrap">
   <div class="prose">${x({ en: 'Apps and software', fr: 'Applis et logiciels' }, 'h1')}${x({ en: 'Free tools that each solve one problem well. Their code is public on GitHub, and none of them send your data to NovaFox.', fr: 'Des outils gratuits qui règlent chacun bien un problème. Leur code est public sur GitHub, et aucun n’envoie vos données à NovaFox.' }, 'p', 'class="intro"')}</div>

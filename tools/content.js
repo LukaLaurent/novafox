@@ -226,6 +226,29 @@ const apps = [
     source: 'https://github.com/LukaLaurent/TaskWeb',
   },
   {
+    id: 'taskblocks', name: 'TaskBlocks', icon: 'taskblocks.svg', shots: ['taskblocks-1.jpg', 'taskblocks-2.jpg'],
+    kind: { en: 'Minecraft mod for automation scripts', fr: 'Mod Minecraft pour scripts d’automatisation' },
+    platform: 'minecraft', langs: 'EN',
+    short: { en: 'Write small scripts or record your moves, then replay them in Minecraft with one key.', fr: 'Écrivez de petits scripts ou enregistrez vos gestes, puis rejouez-les dans Minecraft d’une touche.' },
+    about: [
+      { en: 'TaskBlocks is a client-side Fabric mod that runs simple text scripts inside Minecraft. Move, mine, click, type in chat and wait, with variables, conditions, loops and functions when you need them.', fr: 'TaskBlocks est un mod Fabric côté client qui exécute de simples scripts texte dans Minecraft. Se déplacer, miner, cliquer, écrire dans le chat et attendre, avec variables, conditions, boucles et fonctions si besoin.' },
+      { en: 'You do not have to write anything by hand: the macro recorder turns your own movement into a working script. Nothing is needed on the server.', fr: 'Rien ne vous oblige à écrire à la main : l’enregistreur de macro transforme vos propres gestes en script prêt à l’emploi. Rien à installer sur le serveur.' }
+    ],
+    features: [
+      { en: '<b>In-game manager.</b> Press J to create, run and organise your scripts.', fr: '<b>Gestionnaire en jeu.</b> Appuyez sur J pour créer, lancer et ranger vos scripts.' },
+      { en: '<b>A real little language.</b> Variables, if, loops, functions and maths.', fr: '<b>Un vrai petit langage.</b> Variables, conditions, boucles, fonctions et calculs.' },
+      { en: '<b>Event listeners.</b> React to low health, a full inventory or a nearby mob.', fr: '<b>Écouteurs d’événements.</b> Réagissez à une vie basse, un inventaire plein ou un monstre proche.' },
+      { en: '<b>Macro recorder.</b> Record your moves and camera into a script.', fr: '<b>Enregistreur de macro.</b> Enregistrez vos gestes et la caméra dans un script.' }
+    ],
+    steps: [
+      { en: 'Install Fabric Loader for Minecraft 1.21.11 and put Fabric API in your <b>mods</b> folder.', fr: 'Installez Fabric Loader pour Minecraft 1.21.11 et placez Fabric API dans le dossier <b>mods</b>.' },
+      { en: 'Download the TaskBlocks <b>.jar</b> from GitHub and put it in the same <b>mods</b> folder.', fr: 'Téléchargez le fichier <b>.jar</b> de TaskBlocks sur GitHub et placez-le dans ce même dossier <b>mods</b>.' },
+      { en: 'Start the game and press <b>J</b> to open the script menu.', fr: 'Lancez le jeu et appuyez sur <b>J</b> pour ouvrir le menu des scripts.' }
+    ],
+    primary: { url: 'https://github.com/LukaLaurent/TaskBlocks/releases/latest', label: { en: 'Download', fr: 'Télécharger' }, icon: 'download' },
+    source: 'https://github.com/LukaLaurent/TaskBlocks',
+  },
+  {
     id: 'veyra', hidden: true, name: 'Veyra', icon: 'veyra.svg', shots: ['veyra-1.jpg', 'veyra-2.jpg', 'veyra-3.jpg'],
     kind: { en: 'OSINT toolkit', fr: 'Boîte à outils OSINT' },
     platform: 'windows', langs: 'EN',
