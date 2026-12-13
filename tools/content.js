@@ -105,8 +105,8 @@ const apps = [
     ],
     steps: [
       { en: 'Install <b>Node.js</b> from nodejs.org if you do not have it yet.', fr: 'Installez <b>Node.js</b> depuis nodejs.org si vous ne l’avez pas encore.' },
-      { en: 'Download the zip from GitHub, extract it where you want to keep it and double-click <b>Linewatch.cmd</b>.', fr: 'Téléchargez le zip depuis GitHub, extrayez-le là où vous voulez le garder et double-cliquez sur <b>Linewatch.cmd</b>.' },
-      { en: 'Choose your shortcuts and Start with Windows in the welcome screen, then leave it running.', fr: 'Choisissez vos raccourcis et le démarrage avec Windows dans l’écran d’accueil, puis laissez-le tourner.' }
+      { en: 'Download the zip from GitHub, extract it and double-click <b>Linewatch.cmd</b>.', fr: 'Téléchargez le zip depuis GitHub, extrayez-le et double-cliquez sur <b>Linewatch.cmd</b>.' },
+      { en: 'Choose <b>Install on this PC</b>: Linewatch moves to its own folder and adds its shortcuts, so you can delete the download. Then leave it running.', fr: 'Choisissez <b>Installer sur ce PC</b> : Linewatch s’installe dans son propre dossier et ajoute ses raccourcis, vous pouvez supprimer le téléchargement. Puis laissez-le tourner.' }
     ],
     primary: { url: 'https://github.com/LukaLaurent/linewatch/archive/refs/heads/main.zip', label: { en: 'Download', fr: 'Télécharger' }, icon: 'download' },
     source: 'https://github.com/LukaLaurent/linewatch',
