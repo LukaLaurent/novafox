@@ -89,6 +89,29 @@ const apps = [
     source: 'https://github.com/LukaLaurent/ScreenCycle',
   },
   {
+    id: 'linewatch', name: 'Linewatch', icon: 'linewatch.svg', shots: ['linewatch-1.jpg', 'linewatch-2.jpg', 'linewatch-3.jpg'],
+    kind: { en: 'Windows app for your connection', fr: 'Appli Windows pour votre connexion' },
+    platform: 'windows', langs: 'EN / FR',
+    short: { en: 'Watches your network all day and tells you why it drops: cable, driver, router, Wi-Fi or provider.', fr: 'Surveille votre réseau toute la journée et vous dit pourquoi il coupe : câble, pilote, box, Wi-Fi ou opérateur.' },
+    about: [
+      { en: 'Leave Linewatch open and it checks your connection every second, from the cable to the router, the internet and DNS. Every drop or slow spell becomes an incident with the moment it started, how long it lasted and what was broken.', fr: 'Laissez Linewatch ouvert et il vérifie votre connexion chaque seconde, du câble à la box, à internet et au DNS. Chaque coupure ou ralentissement devient un incident avec son début, sa durée et ce qui ne marchait pas.' },
+      { en: 'For each incident it names the likely cause, says how sure it is and shows why, then tells you what to try. It reads Windows events too, so driver resets, sleep and Wi-Fi drops are told apart from real outages.', fr: 'Pour chaque incident, il donne la cause probable, dit à quel point il en est sûr et montre pourquoi, puis vous dit quoi essayer. Il lit aussi les événements de Windows, pour séparer les redémarrages de pilote, la veille et les décrochages Wi-Fi des vraies coupures.' }
+    ],
+    features: [
+      { en: '<b>Cable check.</b> Spots a link that falls from 1 Gbps to 100 Mbps and points at the pair that is likely damaged.', fr: '<b>Contrôle du câble.</b> Repère un lien qui passe de 1 Gbit/s à 100 Mbit/s et désigne la paire sans doute abîmée.' },
+      { en: '<b>Health checks.</b> Old drivers, energy saving options and settings known to cause drops.', fr: '<b>Bilan de santé.</b> Pilotes anciens, options d’économie d’énergie et réglages connus pour faire couper.' },
+      { en: '<b>History and reports.</b> 30 days at a glance, and a report to send to your provider.', fr: '<b>Historique et rapports.</b> 30 jours d’un coup d’œil, et un rapport à envoyer à votre opérateur.' },
+      { en: '<b>Stays on your device.</b> Everything is recorded on this PC. Nothing is sent to NovaFox.', fr: '<b>Reste sur votre appareil.</b> Tout est enregistré sur ce PC. Rien n’est envoyé à NovaFox.' }
+    ],
+    steps: [
+      { en: 'Install <b>Node.js</b> from nodejs.org if you do not have it yet.', fr: 'Installez <b>Node.js</b> depuis nodejs.org si vous ne l’avez pas encore.' },
+      { en: 'Download the zip from GitHub, extract it where you want to keep it and double-click <b>Linewatch.cmd</b>.', fr: 'Téléchargez le zip depuis GitHub, extrayez-le là où vous voulez le garder et double-cliquez sur <b>Linewatch.cmd</b>.' },
+      { en: 'Choose your shortcuts and Start with Windows in the welcome screen, then leave it running.', fr: 'Choisissez vos raccourcis et le démarrage avec Windows dans l’écran d’accueil, puis laissez-le tourner.' }
+    ],
+    primary: { url: 'https://github.com/LukaLaurent/linewatch/archive/refs/heads/main.zip', label: { en: 'Download', fr: 'Télécharger' }, icon: 'download' },
+    source: 'https://github.com/LukaLaurent/linewatch',
+  },
+  {
     id: 'catalab', name: 'Catalab', icon: 'catalab.svg', shots: ['catalab-1.jpg', 'catalab-2.jpg', 'catalab-3.jpg'],
     kind: { en: 'Web app to practise on a Cisco switch', fr: 'Appli web pour s’entraîner sur un switch Cisco' },
     platform: 'web', langs: 'EN / FR',
