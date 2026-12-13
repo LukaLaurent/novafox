@@ -213,8 +213,20 @@ footer.foot nav a:hover, .linkbtn:hover { color: var(--orange-text); }
 .game { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; transition: transform 200ms var(--ease), box-shadow 200ms var(--ease), border-color 200ms var(--ease); min-width: 0; }
 .game:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--orange); }
 .game .ban { position: relative; display: block; aspect-ratio: 16 / 9; background: #16191D; overflow: hidden; }
-.game .ban img { width: 100%; height: 100%; object-fit: cover; transition: transform 400ms var(--ease); }
-.game:hover .ban img { transform: scale(1.04); }
+.game .ban img { width: 100%; height: 100%; object-fit: cover; }
+.game .ban .art { transition: transform 400ms var(--ease); }
+.game:hover .ban .art { transform: scale(1.04); }
+.game .ban .hv { position: absolute; inset: 0; opacity: 0; transition: opacity 250ms var(--ease); background: #16191D; pointer-events: none; }
+.game .ban.on .hv { opacity: 1; }
+.game .ban .hv img, .game .ban .hv video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.game .ban .hv img { opacity: 0; transition: opacity 300ms var(--ease); }
+.game .ban .hv img.on { opacity: 1; }
+.game .ban .bars { position: absolute; left: 12px; right: 12px; bottom: 10px; display: flex; gap: 6px; }
+.game .ban .bars i { flex: 1; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .35); overflow: hidden; position: relative; }
+.game .ban .bars i::after { content: ''; position: absolute; inset: 0; background: #fff; transform: scaleX(0); transform-origin: left; }
+.game .ban .bars i.done::after { transform: scaleX(1); }
+.game .ban .bars i.on::after { animation: nfbar 1400ms linear forwards; }
+@keyframes nfbar { to { transform: scaleX(1); } }
 .game .gb { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
 .game .head { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .game .head img { width: 48px; height: 48px; border-radius: 13px; flex: none; margin-top: -40px; border: 3px solid var(--surface); box-shadow: var(--shadow-md); background: var(--surface); }

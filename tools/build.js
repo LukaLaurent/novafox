@@ -171,7 +171,7 @@ function cardApp(x, a) {
   return `<a class="card" href="/apps/${a.id}/" data-platform="${covers(a).join(' ')}" data-fr="${a.langs.includes('FR') ? 1 : 0}"><div class="head"><img src="/assets/media/${a.icon}" alt="" width="52" height="52" loading="lazy"><span>${x(a.name, 'h3')}${x(a.kind, 'small')}</span></div>${x(a.short, 'p')}${tags(x, appTags(a))}<span class="more">${x(K.more)}${ic('next')}</span></a>`;
 }
 function cardGame(x, g) {
-  return `<article class="game"><a class="ban" href="/games/${g.id}/" tabindex="-1" aria-hidden="true"><img src="/assets/media/${g.shots[0]}" alt="" width="1920" height="1080" loading="lazy"></a><div class="gb"><div class="head"><img src="/assets/media/${g.icon}" alt="" width="48" height="48"><span><h3><a href="/games/${g.id}/">${esc(g.name)}</a></h3>${x(g.kind, 'small')}</span></div>${x(g.short, 'p')}${tags(x, gameTags(g))}<div class="acts"><a class="btn btn-primary btn-sm" href="${g.url}">${ic('play')}${x(K.play)}</a><a class="btn btn-ghost btn-sm" href="/games/${g.id}/">${x(K.details)}</a></div></div></article>`;
+  return `<article class="game"><a class="ban" href="/games/${g.id}/" tabindex="-1" aria-hidden="true" data-shots="${g.shots.map(m => '/assets/media/' + m).join(' ')}"${g.video ? ` data-video="/assets/media/${g.video}"` : ''}><img class="art" src="/assets/media/${g.id}-art.svg" alt="" width="1600" height="900" loading="lazy"></a><div class="gb"><div class="head"><img src="/assets/media/${g.icon}" alt="" width="48" height="48"><span><h3><a href="/games/${g.id}/">${esc(g.name)}</a></h3>${x(g.kind, 'small')}</span></div>${x(g.short, 'p')}${tags(x, gameTags(g))}<div class="acts"><a class="btn btn-primary btn-sm" href="${g.url}">${ic('play')}${x(K.play)}</a><a class="btn btn-ghost btn-sm" href="/games/${g.id}/">${x(K.details)}</a></div></div></article>`;
 }
 function gallery(x, item) {
   const alt = esc(item.name);
@@ -267,7 +267,7 @@ function build() {
 
   page({
     path: '/games/', nav: 'games', title: { en: 'Free browser games · NovaFox', fr: 'Jeux gratuits dans le navigateur · NovaFox' },
-    desc: 'Free NovaFox games that run in your browser on phone and PC: the Ninefold daily games, The Hexline tower defence, the Buzzworks idle game, the Emberhelm survival action game and the Deepfox digging game.',
+    desc: 'Free NovaFox games that run in your browser on phone and PC: the Ninefold daily games, The Hexline tower defence, the Buzzworks idle game, the Emberhelm survival action game, the Deepfox digging game and the MoonVault play money casino.',
     ld: { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: games.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: `${HOST}/games/${g.id}/`, name: g.name })) },
     body: (x, al) => `<div class="wrap">
   <div class="prose">${x({ en: 'Games', fr: 'Jeux' }, 'h1')}${x({ en: 'Free games that run right in your browser. No download and no install: play on your phone or your PC, in English or French.', fr: 'Des jeux gratuits qui tournent directement dans le navigateur. Sans téléchargement ni installation : jouez sur téléphone ou PC, en anglais ou en français.' }, 'p', 'class="intro"')}</div>
@@ -429,7 +429,7 @@ function redirects() {
 clean(OUT);
 build();
 redirects();
-const media = new Set(['nova.svg', ...shownApps.flatMap(a => [a.icon, ...a.shots]), ...games.flatMap(g => [g.icon, ...g.shots, ...(g.video ? [g.video, g.id + '-poster.jpg'] : [])])]);
+const media = new Set(['nova.svg', ...shownApps.flatMap(a => [a.icon, ...a.shots]), ...games.flatMap(g => [g.icon, g.id + '-art.svg', ...g.shots, ...(g.video ? [g.video, g.id + '-poster.jpg'] : [])])]);
 for (const m of media) if (!fs.existsSync(path.join(SRC, 'media', m))) throw new Error('missing media ' + m);
 copy('fonts', 'assets/fonts');
 fs.copyFileSync(path.join(SRC, 'style.css'), path.join(OUT, 'assets/style.css'));

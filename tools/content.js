@@ -346,12 +346,12 @@ const games = [
   },
   {
     id: 'deepfox', name: 'Deepfox', icon: 'deepfox.svg', url: 'https://deepfox.novafox.fr', shots: ['deepfox-1.jpg', 'deepfox-2.jpg', 'deepfox-3.jpg', 'deepfox-4.jpg'],
-    kind: { en: 'Digging game (test version)', fr: 'Jeu de forage (version test)' },
-    genre: { en: 'Test version', fr: 'Version test' }, account: { en: 'Not needed', fr: 'Aucun compte' }, saves: { en: 'On your device', fr: 'Sur votre appareil' },
+    kind: { en: 'Digging game', fr: 'Jeu de forage' },
+    genre: { en: 'Adventure', fr: 'Aventure' }, account: { en: 'Not needed', fr: 'Aucun compte' }, saves: { en: 'On your device', fr: 'Sur votre appareil' },
     short: { en: 'Dig into alien planets, bring your ore home before the fuel runs out, and face what sleeps at each core.', fr: 'Creusez des planètes inconnues, rapportez votre minerai avant la panne sèche et affrontez ce qui dort au cœur de chacune.' },
     about: [
       { en: 'Deepfox puts you in a small drilling pod with a fox at the controls. Every trip is a choice: turn back with what you have, or go a little deeper for something rarer. The further down you go, the less you can see.', fr: 'Dans Deepfox, vous pilotez une petite capsule de forage avec un renard aux commandes. Chaque sortie est un choix : rentrer avec ce que vous avez, ou descendre un peu plus pour un minerai plus rare. Plus vous descendez, moins vous y voyez.' },
-      { en: 'This is an early test version. The whole game is playable, but balance may still change. Your progress stays in this browser, and may not carry over to the final version.', fr: 'Ceci est une première version de test. Tout le jeu est jouable, mais l’équilibrage peut encore changer. Votre progression reste dans ce navigateur et pourrait ne pas être reprise dans la version finale.' }
+      { en: 'Each planet hides its own ground, creatures and treasures, and a boss waits at every core. Sell what you bring back, upgrade the pod, and push a little further on every trip. Your progress stays in this browser.', fr: 'Chaque planète cache son sol, ses créatures et ses trésors, et un boss attend au cœur de chacune. Vendez ce que vous rapportez, améliorez la capsule et allez un peu plus loin à chaque sortie. Votre progression reste dans ce navigateur.' }
     ],
     features: [
       { en: '<b>Four planets, four bosses.</b> Each world has its own ground, ore, creatures and dangers.', fr: '<b>Quatre planètes, quatre boss.</b> Chaque monde a son sol, ses minerais, ses créatures et ses dangers.' },
@@ -370,6 +370,32 @@ const games = [
       [{ en: '1 to 4', fr: '1 à 4' }, { en: 'Use a supply', fr: 'Utiliser une provision' }],
       [{ en: 'E', fr: 'E' }, { en: 'Open the base', fr: 'Ouvrir la base' }],
       [{ en: 'Drag (phone)', fr: 'Glisser (téléphone)' }, { en: 'Move in any direction', fr: 'Se déplacer dans toutes les directions' }]
+    ],
+  },
+  {
+    id: 'moonvault', name: 'MoonVault', icon: 'moonvault.svg', url: 'https://moonvault.novafox.fr', shots: ['moonvault-1.jpg', 'moonvault-2.jpg', 'moonvault-3.jpg', 'moonvault-4.jpg', 'moonvault-5.jpg'],
+    kind: { en: 'Play money casino', fr: 'Casino en argent fictif' },
+    genre: { en: 'Casino, play money', fr: 'Casino, argent fictif' }, account: { en: 'Google sign-in optional', fr: 'Connexion Google facultative' }, saves: { en: 'On your device, online if signed in', fr: 'Sur votre appareil, en ligne si connecté' },
+    short: { en: 'Slot machines, poker, a 3D coin pusher and live duels, all with free MoonCoins. No real money, ever.', fr: 'Machines à sous, poker, pousse-pièces en 3D et duels en direct, le tout avec des MoonCoins gratuits. Jamais d’argent réel.' },
+    about: [
+      { en: 'MoonVault is a casino under a night sky where every coin is free. Spin themed slot machines, sit at a poker or blackjack table, drop coins in a 3D coin pusher or try quick games like Plinko, Mines and Crash.', fr: 'MoonVault est un casino sous un ciel de nuit où chaque pièce est gratuite. Lancez des machines à sous à thème, asseyez-vous à une table de poker ou de blackjack, lâchez des pièces dans un pousse-pièces en 3D ou essayez des jeux rapides comme Plinko, Mines et Crash.' },
+      { en: 'MoonCoins have no value: they cannot be bought, sold or cashed out. Play alone on your device, or sign in with Google to meet other players at live tables, in duels and on the leaderboard.', fr: 'Les MoonCoins n’ont aucune valeur : ils ne s’achètent pas, ne se vendent pas et ne s’échangent pas. Jouez seul sur votre appareil, ou connectez-vous avec Google pour retrouver d’autres joueurs aux tables en direct, en duel et au classement.' }
+    ],
+    features: [
+      { en: '<b>Play money only.</b> Free MoonCoins and a daily gift, nothing to buy.', fr: '<b>Argent fictif uniquement.</b> Des MoonCoins gratuits et un cadeau par jour, rien à acheter.' },
+      { en: '<b>Lots of slot machines.</b> Each with its own theme, bonus game and free spins.', fr: '<b>Plein de machines à sous.</b> Chacune avec son thème, son jeu bonus et ses tours gratuits.' },
+      { en: '<b>Live tables and duels.</b> Poker, blackjack, roulette and quick duels against players or bots.', fr: '<b>Tables et duels en direct.</b> Poker, blackjack, roulette et duels rapides contre des joueurs ou des bots.' },
+      { en: '<b>3D coin pusher.</b> Six machines with prizes, bonus coins and jackpots.', fr: '<b>Pousse-pièces en 3D.</b> Six machines avec des lots, des pièces bonus et des jackpots.' }
+    ],
+    steps: [
+      { en: 'Pick Solo to play on your device, or sign in with Google to play online.', fr: 'Choisissez Solo pour jouer sur votre appareil, ou connectez-vous avec Google pour jouer en ligne.' },
+      { en: 'Choose a game in the lobby and set your bet.', fr: 'Choisissez un jeu dans le hall et réglez votre mise.' },
+      { en: 'Claim your daily gift and rewards to keep playing.', fr: 'Récupérez votre cadeau du jour et vos récompenses pour continuer à jouer.' },
+      { en: 'Climb the VIP levels and the leaderboard.', fr: 'Grimpez dans les niveaux VIP et au classement.' }
+    ],
+    controls: [
+      [{ en: 'Tap or click', fr: 'Toucher ou cliquer' }, { en: 'Bet, spin and play', fr: 'Miser, lancer et jouer' }],
+      ['<kbd>Space</kbd>', { en: 'Bet or spin again', fr: 'Miser ou relancer' }]
     ],
   }
 ];
