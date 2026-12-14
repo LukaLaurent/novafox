@@ -194,6 +194,33 @@ function moonvault() {
   return svg(defs, `<rect width="${W}" height="${H}" fill="url(#bg)"/>${sky(r, 90, H)}<circle cx="1290" cy="220" r="260" fill="url(#mh)"/><path transform="translate(1290 220)" d="M50 -140 A150 150 0 1 0 140 70 A118 118 0 0 1 50 -140Z" fill="url(#gold)" filter="url(#g20)"/><circle cx="1180" cy="250" r="16" fill="#E8A83A" opacity=".5"/><circle cx="1230" cy="320" r="10" fill="#E8A83A" opacity=".5"/>${[[1470, 90, 18], [1080, 120, 12], [1530, 330, 10]].map(([x, y, s]) => `<polygon points="${star(x, y, s, .3, 4)}" fill="#fff" filter="url(#g6)"/>`).join('')}${slot}${chips(1000, 780, '#3AD8FF', 5)}${chips(1460, 820, '#FF3B6B', 4)}${card(1180, 590, -14, 'A', '#1B1530', spade)}${card(1330, 610, 12, 'K', '#E0244E', heart)}${coins}`);
 }
 
-const ART = { ninefold, hexline, buzzworks, emberhelm, deepfox, moonvault };
+function vectorforge() {
+  const r = rng(51);
+  const T = 64, ox = 32, oy = 2;
+  let grid = '';
+  for (let x = 0; x <= W; x += T) grid += `<line x1="${x}" y1="0" x2="${x}" y2="${H}"/>`;
+  for (let y = 0; y <= H; y += T) grid += `<line x1="0" y1="${y}" x2="${W}" y2="${y}"/>`;
+  const cx = 800, cy = 450;
+  const lane = 'M-40 130 H320 V322 H576 V450 H736 M1640 770 H1220 V578 H1024 V450 H864 M800 -40 V160 H930 V386';
+  const tower = (x, y, c, k) => { const g = k === 0 ? '<polygon points="0,-18 16,12 -16,12" fill="none" stroke="' + c + '" stroke-width="5" stroke-linejoin="round"/>' : k === 1 ? '<circle r="14" fill="none" stroke="' + c + '" stroke-width="5"/><circle r="4" fill="' + c + '"/>' : '<path d="M-14 -14 L14 14 M14 -14 L-14 14" stroke="' + c + '" stroke-width="5" stroke-linecap="round"/>';
+    return `<g transform="translate(${x} ${y})" filter="url(#g10)"><rect x="-26" y="-26" width="52" height="52" rx="10" fill="#0A1126" stroke="${c}" stroke-width="4"/>${g}</g>`; };
+  const bld = (x, y, c) => `<g transform="translate(${x} ${y})" filter="url(#g10)"><rect x="-56" y="-56" width="112" height="112" rx="16" fill="#0A1126" stroke="${c}" stroke-width="4"/><rect x="-32" y="-26" width="64" height="14" rx="5" fill="none" stroke="${c}" stroke-width="4"/><rect x="-32" y="-4" width="64" height="14" rx="5" fill="none" stroke="${c}" stroke-width="4"/><rect x="-32" y="18" width="64" height="14" rx="5" fill="none" stroke="${c}" stroke-width="4"/></g>`;
+  const towers = [[672, 386, '#FF9A3C', 0], [928, 514, '#FF9A3C', 0], [672, 514, '#35E0FF', 1], [928, 322, '#3DFF9A', 2], [480, 258, '#35E0FF', 1], [1120, 642, '#FF9A3C', 0], [1056, 386, '#B46BFF', 1], [416, 386, '#3DFF9A', 2], [864, 96, '#35E0FF', 1], [1312, 706, '#3DFF9A', 2]].map(t => tower(...t)).join('');
+  const blds = bld(544, 578, '#A78BFF') + bld(1056, 224, '#A78BFF') + bld(288, 578, '#3DFF9A') + bld(1312, 450, '#35E0FF');
+  let links = '';
+  for (const [x1, y1, x2, y2] of [[544, 578, 736, 450], [1056, 224, 864, 400], [288, 578, 488, 578], [1312, 450, 1112, 450], [1056, 224, 1056, 330]]) links += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#35E0FF" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round" opacity=".8"/>`;
+  const foe = (x, y, s, a) => `<polygon transform="translate(${x} ${y}) rotate(${a})" points="0,${-s} ${f(s * .87)},${f(s / 2)} ${f(-s * .87)},${f(s / 2)}" fill="#2A0A1E" stroke="#FF4FA3" stroke-width="4" stroke-linejoin="round" filter="url(#g6)"/>`;
+  let foes = '';
+  for (const [x, y, s] of [[120, 130, 18], [230, 130, 14], [320, 220, 16], [1500, 770, 20], [1380, 770, 14], [1220, 680, 16], [800, 30, 14], [800, 110, 18]]) foes += foe(x, y, s, r() * 120);
+  let shots = '';
+  for (const [x1, y1, x2, y2, c] of [[672, 386, 560, 330, '#FF9A3C'], [480, 258, 330, 230, '#35E0FF'], [1120, 642, 1220, 690, '#FF9A3C'], [864, 96, 800, 108, '#35E0FF'], [1312, 706, 1380, 768, '#3DFF9A']]) shots += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="5" stroke-linecap="round" filter="url(#g6)"/>`;
+  const core = `<g transform="translate(${cx} ${cy})"><circle r="170" fill="url(#ch)"/><circle r="118" fill="none" stroke="#3DFF9A" stroke-width="4" opacity=".7" filter="url(#g6)"/><g transform="rotate(45)" filter="url(#g14)"><rect x="-70" y="-70" width="140" height="140" rx="20" fill="#0A1126" stroke="#35E0FF" stroke-width="8"/></g><path d="M-40 -36 L0 44 L40 -36" fill="none" stroke="url(#vg)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" filter="url(#g6)"/></g>`;
+  const rift = (x, y) => `<g transform="translate(${x} ${y})"><circle r="70" fill="url(#rh)"/><path d="M-8 -46 L10 -14 L-6 4 L12 40" fill="none" stroke="#FF4FA3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" filter="url(#g10)"/></g>`;
+  const sparks = Array.from({ length: 40 }, () => `<rect x="${f(r() * W)}" y="${f(r() * H)}" width="4" height="4" fill="${['#35E0FF', '#FF9A3C', '#3DFF9A'][Math.floor(r() * 3)]}" opacity="${f(.2 + r() * .5)}"/>`).join('');
+  const defs = rad('bg', [[0, '#0D1630'], [.6, '#0A1126'], [1, '#04060D']], '50%', '50%', '75%') + rad('ch', [[0, '#35E0FF', .35], [1, '#35E0FF', 0]]) + rad('rh', [[0, '#FF4FA3', .5], [1, '#FF4FA3', 0]]) + lin('vg', [[0, '#FFD23F'], [1, '#FF8A1F']]) + glow('g6', 6) + glow('g10', 10) + glow('g14', 14) + rad('vig', [[0, '#000', 0], [.65, '#000', 0], [1, '#000', .75]]);
+  return svg(defs, `<rect width="${W}" height="${H}" fill="url(#bg)"/><g stroke="#1B2850" stroke-width="2" opacity=".7" transform="translate(${ox} ${oy})">${grid}</g>${sparks}<path d="${lane}" fill="none" stroke="#FF4FA3" stroke-opacity=".35" stroke-width="62" stroke-linejoin="round"/><path d="${lane}" fill="none" stroke="#0A0D1E" stroke-width="52" stroke-linejoin="round"/><path d="${lane}" fill="none" stroke="#FF4FA3" stroke-opacity=".25" stroke-width="3" stroke-dasharray="10 18"/>${rift(60, 130)}${rift(1560, 770)}${rift(800, 0)}${links}${blds}${towers}${shots}${foes}${core}<rect width="${W}" height="${H}" fill="url(#vig)"/>`);
+}
+
+const ART = { ninefold, hexline, buzzworks, emberhelm, deepfox, moonvault, vectorforge };
 for (const [id, fn] of Object.entries(ART)) fs.writeFileSync(path.join(OUT, `${id}-art.svg`), fn());
 console.log('art written');

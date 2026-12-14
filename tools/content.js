@@ -311,6 +311,34 @@ const games = [
     ],
   },
   {
+    id: 'vectorforge', name: 'Vectorforge', icon: 'vectorforge.svg', url: 'https://vectorforge.novafox.fr', shots: ['vectorforge-1.jpg', 'vectorforge-2.jpg', 'vectorforge-3.jpg', 'vectorforge-4.jpg'],
+    kind: { en: 'Factory defence game', fr: 'Jeu de défense d’usine' },
+    genre: { en: 'Strategy', fr: 'Stratégie' }, account: { en: 'Google sign-in required', fr: 'Connexion Google obligatoire' }, saves: { en: 'Online, on our server', fr: 'En ligne, sur notre serveur' }, video: 'vectorforge.webm',
+    short: { en: 'Build a neon factory around the last core, power your towers with what it makes, and hold an endless grid against the rifts.', fr: 'Construisez une usine néon autour du dernier noyau, alimentez vos tours avec ce qu’elle produit et tenez une grille sans fin face aux failles.' },
+    about: [
+      { en: 'Vectorforge mixes a factory game with a tower defence on one big grid you can zoom in and out of. Drills mine ore, smelters and labs turn it into plates, circuits and data, and every tower you build guards the lanes that lead from the rifts to your core.', fr: 'Vectorforge mêle jeu d’usine et tower defense sur une grande grille que l’on peut zoomer à volonté. Les foreuses extraient le minerai, les fonderies et les labos le transforment en plaques, circuits et données, et chaque tour protège les chemins qui mènent des failles à votre noyau.' },
+      { en: 'Grow the grid to reach richer ore, but every new ring can wake another rift. Pass exams to climb from hunter rank E to SS, raid harder rifts for runes and gear, and see how high you can push the threat. Your factory keeps working while you are away.', fr: 'Agrandissez la grille pour atteindre de meilleurs minerais, mais chaque nouvel anneau peut réveiller une faille. Passez des examens pour monter du rang de chasseur E à SS, raidez des failles plus dures pour des runes et de l’équipement, et voyez jusqu’où vous pouvez pousser la menace. Votre usine continue de tourner pendant votre absence.' }
+    ],
+    features: [
+      { en: '<b>Factory meets defence.</b> Mine, smelt and research to make your towers stronger.', fr: '<b>Usine et défense.</b> Extrayez, fondez et recherchez pour renforcer vos tours.' },
+      { en: '<b>Hunter ranks.</b> Pass an exam to open each new grade of rifts, from E to SS.', fr: '<b>Rangs de chasseur.</b> Passez un examen pour ouvrir chaque nouveau rang de failles, de E à SS.' },
+      { en: '<b>Weekly leaderboard.</b> The top 100 win diamonds and sigils every Monday.', fr: '<b>Classement hebdomadaire.</b> Les 100 premiers gagnent diamants et sigils chaque lundi.' },
+      { en: '<b>Runs on any computer.</b> Performance settings for older machines and phones.', fr: '<b>Tourne partout.</b> Des réglages de performances pour les machines et téléphones anciens.' }
+    ],
+    steps: [
+      { en: 'Watch the short intro, then place your first tower. The tutorial shows each step.', fr: 'Regardez la courte introduction, puis placez votre première tour. Le tutoriel montre chaque étape.' },
+      { en: 'Follow the directives to build drills, smelters and a lab.', fr: 'Suivez les directives pour construire foreuses, fonderies et un labo.' },
+      { en: 'Spend data on research and raise the threat when you feel strong.', fr: 'Dépensez les données en recherche et montez la menace quand vous vous sentez fort.' },
+      { en: 'Expand the grid, take your rank exams and raid the rifts.', fr: 'Agrandissez la grille, passez vos examens de rang et raidez les failles.' }
+    ],
+    controls: [
+      [{ en: 'Click or tap', fr: 'Cliquer ou toucher' }, { en: 'Build, select and upgrade', fr: 'Construire, sélectionner et améliorer' }],
+      [{ en: 'Drag and wheel (pinch)', fr: 'Glisser et molette (pincer)' }, { en: 'Move and zoom the grid', fr: 'Déplacer et zoomer la grille' }],
+      [{ en: 'Right click', fr: 'Clic droit' }, { en: 'Cancel placing', fr: 'Annuler la pose' }],
+      ['<kbd>R</kbd> <kbd>A</kbd> <kbd>G</kbd>', { en: 'Research, arsenal and guide', fr: 'Recherche, arsenal et guide' }]
+    ],
+  },
+  {
     id: 'hexline', name: 'The Hexline', icon: 'hexline.svg', url: 'https://hexline.novafox.fr', shots: ['hexline-1.jpg', 'hexline-2.jpg', 'hexline-3.jpg'],
     kind: { en: 'Tower defence game', fr: 'Jeu de tower defense' },
     genre: { en: 'Strategy', fr: 'Stratégie' }, account: { en: 'Google sign-in required', fr: 'Connexion Google obligatoire' }, saves: { en: 'Online, on our server', fr: 'En ligne, sur notre serveur' }, video: 'hexline.webm',
