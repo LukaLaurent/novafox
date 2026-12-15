@@ -193,6 +193,8 @@ const apps = [
       { en: '<b>A second phone.</b> Other apps and accounts, on the phone you already carry.', fr: '<b>Un second téléphone.</b> D’autres applis et comptes, sur le téléphone que vous avez déjà.' },
       { en: '<b>Fits your screen.</b> The virtual phone takes the size and shape of your real one.', fr: '<b>À la taille de votre écran.</b> Le téléphone virtuel prend la taille et la forme du vôtre.' },
       { en: '<b>Starts when you need it.</b> Open a phone that is off and the PC starts it for you.', fr: '<b>Démarre quand il faut.</b> Ouvrez un téléphone éteint et le PC le démarre pour vous.' },
+      { en: '<b>Your own keyboard.</b> Type with your phone’s keyboard, even on virtual phones that show none, like MuMu Player.', fr: '<b>Votre propre clavier.</b> Écrivez avec le clavier de votre téléphone, même sur les téléphones virtuels qui n’en affichent pas, comme MuMu Player.' },
+      { en: '<b>Floating button.</b> Turn it on for keyboard, back, home and more, one tap away, and move it where you like.', fr: '<b>Bouton flottant.</b> Activez-le pour avoir clavier, retour, accueil et plus à portée de pouce, et placez-le où vous voulez.' },
       { en: '<b>Stays on your network.</b> Your phone and PC talk directly over your Wi-Fi. Nothing is sent to NovaFox.', fr: '<b>Reste sur votre réseau.</b> Votre téléphone et votre PC se parlent directement par votre Wi-Fi. Rien n’est envoyé à NovaFox.' }
     ],
     steps: [
