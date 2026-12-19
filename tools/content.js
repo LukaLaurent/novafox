@@ -45,26 +45,28 @@ const apps = [
     source: 'https://github.com/LukaLaurent/myora'
   },
   {
-    id: 'mousefence', name: 'MouseFence', icon: 'mousefence.svg', shots: ['mousefence-1.jpg', 'mousefence-2.jpg'],
+    id: 'hemfold', name: 'Hemfold', formerly: ['mousefence'], icon: 'hemfold.svg', shots: ['hemfold-1.jpg', 'hemfold-2.jpg', 'hemfold-3.jpg'],
     kind: { en: 'Windows app for multiple screens', fr: 'Appli Windows pour plusieurs écrans' },
     platform: 'windows', langs: 'EN / FR',
     short: { en: 'Keeps your mouse on one screen. Press a shortcut to lock it, press it again to free it.', fr: 'Garde la souris sur un seul écran. Un raccourci pour la bloquer, un autre appui pour la libérer.' },
     about: [
-      { en: 'With two or more screens, it is easy to lose the mouse on the wrong one, or to slip off the edge of a game or a full screen app. MouseFence fixes that with one shortcut.', fr: 'Avec deux écrans ou plus, on perd vite la souris sur le mauvais écran, ou elle glisse hors d’un jeu ou d’une appli en plein écran. MouseFence règle ça avec un seul raccourci.' },
-      { en: 'Press the shortcut and the mouse stays on the screen it is on. Press it again and it moves freely. A small badge confirms each change, and the app waits quietly in the system tray.', fr: 'Appuyez sur le raccourci et la souris reste sur l’écran où elle se trouve. Un nouvel appui la libère. Un petit badge confirme chaque changement, et l’appli attend discrètement dans la zone de notification.' }
+      { en: 'With two or more screens, it is easy to lose the mouse on the wrong one, or to slip off the edge of a game or a full screen app. Hemfold fixes that with one shortcut.', fr: 'Avec deux écrans ou plus, on perd vite la souris sur le mauvais écran, ou elle glisse hors d’un jeu ou d’une appli en plein écran. Hemfold règle ça avec un seul raccourci.' },
+      { en: 'Press the shortcut and the mouse stays on the screen it is on. Press it again and it moves freely. A small badge confirms each change, and the app waits quietly in the system tray. Hemfold was called MouseFence before version 2.', fr: 'Appuyez sur le raccourci et la souris reste sur l’écran où elle se trouve. Un nouvel appui la libère. Un petit badge confirme chaque changement, et l’appli attend discrètement dans la zone de notification. Hemfold s’appelait MouseFence avant la version 2.' }
     ],
     features: [
       { en: '<b>Your shortcut.</b> Ctrl + Alt + L by default, change it to anything you like.', fr: '<b>Votre raccourci.</b> Ctrl + Alt + L par défaut, à changer comme vous voulez.' },
       { en: '<b>Stays locked.</b> The lock survives screen changes and apps that try to release it.', fr: '<b>Reste bloquée.</b> Le blocage tient malgré les changements d’écran et les applis qui essaient de le lever.' },
+      { en: '<b>Installs in one click.</b> Start menu, desktop shortcut and Windows Apps, with an Uninstall button in Settings.', fr: '<b>S’installe en un clic.</b> Menu Démarrer, raccourci sur le bureau et Applications Windows, avec un bouton Désinstaller dans les paramètres.' },
       { en: '<b>English or French.</b> Light, dark or system theme.', fr: '<b>Anglais ou français.</b> Thème clair, sombre ou système.' }
     ],
     steps: [
-      { en: 'Download the zip from GitHub and extract it anywhere.', fr: 'Téléchargez le zip depuis GitHub et extrayez-le où vous voulez.' },
-      { en: 'Double-click <b>MouseFence.cmd</b>. The app starts in the system tray.', fr: 'Double-cliquez sur <b>MouseFence.cmd</b>. L’appli démarre dans la zone de notification.' },
+      { en: 'Download the zip, right-click it, choose <b>Properties</b>, tick <b>Unblock</b> and press OK. Without this, Windows blocks apps that come from the internet.', fr: 'Téléchargez le zip, faites un clic droit dessus, choisissez <b>Propriétés</b>, cochez <b>Débloquer</b> et validez. Sans cela, Windows bloque les applis venues d’internet.' },
+      { en: 'Extract the zip and double-click <b>Hemfold.cmd</b>.', fr: 'Extrayez le zip et double-cliquez sur <b>Hemfold.cmd</b>.' },
+      { en: 'Choose <b>Install on this PC</b>. Hemfold then waits in the system tray.', fr: 'Choisissez <b>Installer sur ce PC</b>. Hemfold attend ensuite dans la zone de notification.' },
       { en: 'Press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>L</kbd> to lock or free the mouse.', fr: 'Appuyez sur <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>L</kbd> pour bloquer ou libérer la souris.' }
     ],
-    primary: { url: 'https://github.com/LukaLaurent/MouseFence/archive/refs/heads/main.zip', label: { en: 'Download', fr: 'Télécharger' }, icon: 'download' },
-    source: 'https://github.com/LukaLaurent/MouseFence',
+    primary: { url: 'https://github.com/LukaLaurent/Hemfold/archive/refs/heads/main.zip', label: { en: 'Download', fr: 'Télécharger' }, icon: 'download' },
+    source: 'https://github.com/LukaLaurent/Hemfold',
   },
   {
     id: 'screencycle', name: 'ScreenCycle', icon: 'screencycle.svg', shots: ['screencycle-1.jpg', 'screencycle-2.jpg'],

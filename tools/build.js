@@ -231,7 +231,7 @@ function build() {
   ].filter(([p]) => shownApps.some(a => covers(a).includes(p)));
   page({
     path: '/apps/', nav: 'apps', title: { en: 'Apps and software · NovaFox', fr: 'Applis et logiciels · NovaFox' },
-    desc: 'Free NovaFox apps: Planizo for site plans, Catalab to practise on a Cisco switch, MouseFence, ScreenCycle and SwitchDeck for Windows, Twinphone for Windows and Android, Edgeview and WiseKiosk for Android, TaskWeb for Chrome and TaskBlocks for Minecraft.',
+    desc: 'Free NovaFox apps: Planizo for site plans, Catalab to practise on a Cisco switch, Hemfold, ScreenCycle and SwitchDeck for Windows, Twinphone for Windows and Android, Edgeview and WiseKiosk for Android, TaskWeb for Chrome and TaskBlocks for Minecraft.',
     ld: { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: shownApps.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${HOST}/apps/${a.id}/`, name: a.name })) },
     body: (x, al) => `<div class="wrap">
   <div class="prose">${x({ en: 'Apps and software', fr: 'Applis et logiciels' }, 'h1')}${x({ en: 'Free tools that each solve one problem well. Their code is public on GitHub, and none of them send your data to NovaFox.', fr: 'Des outils gratuits qui règlent chacun bien un problème. Leur code est public sur GitHub, et aucun n’envoie vos données à NovaFox.' }, 'p', 'class="intro"')}</div>
@@ -389,7 +389,7 @@ function privacyBody(x) {
   ])}
   ${p({ en: 'Display names and scores appear publicly on leaderboards. Online game data is kept while your account is in use and deleted when you ask for it.', fr: 'Les noms et scores apparaissent publiquement dans les classements. Les données des jeux en ligne sont conservées tant que votre compte est utilisé et supprimées sur demande.' })}
   ${h({ en: 'Apps', fr: 'Applis' })}
-  ${p({ en: 'Planizo runs in your browser and saves plans as files on your device. Catalab runs in your browser and keeps its config there. MouseFence, ScreenCycle, SwitchDeck, Edgeview, WiseKiosk and TaskWeb run on your own device. None of them send your files or settings to NovaFox.', fr: 'Planizo tourne dans votre navigateur et enregistre les plans en fichiers sur votre appareil. Catalab tourne dans votre navigateur et y garde sa config. MouseFence, ScreenCycle, SwitchDeck, Edgeview, WiseKiosk et TaskWeb tournent sur votre propre appareil. Aucune ne transmet vos fichiers ou réglages à NovaFox.' })}
+  ${p({ en: 'Planizo runs in your browser and saves plans as files on your device. Catalab runs in your browser and keeps its config there. Hemfold, ScreenCycle, SwitchDeck, Edgeview, WiseKiosk and TaskWeb run on your own device. None of them send your files or settings to NovaFox.', fr: 'Planizo tourne dans votre navigateur et enregistre les plans en fichiers sur votre appareil. Catalab tourne dans votre navigateur et y garde sa config. Hemfold, ScreenCycle, SwitchDeck, Edgeview, WiseKiosk et TaskWeb tournent sur votre propre appareil. Aucune ne transmet vos fichiers ou réglages à NovaFox.' })}
   ${h({ en: 'Children', fr: 'Enfants' })}
   ${p({ en: 'The games are made for a general audience. If you are under 15, please ask a parent before signing in to an online game.', fr: 'Les jeux s’adressent à tous les publics. Si vous avez moins de 15 ans, demandez à un parent avant de vous connecter à un jeu en ligne.' })}
   ${h({ en: 'Your rights', fr: 'Vos droits' })}
@@ -426,6 +426,22 @@ function redirects() {
   write('robots.txt', 'User-agent: *\nAllow: /\n', PLAY);
   write('.nojekyll', '', PLAY);
   write('CNAME', 'play.novafox.fr\n', PLAY);
+  for (const a of apps) for (const old of a.formerly || []) {
+    const to = `/apps/${a.id}/`;
+    write(path.join('apps', old, 'index.html'), `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>${a.name}</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${HOST}${to}">
+<meta http-equiv="refresh" content="0; url=${to}">
+<script>location.replace(${JSON.stringify(to)});</script>
+</head>
+<body><p>${old} is now <a href="${to}">${a.name}</a>.</p></body>
+</html>
+`);
+  }
 }
 
 clean(OUT);
