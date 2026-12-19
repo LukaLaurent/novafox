@@ -112,6 +112,29 @@ const apps = [
     source: 'https://github.com/LukaLaurent/linewatch',
   },
   {
+    id: 'hindreel', name: 'Hindreel', icon: 'hindreel.svg', shots: ['hindreel-1.jpg', 'hindreel-2.jpg', 'hindreel-3.jpg'],
+    kind: { en: 'Windows app for instant replays', fr: 'Appli Windows de replay instantané' },
+    platform: 'windows', langs: 'EN / FR',
+    short: { en: 'Something great just happened on screen? Press a shortcut and the last seconds become a clip.', fr: 'Un beau moment vient de passer à l’écran ? Un raccourci, et les dernières secondes deviennent un clip.' },
+    about: [
+      { en: 'Hindreel waits quietly in the system tray and keeps the last few seconds of your screen in memory. When something worth keeping happens, press a shortcut and it is saved as a video in your clips folder, with the sound.', fr: 'Hindreel attend discrètement dans la zone de notification et garde les dernières secondes de votre écran en mémoire. Quand un moment mérite d’être gardé, appuyez sur un raccourci et il est enregistré en vidéo dans votre dossier de clips, avec le son.' },
+      { en: 'Set as many shortcuts as you like, each with its own length: 15 seconds on one key, a full minute on another. It records with your graphics card, so it barely touches your PC.', fr: 'Créez autant de raccourcis que vous voulez, chacun avec sa durée : 15 secondes sur une touche, une minute entière sur une autre. Il enregistre avec votre carte graphique, donc il ne pèse presque rien sur votre PC.' }
+    ],
+    features: [
+      { en: '<b>Several shortcuts.</b> One per clip length, from 5 seconds to 10 minutes.', fr: '<b>Plusieurs raccourcis.</b> Un par durée de clip, de 5 secondes à 10 minutes.' },
+      { en: '<b>Light on your PC.</b> Hardware encoding and only what your longest shortcut needs in memory.', fr: '<b>Léger pour votre PC.</b> Encodage matériel et seulement ce qu’il faut en mémoire pour votre plus long raccourci.' },
+      { en: '<b>Your sound, your way.</b> PC sound and microphone, each with its own device and volume, mixed or on separate tracks.', fr: '<b>Le son comme vous voulez.</b> Son du PC et microphone, chacun avec son appareil et son volume, mélangés ou sur des pistes séparées.' },
+      { en: '<b>Stays on your device.</b> Clips go straight to your folder. Nothing is sent to NovaFox.', fr: '<b>Reste sur votre appareil.</b> Les clips vont directement dans votre dossier. Rien n’est envoyé à NovaFox.' }
+    ],
+    steps: [
+      { en: 'Download the zip from GitHub, extract it and double-click <b>Hindreel.cmd</b>.', fr: 'Téléchargez le zip depuis GitHub, extrayez-le et double-cliquez sur <b>Hindreel.cmd</b>.' },
+      { en: 'Choose <b>Install on this PC</b>, then let Hindreel download FFmpeg, the free recorder it uses.', fr: 'Choisissez <b>Installer sur ce PC</b>, puis laissez Hindreel télécharger FFmpeg, l’enregistreur gratuit qu’il utilise.' },
+      { en: 'Press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>F7</kbd> to save the last 30 seconds.', fr: 'Appuyez sur <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>F7</kbd> pour garder les 30 dernières secondes.' }
+    ],
+    primary: { url: 'https://github.com/LukaLaurent/hindreel/archive/refs/heads/main.zip', label: { en: 'Download', fr: 'Télécharger' }, icon: 'download' },
+    source: 'https://github.com/LukaLaurent/hindreel',
+  },
+  {
     id: 'catalab', name: 'Catalab', icon: 'catalab.svg', shots: ['catalab-1.jpg', 'catalab-2.jpg', 'catalab-3.jpg'],
     kind: { en: 'Web app to practise on a Cisco switch', fr: 'Appli web pour s’entraîner sur un switch Cisco' },
     platform: 'web', langs: 'EN / FR',
