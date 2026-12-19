@@ -55,7 +55,7 @@ const apps = [
     ],
     features: [
       { en: '<b>Your shortcut.</b> Ctrl + Alt + L by default, change it to anything you like.', fr: '<b>Votre raccourci.</b> Ctrl + Alt + L par défaut, à changer comme vous voulez.' },
-      { en: '<b>Screen or window.</b> Lock it to a whole screen, or inside the window you are using, even out of its title bar, tabs and address bar.', fr: '<b>Écran ou fenêtre.</b> Bloquez-la sur tout un écran, ou dans la fenêtre que vous utilisez, même hors de sa barre de titre, de ses onglets et de l’adresse.' },
+      { en: '<b>Screen or window.</b> Lock it to a whole screen, or inside the window you are using. It follows the window and frees the mouse when it closes.', fr: '<b>Écran ou fenêtre.</b> Bloquez-la sur tout un écran, ou dans la fenêtre que vous utilisez. Elle suit la fenêtre et se libère quand celle-ci se ferme.' },
       { en: '<b>Stays locked.</b> The lock survives screen changes and apps that try to release it.', fr: '<b>Reste bloquée.</b> Le blocage tient malgré les changements d’écran et les applis qui essaient de le lever.' },
       { en: '<b>Installs in one click.</b> Start menu, desktop shortcut and Windows Apps, with an Uninstall button in Settings.', fr: '<b>S’installe en un clic.</b> Menu Démarrer, raccourci sur le bureau et Applications Windows, avec un bouton Désinstaller dans les paramètres.' },
       { en: '<b>English or French.</b> Light, dark or system theme.', fr: '<b>Anglais ou français.</b> Thème clair, sombre ou système.' }
