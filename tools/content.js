@@ -163,12 +163,12 @@ const apps = [
     source: 'https://github.com/LukaLaurent/Catalab'
   },
   {
-    id: 'switchdeck', name: 'SwitchDeck', icon: 'switchdeck.svg', shots: ['switchdeck-1.jpg', 'switchdeck-2.jpg', 'switchdeck-3.jpg', 'switchdeck-4.jpg'],
+    id: 'switchsmith', name: 'Switchsmith', formerly: ['switchdeck'], icon: 'switchsmith.svg', shots: ['switchsmith-1.jpg', 'switchsmith-2.jpg', 'switchsmith-3.jpg', 'switchsmith-4.jpg'],
     kind: { en: 'Windows app for Cisco switches', fr: 'Appli Windows pour switchs Cisco' },
     platform: 'windows', langs: 'EN / FR',
     short: { en: 'Connects to Cisco switches over SSH or the serial console and pushes saved port templates in a few clicks.', fr: 'Se connecte aux switchs Cisco en SSH ou par la console série et déploie des modèles de port en quelques clics.' },
     about: [
-      { en: 'SwitchDeck is for network technicians who configure the same kind of port again and again. Save a template once, pick the ports on a picture of the switch, and SwitchDeck types the commands for you.', fr: 'SwitchDeck s’adresse aux techniciens réseau qui configurent souvent les mêmes types de ports. Enregistrez un modèle une fois, choisissez les ports sur une image du switch, et SwitchDeck tape les commandes à votre place.' },
+      { en: 'Switchsmith is for network technicians who configure the same kind of port again and again. Save a template once, pick the ports on a picture of the switch, and Switchsmith types the commands for you.', fr: 'Switchsmith s’adresse aux techniciens réseau qui configurent souvent les mêmes types de ports. Enregistrez un modèle une fois, choisissez les ports sur une image du switch, et Switchsmith tape les commandes à votre place.' },
       { en: 'It includes a full terminal for everything else, and lab switches so you can try it without any hardware.', fr: 'Il inclut un vrai terminal pour tout le reste, et des switchs de test pour l’essayer sans matériel.' }
     ],
     features: [
@@ -179,11 +179,11 @@ const apps = [
     ],
     steps: [
       { en: 'Download the zip from GitHub and extract it anywhere.', fr: 'Téléchargez le zip depuis GitHub et extrayez-le où vous voulez.' },
-      { en: 'Double-click <b>SwitchDeck.cmd</b>, then add a switch with its address and login, or start with a lab switch.', fr: 'Double-cliquez sur <b>SwitchDeck.cmd</b>, puis ajoutez un switch avec son adresse et ses identifiants, ou commencez avec un switch de test.' },
+      { en: 'Double-click <b>Switchsmith.cmd</b>, then add a switch with its address and login, or start with a lab switch.', fr: 'Double-cliquez sur <b>Switchsmith.cmd</b>, puis ajoutez un switch avec son adresse et ses identifiants, ou commencez avec un switch de test.' },
       { en: 'Open Deploy, choose a template, click the ports and send.', fr: 'Ouvrez Déployer, choisissez un modèle, cliquez sur les ports et envoyez.' }
     ],
-    primary: { url: 'https://github.com/LukaLaurent/SwitchDeck/archive/refs/heads/main.zip', label: { en: 'Download', fr: 'Télécharger' }, icon: 'download' },
-    source: 'https://github.com/LukaLaurent/SwitchDeck',
+    primary: { url: 'https://github.com/LukaLaurent/Switchsmith/archive/refs/heads/main.zip', label: { en: 'Download', fr: 'Télécharger' }, icon: 'download' },
+    source: 'https://github.com/LukaLaurent/Switchsmith',
   },
   {
     id: 'edgeview', name: 'Edgeview', icon: 'edgeview.svg', shots: ['edgeview-1.jpg', 'edgeview-2.jpg'],
