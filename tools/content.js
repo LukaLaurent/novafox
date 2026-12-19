@@ -127,7 +127,8 @@ const apps = [
       { en: '<b>Stays on your device.</b> Clips go straight to your folder. Nothing is sent to NovaFox.', fr: '<b>Reste sur votre appareil.</b> Les clips vont directement dans votre dossier. Rien n’est envoyé à NovaFox.' }
     ],
     steps: [
-      { en: 'Download the zip from GitHub, extract it and double-click <b>Hindreel.cmd</b>.', fr: 'Téléchargez le zip depuis GitHub, extrayez-le et double-cliquez sur <b>Hindreel.cmd</b>.' },
+      { en: 'Download the zip, right-click it, choose <b>Properties</b>, tick <b>Unblock</b> and press OK. Without this, Windows blocks apps that come from the internet.', fr: 'Téléchargez le zip, faites un clic droit dessus, choisissez <b>Propriétés</b>, cochez <b>Débloquer</b> et validez. Sans cela, Windows bloque les applis venues d’internet.' },
+      { en: 'Extract the zip and double-click <b>Hindreel.cmd</b>.', fr: 'Extrayez le zip et double-cliquez sur <b>Hindreel.cmd</b>.' },
       { en: 'Choose <b>Install on this PC</b>, then let Hindreel download FFmpeg, the free recorder it uses.', fr: 'Choisissez <b>Installer sur ce PC</b>, puis laissez Hindreel télécharger FFmpeg, l’enregistreur gratuit qu’il utilise.' },
       { en: 'Press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>F7</kbd> to save the last 30 seconds.', fr: 'Appuyez sur <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>F7</kbd> pour garder les 30 dernières secondes.' }
     ],
