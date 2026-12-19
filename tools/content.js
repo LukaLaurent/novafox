@@ -48,13 +48,14 @@ const apps = [
     id: 'hemfold', name: 'Hemfold', formerly: ['mousefence'], icon: 'hemfold.svg', shots: ['hemfold-1.jpg', 'hemfold-2.jpg', 'hemfold-3.jpg'],
     kind: { en: 'Windows app for multiple screens', fr: 'Appli Windows pour plusieurs écrans' },
     platform: 'windows', langs: 'EN / FR',
-    short: { en: 'Keeps your mouse on one screen. Press a shortcut to lock it, press it again to free it.', fr: 'Garde la souris sur un seul écran. Un raccourci pour la bloquer, un autre appui pour la libérer.' },
+    short: { en: 'Keeps your mouse on one screen or in one window. Press a shortcut to lock it, press it again to free it.', fr: 'Garde la souris sur un écran ou dans une fenêtre. Un raccourci pour la bloquer, un autre appui pour la libérer.' },
     about: [
       { en: 'With two or more screens, it is easy to lose the mouse on the wrong one, or to slip off the edge of a game or a full screen app. Hemfold fixes that with one shortcut.', fr: 'Avec deux écrans ou plus, on perd vite la souris sur le mauvais écran, ou elle glisse hors d’un jeu ou d’une appli en plein écran. Hemfold règle ça avec un seul raccourci.' },
       { en: 'Press the shortcut and the mouse stays on the screen it is on. Press it again and it moves freely. A small badge confirms each change, and the app waits quietly in the system tray. Hemfold was called MouseFence before version 2.', fr: 'Appuyez sur le raccourci et la souris reste sur l’écran où elle se trouve. Un nouvel appui la libère. Un petit badge confirme chaque changement, et l’appli attend discrètement dans la zone de notification. Hemfold s’appelait MouseFence avant la version 2.' }
     ],
     features: [
       { en: '<b>Your shortcut.</b> Ctrl + Alt + L by default, change it to anything you like.', fr: '<b>Votre raccourci.</b> Ctrl + Alt + L par défaut, à changer comme vous voulez.' },
+      { en: '<b>Screen or window.</b> Lock it to a whole screen, or inside the window you are using, even out of its title bar, tabs and address bar.', fr: '<b>Écran ou fenêtre.</b> Bloquez-la sur tout un écran, ou dans la fenêtre que vous utilisez, même hors de sa barre de titre, de ses onglets et de l’adresse.' },
       { en: '<b>Stays locked.</b> The lock survives screen changes and apps that try to release it.', fr: '<b>Reste bloquée.</b> Le blocage tient malgré les changements d’écran et les applis qui essaient de le lever.' },
       { en: '<b>Installs in one click.</b> Start menu, desktop shortcut and Windows Apps, with an Uninstall button in Settings.', fr: '<b>S’installe en un clic.</b> Menu Démarrer, raccourci sur le bureau et Applications Windows, avec un bouton Désinstaller dans les paramètres.' },
       { en: '<b>English or French.</b> Light, dark or system theme.', fr: '<b>Anglais ou français.</b> Thème clair, sombre ou système.' }
