@@ -125,7 +125,7 @@ const apps = [
     features: [
       { en: '<b>Several shortcuts.</b> One per clip length, from 5 seconds to 10 minutes.', fr: '<b>Plusieurs raccourcis.</b> Un par durée de clip, de 5 secondes à 10 minutes.' },
       { en: '<b>Light on your PC.</b> Hardware encoding and only what your longest shortcut needs in memory.', fr: '<b>Léger pour votre PC.</b> Encodage matériel et seulement ce qu’il faut en mémoire pour votre plus long raccourci.' },
-      { en: '<b>Your sound, your way.</b> PC sound and microphone, each with its own device and volume, mixed or on separate tracks.', fr: '<b>Le son comme vous voulez.</b> Son du PC et microphone, chacun avec son appareil et son volume, mélangés ou sur des pistes séparées.' },
+      { en: '<b>Your sound, your way.</b> PC sound and microphone, each with its own device and volume, mixed or on separate tracks. On Windows 11, leave chosen apps out, like your music.', fr: '<b>Le son comme vous voulez.</b> Son du PC et microphone, chacun avec son appareil et son volume, mélangés ou sur des pistes séparées. Sous Windows 11, laissez certaines applis de côté, comme votre musique.' },
       { en: '<b>Stays on your device.</b> Clips go straight to your folder. Nothing is sent to NovaFox.', fr: '<b>Reste sur votre appareil.</b> Les clips vont directement dans votre dossier. Rien n’est envoyé à NovaFox.' }
     ],
     steps: [
