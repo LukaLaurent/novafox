@@ -102,7 +102,7 @@ const apps = [
     ],
     features: [
       { en: '<b>Cable check.</b> Spots a link that falls from 1 Gbps to 100 Mbps and points at the pair that is likely damaged.', fr: '<b>Contrôle du câble.</b> Repère un lien qui passe de 1 Gbit/s à 100 Mbit/s et désigne la paire sans doute abîmée.' },
-      { en: '<b>Health checks.</b> Old drivers, energy saving options and settings known to cause drops.', fr: '<b>Bilan de santé.</b> Pilotes anciens, options d’économie d’énergie et réglages connus pour faire couper.' },
+      { en: '<b>Health checks.</b> Old drivers, energy saving options and settings known to cause drops, fixed in one click with the recommended setup.', fr: '<b>Bilan de santé.</b> Pilotes anciens, options d’économie d’énergie et réglages connus pour faire couper, corrigés en un clic avec le réglage conseillé.' },
       { en: '<b>History and reports.</b> 30 days at a glance, and a report to send to your provider.', fr: '<b>Historique et rapports.</b> 30 jours d’un coup d’œil, et un rapport à envoyer à votre opérateur.' },
       { en: '<b>Stays on your device.</b> Everything is recorded on this PC. Nothing is sent to NovaFox.', fr: '<b>Reste sur votre appareil.</b> Tout est enregistré sur ce PC. Rien n’est envoyé à NovaFox.' }
     ],
