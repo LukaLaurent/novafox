@@ -8,7 +8,7 @@ const OUT = path.join(ROOT, 'site');
 const PLAY = path.join(ROOT, 'play');
 const HOST = 'https://novafox.fr';
 const PUB = 'ca-pub-1016489685314516';
-const UPDATED = { en: '5 December 2026', fr: '5 décembre 2026' };
+const UPDATED = { en: '19 December 2026', fr: '19 décembre 2026' };
 const shownApps = apps.filter(a => !a.hidden);
 
 const ICON = {
@@ -390,6 +390,7 @@ function privacyBody(x) {
   ${p({ en: 'Display names and scores appear publicly on leaderboards. Online game data is kept while your account is in use and deleted when you ask for it.', fr: 'Les noms et scores apparaissent publiquement dans les classements. Les données des jeux en ligne sont conservées tant que votre compte est utilisé et supprimées sur demande.' })}
   ${h({ en: 'Apps', fr: 'Applis' })}
   ${p({ en: 'Planizo runs in your browser and saves plans as files on your device. Catalab runs in your browser and keeps its config there. Hemfold, ScreenCycle, SwitchDeck, Edgeview, WiseKiosk and TaskWeb run on your own device. None of them send your files or settings to NovaFox.', fr: 'Planizo tourne dans votre navigateur et enregistre les plans en fichiers sur votre appareil. Catalab tourne dans votre navigateur et y garde sa config. Hemfold, ScreenCycle, SwitchDeck, Edgeview, WiseKiosk et TaskWeb tournent sur votre propre appareil. Aucune ne transmet vos fichiers ou réglages à NovaFox.' })}
+  ${p({ en: '<b>Hindreel</b> records your screen, PC sound and, if you turn it on, your microphone. The last seconds are kept only in memory on your PC and are written to disk only when you press a shortcut, into the folder you choose. Nothing is sent to NovaFox or anyone else. The version from GitHub downloads FFmpeg from gyan.dev on first start; the Microsoft Store version already includes it and makes no network requests.', fr: '<b>Hindreel</b> enregistre votre écran, le son du PC et, si vous l’activez, votre micro. Les dernières secondes restent uniquement en mémoire sur votre PC et ne sont écrites sur le disque que quand vous appuyez sur un raccourci, dans le dossier que vous choisissez. Rien n’est envoyé à NovaFox ni à personne d’autre. La version GitHub télécharge FFmpeg depuis gyan.dev au premier lancement ; la version Microsoft Store l’inclut déjà et ne fait aucune requête réseau.' })}
   ${h({ en: 'Children', fr: 'Enfants' })}
   ${p({ en: 'The games are made for a general audience. If you are under 15, please ask a parent before signing in to an online game.', fr: 'Les jeux s’adressent à tous les publics. Si vous avez moins de 15 ans, demandez à un parent avant de vous connecter à un jeu en ligne.' })}
   ${h({ en: 'Your rights', fr: 'Vos droits' })}
