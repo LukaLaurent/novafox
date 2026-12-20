@@ -140,6 +140,30 @@ const apps = [
     source: 'https://github.com/LukaLaurent/hindreel',
   },
   {
+    id: 'tapwright', name: 'Tapwright', icon: 'tapwright.svg', shots: ['tapwright-1.jpg', 'tapwright-2.jpg', 'tapwright-3.jpg'],
+    kind: { en: 'Windows app for precise key sequences', fr: 'Appli Windows de suites de touches précises' },
+    platform: 'windows', langs: 'EN / FR',
+    short: { en: 'Press one key and Tapwright plays a whole sequence of keys, timed to the millisecond.', fr: 'Appuyez sur une touche et Tapwright joue toute une suite de touches, réglée à la milliseconde.' },
+    about: [
+      { en: 'Tapwright waits in the system tray. Give it a key, then list the steps it should play: press S, hold Ctrl for 20 ms, wait, click, type a word. Each step lands exactly when it should, even in games that read keys once per frame.', fr: 'Tapwright attend dans la zone de notification. Choisissez une touche, puis listez les étapes à jouer : appuyer sur S, maintenir Ctrl 20 ms, attendre, cliquer, écrire un mot. Chaque étape arrive pile au bon moment, même dans les jeux qui lisent les touches une fois par image.' },
+      { en: 'Build your steps from a panel: click a step to add it, or drag it where you want. Repeats, conditions and other shortcuts let a simple key turn into a small script.', fr: 'Composez vos étapes depuis un panneau : cliquez sur une étape pour l’ajouter, ou glissez-la où vous voulez. Les répétitions, les conditions et les autres raccourcis transforment une simple touche en petit script.' }
+    ],
+    features: [
+      { en: '<b>Precise.</b> Holds and waits land within a fraction of a millisecond.', fr: '<b>Précis.</b> Les maintiens et les attentes tombent à une fraction de milliseconde près.' },
+      { en: '<b>Every kind of step.</b> Keys, mouse clicks and moves, typed text, repeats, conditions, counters, sounds and messages.', fr: '<b>Tous les types d’étapes.</b> Touches, clics et déplacements de souris, texte, répétitions, conditions, compteurs, sons et messages.' },
+      { en: '<b>One script, several keys.</b> Each starting key can give its own value to a variable, like left click on one key and right click on another.', fr: '<b>Un script, plusieurs touches.</b> Chaque touche de départ peut donner sa propre valeur à une variable, comme un clic gauche sur une touche et un clic droit sur une autre.' },
+      { en: '<b>Record and try.</b> Record what you play, then try it with a countdown before using it.', fr: '<b>Capturer et essayer.</b> Capturez ce que vous jouez, puis essayez-le avec un compte à rebours avant de vous en servir.' },
+      { en: '<b>Stays on your device.</b> Your shortcuts are saved in a file on your PC. Nothing is sent to NovaFox.', fr: '<b>Reste sur votre appareil.</b> Vos raccourcis sont enregistrés dans un fichier sur votre PC. Rien n’est envoyé à NovaFox.' }
+    ],
+    steps: [
+      { en: 'Download the zip, right-click it, choose <b>Properties</b>, tick <b>Unblock</b> and press OK. Without this, Windows blocks apps that come from the internet.', fr: 'Téléchargez le zip, faites un clic droit dessus, choisissez <b>Propriétés</b>, cochez <b>Débloquer</b> et validez. Sans cela, Windows bloque les applis venues d’internet.' },
+      { en: 'Extract the zip, double-click <b>Tapwright.cmd</b> and choose <b>Install on this PC</b>.', fr: 'Extrayez le zip, double-cliquez sur <b>Tapwright.cmd</b> et choisissez <b>Installer sur ce PC</b>.' },
+      { en: 'Open Notepad and press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>X</kbd> to see the example play.', fr: 'Ouvrez le Bloc-notes et appuyez sur <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>X</kbd> pour voir l’exemple jouer.' }
+    ],
+    primary: { url: 'https://github.com/LukaLaurent/tapwright/archive/refs/heads/main.zip', label: { en: 'Download', fr: 'Télécharger' }, icon: 'download' },
+    source: 'https://github.com/LukaLaurent/tapwright',
+  },
+  {
     id: 'catalab', name: 'Catalab', icon: 'catalab.svg', shots: ['catalab-1.jpg', 'catalab-2.jpg', 'catalab-3.jpg'],
     kind: { en: 'Web app to practise on a Cisco switch', fr: 'Appli web pour s’entraîner sur un switch Cisco' },
     platform: 'web', langs: 'EN / FR',
