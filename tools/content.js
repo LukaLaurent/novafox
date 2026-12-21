@@ -197,7 +197,7 @@ const apps = [
     ],
     features: [
       { en: '<b>SSH and serial.</b> Connect over the network or with a console cable.', fr: '<b>SSH et série.</b> Connexion par le réseau ou avec un câble console.' },
-      { en: '<b>Port templates.</b> Save, import and export templates, for ports or the whole switch, with values filled in or asked at each deployment.', fr: '<b>Modèles de port.</b> Enregistrez, importez et exportez des modèles, pour des ports ou tout le switch, avec des valeurs préremplies ou demandées à chaque déploiement.' },
+      { en: '<b>Port templates.</b> Save, import and export templates, for ports or the whole switch, with values filled in or asked at each deployment, as free text, a list of choices or a number.', fr: '<b>Modèles de port.</b> Enregistrez, importez et exportez des modèles, pour des ports ou tout le switch, avec des valeurs préremplies ou demandées à chaque déploiement, en texte libre, en liste de choix ou en nombre.' },
       { en: '<b>Visual view.</b> See each port on a picture of the switch, change its description, mode or VLAN, or turn it on and off.', fr: '<b>Vue visuelle.</b> Voyez chaque port sur une image du switch, changez sa description, son mode ou son VLAN, activez-le ou désactivez-le.' },
       { en: '<b>Roll back.</b> The configuration is saved before each deployment, and one click puts it back.', fr: '<b>Retour en arrière.</b> La configuration est sauvegardée avant chaque déploiement, et un clic la remet.' },
       { en: '<b>Backup and import.</b> Save the ports and VLANs of a switch to a file and put them back later.', fr: '<b>Sauvegarde et import.</b> Enregistrez les ports et VLAN d’un switch dans un fichier et remettez-les plus tard.' },
