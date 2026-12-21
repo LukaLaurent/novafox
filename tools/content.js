@@ -197,8 +197,9 @@ const apps = [
     ],
     features: [
       { en: '<b>SSH and serial.</b> Connect over the network or with a console cable.', fr: '<b>SSH et série.</b> Connexion par le réseau ou avec un câble console.' },
-      { en: '<b>Port templates.</b> Save, import and export templates, with values filled in or asked at each deployment.', fr: '<b>Modèles de port.</b> Enregistrez, importez et exportez des modèles, avec des valeurs préremplies ou demandées à chaque déploiement.' },
+      { en: '<b>Port templates.</b> Save, import and export templates, for ports or the whole switch, with values filled in or asked at each deployment.', fr: '<b>Modèles de port.</b> Enregistrez, importez et exportez des modèles, pour des ports ou tout le switch, avec des valeurs préremplies ou demandées à chaque déploiement.' },
       { en: '<b>Visual view.</b> See each port on a picture of the switch, change its description, mode or VLAN, or turn it on and off.', fr: '<b>Vue visuelle.</b> Voyez chaque port sur une image du switch, changez sa description, son mode ou son VLAN, activez-le ou désactivez-le.' },
+      { en: '<b>Roll back.</b> The configuration is saved before each deployment, and one click puts it back.', fr: '<b>Retour en arrière.</b> La configuration est sauvegardée avant chaque déploiement, et un clic la remet.' },
       { en: '<b>Backup and import.</b> Save the ports and VLANs of a switch to a file and put them back later.', fr: '<b>Sauvegarde et import.</b> Enregistrez les ports et VLAN d’un switch dans un fichier et remettez-les plus tard.' },
       { en: '<b>Folders.</b> Organize your switches by site or floor, and export or import them.', fr: '<b>Dossiers.</b> Rangez vos switchs par site ou par étage, exportez-les et importez-les.' },
       { en: '<b>Lab switches.</b> Practise safely before touching a real switch.', fr: '<b>Switchs de test.</b> Entraînez-vous sans risque avant de toucher un vrai switch.' }
