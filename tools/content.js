@@ -193,12 +193,14 @@ const apps = [
     short: { en: 'Connects to Cisco switches over SSH or the serial console and pushes saved port templates in a few clicks.', fr: 'Se connecte aux switchs Cisco en SSH ou par la console série et déploie des modèles de port en quelques clics.' },
     about: [
       { en: 'Switchsmith is for network technicians who configure the same kind of port again and again. Save a template once, pick the ports on a picture of the switch, and Switchsmith types the commands for you.', fr: 'Switchsmith s’adresse aux techniciens réseau qui configurent souvent les mêmes types de ports. Enregistrez un modèle une fois, choisissez les ports sur une image du switch, et Switchsmith tape les commandes à votre place.' },
-      { en: 'It includes a full terminal for everything else, and lab switches so you can try it without any hardware.', fr: 'Il inclut un vrai terminal pour tout le reste, et des switchs de test pour l’essayer sans matériel.' }
+      { en: 'The visual view shows every port of the switch: click one to see its settings, change them or turn it off. A full terminal is there for everything else, and lab switches let you try it without any hardware.', fr: 'La vue visuelle montre tous les ports du switch : cliquez sur l’un d’eux pour voir ses réglages, les modifier ou le désactiver. Un vrai terminal est là pour tout le reste, et des switchs de test permettent de l’essayer sans matériel.' }
     ],
     features: [
       { en: '<b>SSH and serial.</b> Connect over the network or with a console cable.', fr: '<b>SSH et série.</b> Connexion par le réseau ou avec un câble console.' },
-      { en: '<b>Port templates.</b> Save, import and export templates with default values.', fr: '<b>Modèles de port.</b> Enregistrez, importez et exportez des modèles avec leurs valeurs par défaut.' },
-      { en: '<b>Visual port picker.</b> Click the ports on a picture of the switch front.', fr: '<b>Choix visuel des ports.</b> Cliquez sur les ports d’une image de la façade du switch.' },
+      { en: '<b>Port templates.</b> Save, import and export templates, with values filled in or asked at each deployment.', fr: '<b>Modèles de port.</b> Enregistrez, importez et exportez des modèles, avec des valeurs préremplies ou demandées à chaque déploiement.' },
+      { en: '<b>Visual view.</b> See each port on a picture of the switch, change its description, mode or VLAN, or turn it on and off.', fr: '<b>Vue visuelle.</b> Voyez chaque port sur une image du switch, changez sa description, son mode ou son VLAN, activez-le ou désactivez-le.' },
+      { en: '<b>Backup and import.</b> Save the ports and VLANs of a switch to a file and put them back later.', fr: '<b>Sauvegarde et import.</b> Enregistrez les ports et VLAN d’un switch dans un fichier et remettez-les plus tard.' },
+      { en: '<b>Folders.</b> Organize your switches by site or floor, and export or import them.', fr: '<b>Dossiers.</b> Rangez vos switchs par site ou par étage, exportez-les et importez-les.' },
       { en: '<b>Lab switches.</b> Practise safely before touching a real switch.', fr: '<b>Switchs de test.</b> Entraînez-vous sans risque avant de toucher un vrai switch.' }
     ],
     steps: [
