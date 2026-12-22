@@ -107,11 +107,11 @@ const apps = [
       { en: '<b>Stays on your device.</b> Everything is recorded on this PC. Nothing is sent to NovaFox.', fr: '<b>Reste sur votre appareil.</b> Tout est enregistré sur ce PC. Rien n’est envoyé à NovaFox.' }
     ],
     steps: [
-      { en: 'Install <b>Node.js</b> from nodejs.org if you do not have it yet.', fr: 'Installez <b>Node.js</b> depuis nodejs.org si vous ne l’avez pas encore.' },
-      { en: 'Download the zip from GitHub, extract it and double-click <b>Linewatch.cmd</b>.', fr: 'Téléchargez le zip depuis GitHub, extrayez-le et double-cliquez sur <b>Linewatch.cmd</b>.' },
+      { en: 'Download the zip, right-click it, choose <b>Properties</b>, tick <b>Unblock</b> if it is there and press OK. Without this, Windows may block apps that come from the internet.', fr: 'Téléchargez le zip, faites un clic droit dessus, choisissez <b>Propriétés</b>, cochez <b>Débloquer</b> si la case est là et validez. Sans cela, Windows peut bloquer les applis venues d’internet.' },
+      { en: 'Extract the zip and double-click <b>Linewatch.cmd</b>. Everything it needs is included.', fr: 'Extrayez le zip et double-cliquez sur <b>Linewatch.cmd</b>. Tout ce qu’il faut est inclus.' },
       { en: 'Choose <b>Install on this PC</b>: Linewatch moves to its own folder and adds its shortcuts, so you can delete the download. Then leave it running.', fr: 'Choisissez <b>Installer sur ce PC</b> : Linewatch s’installe dans son propre dossier et ajoute ses raccourcis, vous pouvez supprimer le téléchargement. Puis laissez-le tourner.' }
     ],
-    primary: { url: 'https://github.com/LukaLaurent/linewatch/archive/refs/heads/main.zip', label: { en: 'Download', fr: 'Télécharger' }, icon: 'download' },
+    primary: { url: 'https://github.com/LukaLaurent/linewatch/releases/latest/download/Linewatch-windows-x64.zip', label: { en: 'Download', fr: 'Télécharger' }, icon: 'download' },
     source: 'https://github.com/LukaLaurent/linewatch',
   },
   {
