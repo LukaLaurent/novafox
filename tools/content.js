@@ -196,12 +196,13 @@ const apps = [
       { en: 'The visual view shows every port of the switch: click one to see its settings, change them or turn it off. A full terminal is there for everything else, and lab switches let you try it without any hardware.', fr: 'La vue visuelle montre tous les ports du switch : cliquez sur l’un d’eux pour voir ses réglages, les modifier ou le désactiver. Un vrai terminal est là pour tout le reste, et des switchs de test permettent de l’essayer sans matériel.' }
     ],
     features: [
-      { en: '<b>SSH and serial.</b> Connect over the network or with a console cable.', fr: '<b>SSH et série.</b> Connexion par le réseau ou avec un câble console.' },
+      { en: '<b>SSH and serial.</b> Connect over the network or with a console cable, and choose the algorithms, key file or parity when a switch needs it.', fr: '<b>SSH et série.</b> Connexion par le réseau ou avec un câble console, avec le choix des algorithmes, du fichier de clé ou de la parité quand un switch le demande.' },
+      { en: '<b>Remote Desktop.</b> Keep your remote computers in the same list and open them in a tab or full screen.', fr: '<b>Bureau à distance.</b> Gardez vos ordinateurs distants dans la même liste et ouvrez-les dans un onglet ou en plein écran.' },
       { en: '<b>Port templates.</b> Save, import and export templates, for ports or the whole switch, with values filled in or asked at each deployment, as free text, a list of choices or a number.', fr: '<b>Modèles de port.</b> Enregistrez, importez et exportez des modèles, pour des ports ou tout le switch, avec des valeurs préremplies ou demandées à chaque déploiement, en texte libre, en liste de choix ou en nombre.' },
       { en: '<b>Visual view.</b> See each port on a picture of the switch, change its description, mode or VLAN, or turn it on and off.', fr: '<b>Vue visuelle.</b> Voyez chaque port sur une image du switch, changez sa description, son mode ou son VLAN, activez-le ou désactivez-le.' },
       { en: '<b>Roll back.</b> The configuration is saved before each deployment, and one click puts it back.', fr: '<b>Retour en arrière.</b> La configuration est sauvegardée avant chaque déploiement, et un clic la remet.' },
       { en: '<b>Backup and import.</b> Save the ports and VLANs of a switch to a file and put them back later.', fr: '<b>Sauvegarde et import.</b> Enregistrez les ports et VLAN d’un switch dans un fichier et remettez-les plus tard.' },
-      { en: '<b>Folders.</b> Organize your switches by site or floor, and export or import them.', fr: '<b>Dossiers.</b> Rangez vos switchs par site ou par étage, exportez-les et importez-les.' },
+      { en: '<b>Folders.</b> Organize your switches by site or floor, and export or import them, with encrypted passwords if you want.', fr: '<b>Dossiers.</b> Rangez vos switchs par site ou par étage, exportez-les et importez-les, avec les mots de passe chiffrés si vous voulez.' },
       { en: '<b>Lab switches.</b> Practise safely before touching a real switch.', fr: '<b>Switchs de test.</b> Entraînez-vous sans risque avant de toucher un vrai switch.' }
     ],
     steps: [
