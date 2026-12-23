@@ -202,7 +202,7 @@ const apps = [
       { en: '<b>Visual view.</b> See each port on a picture of the switch, change its description, mode or VLAN, or turn it on and off.', fr: '<b>Vue visuelle.</b> Voyez chaque port sur une image du switch, changez sa description, son mode ou son VLAN, activez-le ou désactivez-le.' },
       { en: '<b>Roll back.</b> The configuration is saved before each deployment, and one click puts it back.', fr: '<b>Retour en arrière.</b> La configuration est sauvegardée avant chaque déploiement, et un clic la remet.' },
       { en: '<b>Backup and import.</b> Save the ports and VLANs of a switch to a file and put them back later.', fr: '<b>Sauvegarde et import.</b> Enregistrez les ports et VLAN d’un switch dans un fichier et remettez-les plus tard.' },
-      { en: '<b>Folders.</b> Organize your switches by site or floor, move several at once, and export or import them, with encrypted passwords if you want.', fr: '<b>Dossiers.</b> Rangez vos switchs par site ou par étage, déplacez-en plusieurs à la fois, exportez-les et importez-les, avec les mots de passe chiffrés si vous voulez.' },
+      { en: '<b>Folders.</b> Organize your switches by site or floor, drag them into the order you want, move several at once, and export or import them, with encrypted passwords if you want.', fr: '<b>Dossiers.</b> Rangez vos switchs par site ou par étage, glissez-les dans l’ordre voulu, déplacez-en plusieurs à la fois, exportez-les et importez-les, avec les mots de passe chiffrés si vous voulez.' },
       { en: '<b>Lab switches.</b> Practise safely before touching a real switch.', fr: '<b>Switchs de test.</b> Entraînez-vous sans risque avant de toucher un vrai switch.' }
     ],
     steps: [
