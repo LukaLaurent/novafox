@@ -237,6 +237,29 @@ const apps = [
     source: 'https://github.com/LukaLaurent/edgeview'
   },
   {
+    id: 'speakermap', name: 'Speakermap', icon: 'speakermap.svg', shots: ['speakermap-1.jpg', 'speakermap-2.jpg'],
+    kind: { en: 'Android app for network speakers', fr: 'Appli Android pour haut-parleurs réseau' },
+    platform: 'android', langs: 'EN / FR',
+    short: { en: 'Plays sounds and voice messages on the Axis network speakers of a site, from buttons or a plan.', fr: 'Diffuse des sons et des messages vocaux sur les haut-parleurs réseau Axis d’un site, depuis des boutons ou un plan.' },
+    about: [
+      { en: 'Speakermap puts your site’s speakers on your phone. Tap one on the plan to play a sound there, or send it to all of them at once.', fr: 'Speakermap met les haut-parleurs de votre site sur votre téléphone. Touchez-en un sur le plan pour y jouer un son, ou envoyez-le à tous en même temps.' },
+      { en: 'It is made for speakers that use the Axis VAPIX interface, such as the C1310-E, and can also send HTTP requests to other devices. This is an early version, so test it on your own speakers and do not rely on it as your only safety alarm. Speakermap is not affiliated with Axis Communications.', fr: 'L’appli est faite pour les haut-parleurs qui utilisent l’interface VAPIX d’Axis, comme le C1310-E, et peut aussi envoyer des requêtes HTTP à d’autres appareils. C’est une première version : testez-la sur vos haut-parleurs et n’en faites pas votre seule alarme de sécurité. Speakermap n’est pas affilié à Axis Communications.' }
+    ],
+    features: [
+      { en: '<b>Your own buttons.</b> Each one plays a sound or sends one or more HTTP requests.', fr: '<b>Vos propres boutons.</b> Chacun joue un son ou envoie une ou plusieurs requêtes HTTP.' },
+      { en: '<b>Voice messages.</b> Hold to record, listen, then send.', fr: '<b>Messages vocaux.</b> Maintenez pour enregistrer, écoutez, puis envoyez.' },
+      { en: '<b>Site plan.</b> Import a picture or a PDF and place your speakers on it. It is optional.', fr: '<b>Plan du site.</b> Importez une image ou un PDF et placez-y vos haut-parleurs. C’est facultatif.' },
+      { en: '<b>Stays on your network.</b> Your phone talks directly to your speakers. Nothing is sent to NovaFox.', fr: '<b>Reste sur votre réseau.</b> Votre téléphone parle directement à vos haut-parleurs. Rien n’est envoyé à NovaFox.' }
+    ],
+    steps: [
+      { en: 'On your phone, download <b>speakermap.apk</b>. It needs Android 11 or newer.', fr: 'Sur votre téléphone, téléchargez <b>speakermap.apk</b>. Il faut Android 11 ou plus récent.' },
+      { en: 'Open the file and allow the install when Android asks.', fr: 'Ouvrez le fichier et autorisez l’installation quand Android le demande.' },
+      { en: 'Connect to the same network as your speakers, then add them in the settings with their address and login.', fr: 'Connectez-vous au même réseau que vos haut-parleurs, puis ajoutez-les dans les réglages avec leur adresse et leur identifiant.' }
+    ],
+    primary: { url: 'https://github.com/LukaLaurent/speakermap/releases/latest/download/speakermap.apk', label: { en: 'Download', fr: 'Télécharger' }, icon: 'download' },
+    source: 'https://github.com/LukaLaurent/speakermap'
+  },
+  {
     id: 'twinphone', name: 'Twinphone', icon: 'twinphone.svg', shots: ['twinphone-1.jpg', 'twinphone-2.jpg', 'twinphone-3.jpg'],
     kind: { en: 'Windows and Android app for a second phone', fr: 'Appli Windows et Android pour un second téléphone' },
     platform: 'pcphone', langs: 'EN / FR',
