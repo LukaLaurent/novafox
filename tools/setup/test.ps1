@@ -45,10 +45,10 @@ function Check($what, $ok) { Write-Host ("{0} {1}" -f $(if ($ok) { 'ok  ' } else
 
 $key = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\$App"
 $target = Join-Path $env:LOCALAPPDATA "Programs\$App"
-Set-Content -LiteralPath $Exe -Stream Zone.Identifier -Value "[ZoneTransfer]`r`nZoneId=3"
+$Exe = (Resolve-Path $Exe).Path
 $version = (Get-Item $Exe).VersionInfo.FileVersion -replace '\.0$', ''
 
-Start-Process $Exe
+[void][Diagnostics.Process]::Start((New-Object Diagnostics.ProcessStartInfo $Exe -Property @{ UseShellExecute = $false }))
 $b = Button @('Continue', 'Install') 70
 Start-Sleep 1; Shot '1-install'
 Check 'install screen' ($null -ne $b)
@@ -66,7 +66,7 @@ Set-ItemProperty $key DisplayVersion '0.0.1'
 Set-Content "$target\app\$App.old" 'x'
 $oldIds = @(Copies | % ProcessId)
 (Get-Item "$target\$App.cmd").LastWriteTime = '2020-01-01'
-Start-Process $Exe
+[void][Diagnostics.Process]::Start((New-Object Diagnostics.ProcessStartInfo $Exe -Property @{ UseShellExecute = $false }))
 $b = Button @('Yes') 20
 Shot '3-update'
 Check 'update question' ($null -ne $b)
@@ -80,5 +80,6 @@ Check 'new copy running' (@(Copies | ? { $oldIds -notcontains $_.ProcessId }).Co
 Check 'old copy closed' (@(Copies | ? { $oldIds -contains $_.ProcessId }).Count -eq 0)
 Get-ChildItem "$target\logs" -ErrorAction SilentlyContinue | Get-Content | Select-String 'ERROR|Fatal|Unhandled' | Select-Object -First 5 | % { Write-Host "log: $_" }
 $mp = Get-ChildItem "$env:ProgramData\Microsoft\Windows Defender\Platform\*\MpCmdRun.exe", "$env:ProgramFiles\Windows Defender\MpCmdRun.exe" -ErrorAction SilentlyContinue | Select-Object -Last 1
-if ($mp) { & $mp.FullName -Scan -ScanType 3 -File (Resolve-Path $Exe).Path -DisableRemediation | Select-Object -Last 2 | % { Write-Host "defender: $_" } }
+Write-Host 'scanning'
+if ($mp) { & $mp.FullName -Scan -ScanType 3 -File $Exe -DisableRemediation | Select-Object -Last 2 | % { Write-Host "defender: $_" } }
 if ($fail) { throw "$fail checks failed" }

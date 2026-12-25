@@ -27,7 +27,7 @@ jobs:
       - shell: powershell
         run: ./tools/setup/build.ps1 -App ${{ matrix.app }} -Source source -Out out
       - shell: powershell
-        timeout-minutes: 6
+        timeout-minutes: 4
         run: ./tools/setup/test.ps1 -App ${{ matrix.app }} -Exe out/${{ matrix.app }}-Setup.exe -Shots shots
       - if: always()
         uses: actions/upload-artifact@v5
