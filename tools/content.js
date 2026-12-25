@@ -61,12 +61,11 @@ const apps = [
       { en: '<b>English or French.</b> Light, dark or system theme.', fr: '<b>Anglais ou français.</b> Thème clair, sombre ou système.' }
     ],
     steps: [
-      { en: 'Download the zip, right-click it, choose <b>Properties</b>, tick <b>Unblock</b> and press OK. Without this, Windows blocks apps that come from the internet.', fr: 'Téléchargez le zip, faites un clic droit dessus, choisissez <b>Propriétés</b>, cochez <b>Débloquer</b> et validez. Sans cela, Windows bloque les applis venues d’internet.' },
-      { en: 'Extract the zip and double-click <b>Hemfold.cmd</b>.', fr: 'Extrayez le zip et double-cliquez sur <b>Hemfold.cmd</b>.' },
-      { en: 'Choose <b>Install on this PC</b>. Hemfold then waits in the system tray.', fr: 'Choisissez <b>Installer sur ce PC</b>. Hemfold attend ensuite dans la zone de notification.' },
+      { en: 'Choose a download on this page. The Microsoft Store is the simplest, and each button shows you how to install.', fr: 'Choisissez un téléchargement sur cette page. Le Microsoft Store est le plus simple, et chaque bouton vous montre comment installer.' },
+      { en: 'Open Hemfold. It then waits in the system tray.', fr: 'Ouvrez Hemfold. Il attend ensuite dans la zone de notification.' },
       { en: 'Press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>L</kbd> to lock or free the mouse.', fr: 'Appuyez sur <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>L</kbd> pour bloquer ou libérer la souris.' }
     ],
-    primary: { url: 'https://github.com/LukaLaurent/Hemfold/archive/refs/heads/main.zip', label: { en: 'Download', fr: 'Télécharger' }, icon: 'download' },
+    downloads: { store: '9PP45NZC4JDJ', setup: 'https://github.com/LukaLaurent/Hemfold/releases/latest/download/Hemfold-Setup.exe', zip: 'https://github.com/LukaLaurent/Hemfold/archive/refs/heads/main.zip' },
     source: 'https://github.com/LukaLaurent/Hemfold',
   },
   {
@@ -84,11 +83,11 @@ const apps = [
       { en: '<b>Runs by itself.</b> Optional start with Windows, controls in the system tray.', fr: '<b>Tourne tout seul.</b> Démarrage avec Windows en option, commandes dans la zone de notification.' }
     ],
     steps: [
-      { en: 'Download the zip from GitHub and extract it anywhere.', fr: 'Téléchargez le zip depuis GitHub et extrayez-le où vous voulez.' },
-      { en: 'Double-click <b>ScreenCycle.cmd</b> and add the items you want to show.', fr: 'Double-cliquez sur <b>ScreenCycle.cmd</b> et ajoutez les éléments à afficher.' },
+      { en: 'Choose a download on this page. The Microsoft Store is the simplest, and each button shows you how to install.', fr: 'Choisissez un téléchargement sur cette page. Le Microsoft Store est le plus simple, et chaque bouton vous montre comment installer.' },
+      { en: 'Add the websites, documents, apps or windows you want to show.', fr: 'Ajoutez les sites, documents, applis ou fenêtres à afficher.' },
       { en: 'Press start. ScreenCycle shows each item in turn.', fr: 'Lancez. ScreenCycle affiche chaque élément à tour de rôle.' }
     ],
-    primary: { url: 'https://github.com/LukaLaurent/ScreenCycle/archive/refs/heads/main.zip', label: { en: 'Download', fr: 'Télécharger' }, icon: 'download' },
+    downloads: { store: '9P7PG6P91H2F', setup: 'https://github.com/LukaLaurent/ScreenCycle/releases/latest/download/ScreenCycle-Setup.exe', zip: 'https://github.com/LukaLaurent/ScreenCycle/archive/refs/heads/main.zip' },
     source: 'https://github.com/LukaLaurent/ScreenCycle',
   },
   {
@@ -131,12 +130,10 @@ const apps = [
       { en: '<b>Stays on your device.</b> Clips go straight to your folder. Nothing is sent to NovaFox.', fr: '<b>Reste sur votre appareil.</b> Les clips vont directement dans votre dossier. Rien n’est envoyé à NovaFox.' }
     ],
     steps: [
-      { en: 'Download the zip, right-click it, choose <b>Properties</b>, tick <b>Unblock</b> and press OK. Without this, Windows blocks apps that come from the internet.', fr: 'Téléchargez le zip, faites un clic droit dessus, choisissez <b>Propriétés</b>, cochez <b>Débloquer</b> et validez. Sans cela, Windows bloque les applis venues d’internet.' },
-      { en: 'Extract the zip and double-click <b>Hindreel.cmd</b>.', fr: 'Extrayez le zip et double-cliquez sur <b>Hindreel.cmd</b>.' },
-      { en: 'Choose <b>Install on this PC</b>, then let Hindreel download FFmpeg, the free recorder it uses.', fr: 'Choisissez <b>Installer sur ce PC</b>, puis laissez Hindreel télécharger FFmpeg, l’enregistreur gratuit qu’il utilise.' },
+      { en: 'Choose a download on this page. The Microsoft Store is the simplest, and each button shows you how to install.', fr: 'Choisissez un téléchargement sur cette page. Le Microsoft Store est le plus simple, et chaque bouton vous montre comment installer.' },
       { en: 'Press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>F7</kbd> to save the last 30 seconds.', fr: 'Appuyez sur <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>F7</kbd> pour garder les 30 dernières secondes.' }
     ],
-    primary: { url: 'https://github.com/LukaLaurent/hindreel/archive/refs/heads/main.zip', label: { en: 'Download', fr: 'Télécharger' }, icon: 'download' },
+    downloads: { store: '9NMK5BGL93ZV', setup: 'https://github.com/LukaLaurent/hindreel/releases/latest/download/Hindreel-Setup.exe', zip: 'https://github.com/LukaLaurent/hindreel/archive/refs/heads/main.zip' },
     source: 'https://github.com/LukaLaurent/hindreel',
   },
   {
@@ -156,11 +153,10 @@ const apps = [
       { en: '<b>Stays on your device.</b> Your shortcuts are saved in a file on your PC. Nothing is sent to NovaFox.', fr: '<b>Reste sur votre appareil.</b> Vos raccourcis sont enregistrés dans un fichier sur votre PC. Rien n’est envoyé à NovaFox.' }
     ],
     steps: [
-      { en: 'Download the zip, right-click it, choose <b>Properties</b>, tick <b>Unblock</b> and press OK. Without this, Windows blocks apps that come from the internet.', fr: 'Téléchargez le zip, faites un clic droit dessus, choisissez <b>Propriétés</b>, cochez <b>Débloquer</b> et validez. Sans cela, Windows bloque les applis venues d’internet.' },
-      { en: 'Extract the zip, double-click <b>Tapwright.cmd</b> and choose <b>Install on this PC</b>.', fr: 'Extrayez le zip, double-cliquez sur <b>Tapwright.cmd</b> et choisissez <b>Installer sur ce PC</b>.' },
+      { en: 'Choose a download on this page. The Microsoft Store is the simplest, and each button shows you how to install.', fr: 'Choisissez un téléchargement sur cette page. Le Microsoft Store est le plus simple, et chaque bouton vous montre comment installer.' },
       { en: 'Open Notepad and press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>X</kbd> to see the example play.', fr: 'Ouvrez le Bloc-notes et appuyez sur <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>X</kbd> pour voir l’exemple jouer.' }
     ],
-    primary: { url: 'https://github.com/LukaLaurent/tapwright/archive/refs/heads/main.zip', label: { en: 'Download', fr: 'Télécharger' }, icon: 'download' },
+    downloads: { store: '9NDSLVQVQT5W', setup: 'https://github.com/LukaLaurent/tapwright/releases/latest/download/Tapwright-Setup.exe', zip: 'https://github.com/LukaLaurent/tapwright/archive/refs/heads/main.zip' },
     source: 'https://github.com/LukaLaurent/tapwright',
   },
   {
@@ -206,11 +202,11 @@ const apps = [
       { en: '<b>Lab switches.</b> Practise safely before touching a real switch.', fr: '<b>Switchs de test.</b> Entraînez-vous sans risque avant de toucher un vrai switch.' }
     ],
     steps: [
-      { en: 'Download the zip from GitHub and extract it anywhere.', fr: 'Téléchargez le zip depuis GitHub et extrayez-le où vous voulez.' },
-      { en: 'Double-click <b>Switchsmith.cmd</b>, then add a switch with its address and login, or start with a lab switch.', fr: 'Double-cliquez sur <b>Switchsmith.cmd</b>, puis ajoutez un switch avec son adresse et ses identifiants, ou commencez avec un switch de test.' },
+      { en: 'Choose a download on this page. The Microsoft Store is the simplest, and each button shows you how to install.', fr: 'Choisissez un téléchargement sur cette page. Le Microsoft Store est le plus simple, et chaque bouton vous montre comment installer.' },
+      { en: 'Add a switch with its address and login, or start with a lab switch.', fr: 'Ajoutez un switch avec son adresse et ses identifiants, ou commencez avec un switch de test.' },
       { en: 'Open Deploy, choose a template, click the ports and send.', fr: 'Ouvrez Déployer, choisissez un modèle, cliquez sur les ports et envoyez.' }
     ],
-    primary: { url: 'https://github.com/LukaLaurent/Switchsmith/archive/refs/heads/main.zip', label: { en: 'Download', fr: 'Télécharger' }, icon: 'download' },
+    downloads: { store: '9NPR7KD8WMZ4', setup: 'https://github.com/LukaLaurent/Switchsmith/releases/latest/download/Switchsmith-Setup.exe', zip: 'https://github.com/LukaLaurent/Switchsmith/archive/refs/heads/main.zip' },
     source: 'https://github.com/LukaLaurent/Switchsmith',
   },
   {

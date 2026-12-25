@@ -131,6 +131,20 @@
     });
   });
 
+  document.querySelectorAll('[data-dl]').forEach(function (b) {
+    var d = document.getElementById(b.dataset.dl);
+    if (!d || !d.showModal) return;
+    b.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      d.showModal();
+      d.querySelector('.dlbody').scrollTop = 0;
+      d.querySelector('.dlfoot .btn').focus({ focusVisible: false });
+    });
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    d.querySelector('[data-dlclose]').addEventListener('click', function () { d.close(); });
+  });
+
   var filters = document.querySelector('.filters');
   if (filters) {
     var cards = document.querySelectorAll('#applist .card'), none = document.querySelector('.nomatch');

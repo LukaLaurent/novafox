@@ -30,6 +30,8 @@ const ICON = {
   bolt: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>',
   save: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 4h11l3 3v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zM8 4v5h7V4M8 20v-6h8v6"/>',
   devices: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 6a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v8H3zM1 17h11M19 9h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z"/>',
+  bag: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 8h16l-1 11a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zM8.5 8V7a3.5 3.5 0 0 1 7 0v1"/>',
+  zip: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 7a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM15 8v2M15 12v2M15 16v0"/>',
   github: '<path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.84c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10z"/>',
   linkedin: '<path fill="currentColor" d="M6.9 5.2a2.2 2.2 0 1 1-4.4 0a2.2 2.2 0 0 1 4.4 0z M2.8 9h3.9v12H2.8z M9.2 9h3.7v1.7h.1c.5-.9 1.8-1.9 3.7-1.9 4 0 4.7 2.6 4.7 6V21h-3.9v-5.6c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V21H9.2z"/>',
   instagram: '<path fill="currentColor" fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5a4.5 4.5 0 1 1 0 9a4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5a2.5 2.5 0 0 0 0-5zM17.5 5.3a1.2 1.2 0 1 1 0 2.4a1.2 1.2 0 0 1 0-2.4z"/>'
@@ -188,6 +190,59 @@ function gallery(x, item) {
 function facts(x, rows, primary) {
   return `<aside class="facts"><dl>${rows.map(([k, v]) => `<div>${x(k, 'dt')}${x(v, 'dd')}</div>`).join('')}</dl><div class="links">${primary}</div></aside>`;
 }
+function downloads(a) {
+  const n = a.name, d = a.downloads;
+  const pick = { en: 'Choose <b>Install on this PC</b> and confirm.', fr: 'Choisissez <b>Installer sur ce PC</b> et validez.' };
+  const ff = a.id === 'hindreel' ? [{ en: 'Let Hindreel download FFmpeg, the free recorder it uses.', fr: 'Laissez Hindreel télécharger FFmpeg, l’enregistreur gratuit qu’il utilise.' }] : [];
+  return [
+    { id: 'store', icon: 'bag', label: { en: 'Microsoft Store', fr: 'Microsoft Store' }, url: 'https://apps.microsoft.com/detail/' + d.store, out: true,
+      title: { en: 'Install from the Microsoft Store', fr: 'Installer depuis le Microsoft Store' },
+      intro: { en: 'The simplest way. Windows trusts it and keeps it up to date.', fr: 'Le plus simple. Windows lui fait confiance et le garde à jour.' },
+      steps: [
+        { en: `Open the Store page of ${n} with the button below.`, fr: `Ouvrez la page de ${n} dans le Store avec le bouton ci-dessous.` },
+        { en: 'Press the install button on that page and accept if your browser asks to open the Microsoft Store.', fr: 'Appuyez sur le bouton d’installation de cette page et acceptez si votre navigateur demande à ouvrir le Microsoft Store.' },
+        { en: `Open ${n} from the Start menu.`, fr: `Ouvrez ${n} depuis le menu Démarrer.` }
+      ], go: { en: 'Open the Store page', fr: 'Ouvrir la page du Store' }, goIcon: 'open' },
+    { id: 'setup', icon: 'download', label: { en: 'Setup file (.exe)', fr: 'Installateur (.exe)' }, url: d.setup,
+      title: { en: 'Install with the setup file', fr: 'Installer avec l’installateur' },
+      intro: { en: `One file to open. If you already installed ${n} from this site, it updates it and keeps your settings.`, fr: `Un seul fichier à ouvrir. Si vous avez déjà installé ${n} depuis ce site, il le met à jour et garde vos réglages.` },
+      steps: [
+        { en: `Download <b>${n}-Setup.exe</b> and open it. If your browser warns you about it, choose to keep it.`, fr: `Téléchargez <b>${n}-Setup.exe</b> et ouvrez-le. Si votre navigateur vous avertit, choisissez de le conserver.` },
+        { en: 'If Windows says it protected your PC, press <b>More info</b>, then <b>Run anyway</b>.', fr: 'Si Windows indique qu’il a protégé votre ordinateur, cliquez sur <b>Informations complémentaires</b>, puis sur <b>Exécuter quand même</b>.' },
+        pick, ...ff
+      ],
+      note: { en: 'Windows shows this warning because the file is not signed. If Smart App Control is on, Windows 11 blocks it completely: use the Microsoft Store instead.', fr: 'Windows affiche cet avertissement car le fichier n’est pas signé. Si le Contrôle intelligent des applications est activé, Windows 11 le bloque complètement : passez par le Microsoft Store.' },
+      go: { en: 'Download', fr: 'Télécharger' }, goIcon: 'download' },
+    { id: 'zip', icon: 'zip', label: { en: 'Zip file (PowerShell)', fr: 'Fichier zip (PowerShell)' }, url: d.zip,
+      title: { en: 'Install from the zip file', fr: 'Installer depuis le fichier zip' },
+      intro: { en: 'The same app as a PowerShell script, with no program file to open.', fr: 'La même appli sous forme de script PowerShell, sans fichier programme à ouvrir.' },
+      steps: [
+        { en: 'Download the zip, right-click it, choose <b>Properties</b>, tick <b>Unblock</b> if it is there and press OK.', fr: 'Téléchargez le zip, faites un clic droit dessus, choisissez <b>Propriétés</b>, cochez <b>Débloquer</b> si la case est là et validez.' },
+        { en: `Extract the zip and double-click <b>${n}.cmd</b>.`, fr: `Extrayez le zip et double-cliquez sur <b>${n}.cmd</b>.` },
+        pick, ...ff
+      ],
+      note: { en: 'Without Unblock, Windows may stop the app from opening.', fr: 'Sans Débloquer, Windows peut empêcher l’appli de s’ouvrir.' },
+      go: { en: 'Download', fr: 'Télécharger' }, goIcon: 'download' },
+    { id: 'github', icon: 'github', label: K.src, url: a.source, out: true,
+      title: { en: 'Get the code on GitHub', fr: 'Récupérer le code sur GitHub' },
+      intro: { en: `All the code of ${n} is public. You can read it, change it or report a problem.`, fr: `Tout le code de ${n} est public. Vous pouvez le lire, le modifier ou signaler un problème.` },
+      steps: [
+        { en: 'On the GitHub page, press <b>Code</b>, then <b>Download ZIP</b>.', fr: 'Sur la page GitHub, cliquez sur <b>Code</b>, puis sur <b>Download ZIP</b>.' },
+        { en: 'Right-click the zip, choose <b>Properties</b>, tick <b>Unblock</b> if it is there and press OK.', fr: 'Faites un clic droit sur le zip, choisissez <b>Propriétés</b>, cochez <b>Débloquer</b> si la case est là et validez.' },
+        { en: `Extract it and double-click <b>${n}.cmd</b>. The code is in <b>app\\src</b>.`, fr: `Extrayez-le et double-cliquez sur <b>${n}.cmd</b>. Le code est dans <b>app\\src</b>.` }
+      ], go: { en: 'Open GitHub', fr: 'Ouvrir GitHub' }, goIcon: 'open' }
+  ];
+}
+function dlButtons(x, a) {
+  return downloads(a).map((d, i) => `<a class="btn ${i ? 'btn-ghost' : 'btn-primary'}" href="${d.url}" data-dl="dl-${d.id}" aria-haspopup="dialog">${ic(d.icon)}${x(d.label)}</a>`).join('');
+}
+function dlDialogs(x, a, al) {
+  return downloads(a).map(d => `<dialog class="dl" id="dl-${d.id}" aria-labelledby="dl-${d.id}-t"><div class="dlin">
+  <div class="dlhead"><img src="/assets/media/${a.icon}" alt="" width="44" height="44">${x(d.title, 'h2', `id="dl-${d.id}-t"`)}<button class="iconbtn" type="button" data-dlclose ${al({ en: 'Close', fr: 'Fermer' })}>${ic('close')}</button></div>
+  <div class="dlbody">${x(d.intro, 'p')}<ol class="steps">${d.steps.map(s => `<li>${x(s)}</li>`).join('')}</ol>${d.note ? x(d.note, 'p', 'class="note"') : ''}</div>
+  <div class="dlfoot"><a class="btn btn-primary" href="${d.url}"${d.out ? ' target="_blank" rel="noopener"' : ''}>${ic(d.goIcon)}${x(d.go)}</a></div>
+</div></dialog>`).join('\n');
+}
 function detailBody(x, item, isGame) {
   const sec = (title, inner) => `<section>${x(title, 'h2')}${inner}</section>`;
   let out = sec(K.about, item.about.map(p => x(p, 'p')).join(''));
@@ -253,15 +308,15 @@ function build() {
       path: `/apps/${a.id}/`, nav: 'apps', title: { en: `${a.name} · ${a.kind.en} · NovaFox`, fr: `${a.name} · ${a.kind.fr} · NovaFox` }, image: a.shots[0],
       desc: `${a.name}: ${a.short.en}`,
       ld: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: a.name, description: a.short.en, applicationCategory: a.id === 'planizo' ? 'DesignApplication' : 'UtilitiesApplication', operatingSystem: PLAT[a.platform].os, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, url: `${HOST}/apps/${a.id}/`, image: `${HOST}/assets/media/${a.shots[0]}` },
-      body: x => {
-        const pr = `<a class="btn btn-primary" href="${a.primary.url}">${ic(a.primary.icon)}${x(a.primary.label)}</a>${a.secondary ? `<a class="btn btn-primary" href="${a.secondary.url}">${ic(a.secondary.icon)}${x(a.secondary.label)}</a>` : ''}${a.source ? `<a class="btn btn-ghost" href="${a.source}">${ic('github')}${x(K.src)}</a>` : ''}`;
+      body: (x, al) => {
+        const pr = a.downloads ? dlButtons(x, a) : `<a class="btn btn-primary" href="${a.primary.url}">${ic(a.primary.icon)}${x(a.primary.label)}</a>${a.secondary ? `<a class="btn btn-primary" href="${a.secondary.url}">${ic(a.secondary.icon)}${x(a.secondary.label)}</a>` : ''}${a.source ? `<a class="btn btn-ghost" href="${a.source}">${ic('github')}${x(K.src)}</a>` : ''}`;
         return `<div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/apps/">${x({ en: 'Apps', fr: 'Applis' })}</a>${ic('next')}<span>${esc(a.name)}</span></nav>
   <div class="dhero"><img src="/assets/media/${a.icon}" alt="" width="88" height="88"><div class="t"><h1>${esc(a.name)}</h1>${x(a.short, 'p')}${tags(x, appTags(a))}</div></div>
   ${gallery(x, a)}
   <div class="detail"><div class="body">${detailBody(x, a, false)}</div>${facts(x, appFacts(a), pr)}</div>
   <section class="block"><div class="shead">${x({ en: 'More apps', fr: 'Autres applis' }, 'h2')}<a class="btn btn-ghost btn-sm" href="/apps/">${x(K.allApps)}</a></div><div class="cards">${others.map(o => cardApp(x, o)).join('')}</div></section>
-</div>`;
+</div>${a.downloads ? '\n' + dlDialogs(x, a, al) : ''}`;
       }
     });
   }
