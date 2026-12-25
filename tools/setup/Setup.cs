@@ -29,10 +29,7 @@ public static class Setup
 
     static string T(string en, string fr) { return French ? fr : en; }
     static bool Node { get { return Info.Kind == "node"; } }
-    static bool Place { get { return Info.Kind == "place"; } }
     static string Script(string root) { return Path.Combine(root, Node ? @"app\server\main.js" : @"app\" + Info.App + ".ps1"); }
-    static string PlaceDir { get { return Test ? Path.Combine(LocalDir, "Programs", Info.App) : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", Info.App); } }
-    static string Self(string root) { return Path.Combine(root, Info.App + "-Setup.exe"); }
 
     [STAThread]
     public static int Main(string[] args)
@@ -49,7 +46,6 @@ public static class Setup
     static int Run(string[] args)
     {
         string dir = Path.Combine(LocalDir, "setup");
-        if (Place && args.Length == 1 && args[0] == "--uninstall") return Uninstall();
         if (args.Length > 0)
         {
             Extract(dir);
@@ -61,13 +57,6 @@ public static class Setup
         {
             MessageBox.Show(T(Info.App + " already runs from another folder on this PC. Open it from there, or delete its shortcuts first to install it here.", Info.App + " est déjà utilisé depuis un autre dossier de ce PC. Ouvrez-le depuis ce dossier, ou supprimez d’abord ses raccourcis pour l’installer ici."), Info.App, MessageBoxButtons.OK, MessageBoxIcon.Information);
             return 0;
-        }
-        if (Place)
-        {
-            if (Running(PlaceDir)) Quit(PlaceDir);
-            Extract(PlaceDir);
-            Register(PlaceDir);
-            return Start(PlaceDir, "--welcome", false);
         }
         if (Running(dir)) Quit(dir);
         Extract(dir);
@@ -83,7 +72,8 @@ public static class Setup
     static bool UsedElsewhere()
     {
         if (Test || !Info.ShortcutsSkipSetup) return false;
-        return File.Exists(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), Info.App + ".lnk"))
+        return Running(Path.Combine(LocalDir, "setup"))
+            || File.Exists(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), Info.App + ".lnk"))
             || File.Exists(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), Info.App + ".lnk"));
     }
 
@@ -102,7 +92,6 @@ public static class Setup
         if (MessageBox.Show(ask, Info.App, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return 0;
         if (Running(folder)) Quit(folder);
         Extract(folder);
-        if (Place) Register(folder);
         using (RegistryKey k = Registry.CurrentUser.OpenSubKey(KeyPath, true)) if (k != null) k.SetValue("DisplayVersion", Info.Version);
         return Start(folder, "", false);
     }
@@ -141,68 +130,6 @@ public static class Setup
             try { Directory.Delete(dir, true); } catch { }
         }
         return code;
-    }
-
-    static void Register(string folder)
-    {
-        string self = Application.ExecutablePath, copy = Self(folder);
-        if (!string.Equals(self, copy, StringComparison.OrdinalIgnoreCase)) File.Copy(self, copy, true);
-        using (RegistryKey k = Registry.CurrentUser.CreateSubKey(KeyPath))
-        {
-            k.SetValue("DisplayName", Info.App);
-            k.SetValue("DisplayVersion", Info.Version);
-            k.SetValue("Publisher", "NovaFox");
-            k.SetValue("DisplayIcon", copy);
-            k.SetValue("InstallLocation", folder);
-            k.SetValue("UninstallString", "\"" + copy + "\" --uninstall");
-            k.SetValue("NoModify", 1);
-            k.SetValue("NoRepair", 1);
-        }
-    }
-
-    static int Uninstall()
-    {
-        string folder = PlaceDir;
-        string ask = T("Uninstall " + Info.App + "?", "Désinstaller " + Info.App + " ?") + "\n\n" + T("This removes it from this PC, with its settings and the phones you created in it.", "Cela le retire de ce PC, avec ses réglages et les téléphones que vous y avez créés.");
-        if (MessageBox.Show(ask, Info.App, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return 0;
-        if (Running(folder)) Quit(folder);
-        foreach (Process p in Process.GetProcesses())
-        {
-            try
-            {
-                if (p.Id != Process.GetCurrentProcess().Id && p.MainModule.FileName.StartsWith(folder + "\\", StringComparison.OrdinalIgnoreCase)) { p.Kill(); p.WaitForExit(5000); }
-            }
-            catch { }
-        }
-        if (!Test)
-        {
-            RemoveShortcut(Environment.SpecialFolder.DesktopDirectory, folder);
-            RemoveShortcut(Environment.SpecialFolder.Programs, folder);
-            using (RegistryKey k = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run", true))
-            {
-                string v = k == null ? null : k.GetValue(Info.App) as string;
-                if (v != null && v.IndexOf(folder + "\\", StringComparison.OrdinalIgnoreCase) >= 0) k.DeleteValue(Info.App, false);
-            }
-        }
-        Registry.CurrentUser.DeleteSubKeyTree(KeyPath, false);
-        string f = folder.Replace("'", "''");
-        string script = "Wait-Process -Id " + Process.GetCurrentProcess().Id + " -Timeout 60 -ErrorAction SilentlyContinue; for ($i = 0; $i -lt 15 -and (Test-Path -LiteralPath '" + f + "'); $i++) { Remove-Item -LiteralPath '" + f + "' -Recurse -Force -ErrorAction SilentlyContinue; Start-Sleep -Milliseconds 700 }";
-        ProcessStartInfo si = new ProcessStartInfo(PowerShell);
-        si.Arguments = "-NoProfile -NonInteractive -WindowStyle Hidden -EncodedCommand " + Convert.ToBase64String(Encoding.Unicode.GetBytes(script));
-        si.WorkingDirectory = Path.GetTempPath();
-        si.UseShellExecute = false;
-        si.CreateNoWindow = true;
-        Process.Start(si).Dispose();
-        return 0;
-    }
-
-    static void RemoveShortcut(Environment.SpecialFolder where, string folder)
-    {
-        string lnk = Path.Combine(Environment.GetFolderPath(where), Info.App + ".lnk");
-        if (!File.Exists(lnk)) return;
-        byte[] b = File.ReadAllBytes(lnk);
-        string all = Encoding.Unicode.GetString(b) + "\n" + Encoding.Unicode.GetString(b, 1, b.Length - 1);
-        if (all.IndexOf(folder + "\\", StringComparison.OrdinalIgnoreCase) >= 0) File.Delete(lnk);
     }
 
     static string Session(string root, string field)
@@ -244,7 +171,7 @@ public static class Setup
         }
         else try { using (EventWaitHandle e = EventWaitHandle.OpenExisting(Info.Mutex + "-exit")) e.Set(); }
         catch { if (File.Exists(Script(root))) Start(root, "--exit", true); }
-        for (int i = 0; i < (Place ? 400 : 80) && Running(root); i++) Thread.Sleep(150);
+        for (int i = 0; i < 400 && Running(root); i++) Thread.Sleep(150);
         if (Running(root)) throw new Exception(T("Close " + Info.App + ", then start the setup again.", "Fermez " + Info.App + ", puis relancez l’installation."));
     }
 

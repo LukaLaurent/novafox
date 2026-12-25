@@ -24,7 +24,7 @@ foreach ($f in Get-ChildItem (Join-Path $Source 'app\src') -Filter *.cs) {
     if ([IO.File]::ReadAllText($f.FullName) -match 'AssemblyVersion\("(\d+\.\d+\.\d+)') { $version = $Matches[1] }
 }
 $files = & git -C $Source ls-files -- "$App.cmd" "app/$App.ps1" assets app/server
-if ($LASTEXITCODE -ne 0 -or $files.Count -lt 3) { throw 'Files missing' }
+if ($LASTEXITCODE -ne 0 -or $files.Count -lt 5) { throw 'Files missing' }
 foreach ($f in $files) {
     $to = Join-Path $payload $f
     New-Item -ItemType Directory -Force (Split-Path -Parent $to) | Out-Null
@@ -32,19 +32,6 @@ foreach ($f in $files) {
 }
 }
 if (-not $version) { throw 'No version' }
-if (-not (Test-Path $icon)) {
-    $icon = Join-Path $work 'icon.ico'
-    $code = @(Get-ChildItem (Join-Path $Source 'app\src') -Filter *.cs | ForEach-Object { [IO.File]::ReadAllText($_.FullName) })
-    $cp = New-Object System.CodeDom.Compiler.CompilerParameters
-    $cp.GenerateInMemory = $true
-    foreach ($r in 'System.dll', 'System.Core.dll', 'System.Drawing.dll', 'System.Windows.Forms.dll', 'System.Xml.dll', 'System.IO.Compression.dll', 'System.IO.Compression.FileSystem.dll') { [void]$cp.ReferencedAssemblies.Add($r) }
-    $lib = (New-Object Microsoft.CSharp.CSharpCodeProvider).CompileAssemblyFromSource($cp, [string[]]$code)
-    if ($lib.Errors.HasErrors) { throw $lib.Errors[0].ToString() }
-    [void]$lib.CompiledAssembly.GetType("$App.Shortcuts").GetMethod('WriteIcon', [Reflection.BindingFlags]'NonPublic, Static').Invoke($null, [object[]]@([string]$icon))
-}
-Add-Type -AssemblyName System.IO.Compression.FileSystem
-$zip = Join-Path $work 'payload.zip'
-[IO.Compression.ZipFile]::CreateFromDirectory($payload, $zip)
 
 $skip = if ($info.shortcutsSkipSetup) { 'true' } else { 'false' }
 $mutex = $info.mutex.Replace('\', '\\')

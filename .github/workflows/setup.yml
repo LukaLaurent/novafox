@@ -2,6 +2,13 @@ name: Build and test the setup files
 
 on:
   workflow_dispatch:
+    inputs:
+      apps:
+        description: Apps to build
+        default: '["ScreenCycle","Tapwright","Switchsmith","Hindreel","Hemfold","Twinphone","Linewatch"]'
+      ref:
+        description: Branch or tag of the app
+        default: ''
 
 permissions:
   contents: read
@@ -12,19 +19,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { app: ScreenCycle, repo: ScreenCycle }
-          - { app: Tapwright, repo: tapwright }
-          - { app: Switchsmith, repo: Switchsmith }
-          - { app: Hindreel, repo: hindreel }
-          - { app: Hemfold, repo: Hemfold }
-          - { app: Twinphone, repo: twinphone }
-          - { app: Linewatch, repo: linewatch }
+        app: ${{ fromJSON(inputs.apps) }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
         with:
-          repository: LukaLaurent/${{ matrix.repo }}
+          repository: LukaLaurent/${{ matrix.app }}
+          ref: ${{ inputs.ref }}
           path: source
       - shell: powershell
         run: ./tools/setup/build.ps1 -App ${{ matrix.app }} -Source source -Out out

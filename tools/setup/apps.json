@@ -4,6 +4,6 @@
   "Switchsmith": { "repo": "Switchsmith", "mutex": "Local\\Switchsmith-6c1e2f94", "shortcutsSkipSetup": true },
   "Hindreel": { "repo": "hindreel", "mutex": "Local\\Hindreel-5d2a9c17", "shortcutsSkipSetup": false },
   "Hemfold": { "repo": "Hemfold", "mutex": "Local\\Hemfold-3b7d9a41", "shortcutsSkipSetup": false },
-  "Twinphone": { "repo": "twinphone", "mutex": "Local\\Twinphone-6c1f2e88", "shortcutsSkipSetup": true, "kind": "place" },
+  "Twinphone": { "repo": "twinphone", "mutex": "Local\\Twinphone-6c1f2e88", "shortcutsSkipSetup": true },
   "Linewatch": { "repo": "linewatch", "mutex": "", "shortcutsSkipSetup": false, "kind": "node" }
 }

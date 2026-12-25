@@ -32,9 +32,9 @@ function Shot($name) {
     $bmp.Save((Join-Path $Shots "$App-$name.png")); $g.Dispose(); $bmp.Dispose()
 }
 $node = $App -eq 'Linewatch'
-$place = $App -eq 'Twinphone'
+$twin = $App -eq 'Twinphone'
 $local = Join-Path $env:LOCALAPPDATA $App
-function Pids { [int[]]@(Get-CimInstance Win32_Process | ? { $_.Name -eq "$App-Setup.exe" -or ($_.Name -eq 'powershell.exe' -and ($_.CommandLine -like "*\app\$App.ps1*" -or $_.CommandLine -like "*\$App\*\app\server\window.ps1*")) } | % { [int]$_.ProcessId }) }
+function Pids { [int[]]@(Get-CimInstance Win32_Process | ? { $_.Name -eq "$App-Setup.exe" -or ($_.Name -eq 'powershell.exe' -and ($_.CommandLine -like "*\app\$App.ps1*" -or $_.CommandLine -like "*\$App*\app\server\window.ps1*" -or $_.CommandLine -like '*Forms.MessageBox*')) } | % { [int]$_.ProcessId }) }
 function Button($labels, $seconds) {
     $end = (Get-Date).AddSeconds($seconds)
     while ((Get-Date) -lt $end) {
@@ -56,7 +56,7 @@ $Exe = (Resolve-Path $Exe).Path
 $version = (Get-Item $Exe).VersionInfo.FileVersion -replace '\.0$', ''
 
 [void][Diagnostics.Process]::Start((New-Object Diagnostics.ProcessStartInfo $Exe -Property @{ UseShellExecute = $false }))
-$b = Button @('Install and start', 'Continue', "Launch $App") 25
+$b = Button @('Install and start', 'Continue') 25
 Start-Sleep $(if ($node) { 8 } else { 1 }); Shot '1-install'
 $w = @([W]::Tops((Pids)))
 Check 'install screen' ($w.Count -gt 0)
@@ -75,7 +75,7 @@ Check 'registered' (Test-Path $key)
 if ($fail) { throw 'Not installed' }
 Check 'files' (Test-Path $(if ($node) { "$target\app\node\node.exe" } else { "$target\app\$App.ps1" }))
 $links = @("$([Environment]::GetFolderPath('Desktop'))\$App.lnk", "$([Environment]::GetFolderPath('Programs'))\$App.lnk")
-if ($node -or $place) { Check 'shortcuts' (@($links | ? { Test-Path $_ }).Count -eq 2) }
+if ($node -or $twin) { Check 'shortcuts' (@($links | ? { Test-Path $_ }).Count -eq 2) }
 if ($node) { for ($i = 0; $i -lt 30 -and (Test-Path "$local\setup"); $i++) { Start-Sleep 1 }; Check 'setup folder removed' (-not (Test-Path "$local\setup")) }
 Check 'installed copy running' (@(Copies).Count -gt 0)
 Check 'app window' (@([W]::Tops((Pids))).Count -gt 0)
@@ -98,12 +98,22 @@ Check 'files replaced' ((Get-Item "$target\$App.cmd").LastWriteTime.Year -gt 202
 Check 'data kept' (Test-Path "$target\data\keep.txt")
 Check 'new copy running' (@(Copies | ? { $oldIds -notcontains $_.ProcessId }).Count -gt 0)
 Check 'old copy closed' (@(Copies | ? { $oldIds -contains $_.ProcessId }).Count -eq 0)
-if ($node -or $place) {
-    if ($place) { $f = "$target\$App-Setup.exe"; $a = '--uninstall' }
-    else { $m = [regex]::Match((Get-ItemProperty $key).UninstallString, '^"([^"]+)" (.*)$'); $f = $m.Groups[1].Value; $a = $m.Groups[2].Value }
+if ($node -or $twin) {
+    $m = [regex]::Match((Get-ItemProperty $key).UninstallString, '^"([^"]+)" (.*)$'); $f = $m.Groups[1].Value; $a = $m.Groups[2].Value
     [void][Diagnostics.Process]::Start((New-Object Diagnostics.ProcessStartInfo $f, $a -Property @{ UseShellExecute = $false }))
-    if ($place) { $b = Button @('Yes') 20; Shot '5-uninstall'; Check 'uninstall question' ($null -ne $b); if ($b) { [void][W]::SetForegroundWindow($b[0]); [W]::Click($b[1]) } }
-    else { Start-Sleep 6; Shot '5-uninstall'; [Windows.Forms.SendKeys]::SendWait('{LEFT}{ENTER}') }
+    $b = $null
+    $own = @([W]::Tops((Pids)))
+    for ($i = 0; $i -lt 50 -and -not $b; $i++) {
+        foreach ($w in [W]::Tops((Pids))) {
+            if ($own -contains $w) { continue }
+            foreach ($k in [W]::Kids($w)) { if (@('Yes', 'Uninstall') -contains $k.Value.Replace('&', '')) { $b = @($w, $k.Key) } }
+        }
+        Start-Sleep -Milliseconds 400
+    }
+    Shot '5-uninstall'
+    Check 'uninstall question' ($null -ne $b)
+    if ($b) { [void][W]::SetForegroundWindow($b[0]); [W]::Click($b[1]) }
+    if ($twin) { $b = Button @('OK') 40; Shot '6-removed'; Check 'removed message' ($null -ne $b); if ($b) { [void][W]::SetForegroundWindow($b[0]); [W]::Click($b[1]) } }
     for ($i = 0; $i -lt 60 -and (Test-Path $target); $i++) { Start-Sleep -Milliseconds 700 }
     Check 'folder removed' (-not (Test-Path $target))
     Check 'unregistered' (-not (Test-Path $key))
