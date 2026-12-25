@@ -192,9 +192,35 @@ function facts(x, rows, primary) {
 }
 function downloads(a) {
   const n = a.name, d = a.downloads;
+  const twin = a.id === 'twinphone', line = a.id === 'linewatch', store = !!d.store;
   const pick = { en: 'Choose <b>Install on this PC</b> and confirm.', fr: 'Choisissez <b>Installer sur ce PC</b> et validez.' };
-  const ff = a.id === 'hindreel' ? [{ en: 'Let Hindreel download FFmpeg, the free recorder it uses.', fr: 'Laissez Hindreel télécharger FFmpeg, l’enregistreur gratuit qu’il utilise.' }] : [];
-  return [
+  const unblock = { en: 'Right-click the zip, choose <b>Properties</b>, tick <b>Unblock</b> if it is there and press OK.', fr: 'Faites un clic droit sur le zip, choisissez <b>Propriétés</b>, cochez <b>Débloquer</b> si la case est là et validez.' };
+  const codeZip = { en: 'On the GitHub page, press <b>Code</b>, then <b>Download ZIP</b>.', fr: 'Sur la page GitHub, cliquez sur <b>Code</b>, puis sur <b>Download ZIP</b>.' };
+  const chrome = [
+    { en: 'In Chrome, open <b>chrome://extensions</b> and turn on <b>Developer mode</b>.', fr: 'Dans Chrome, ouvrez <b>chrome://extensions</b> et activez le <b>mode développeur</b>.' },
+    { en: 'Click <b>Load unpacked</b> and pick the extracted folder. Keep that folder, Chrome uses it.', fr: 'Cliquez sur <b>Charger l’extension non empaquetée</b> et choisissez le dossier extrait. Gardez ce dossier, Chrome l’utilise.' }
+  ];
+  const codeSteps = {
+    linewatch: [codeZip, unblock,
+      { en: 'Install <b>Node.js 20</b> or newer, which this version does not include.', fr: 'Installez <b>Node.js 20</b> ou plus récent, qui n’est pas inclus dans cette version.' },
+      { en: 'Extract the zip and double-click <b>Linewatch.cmd</b>. The code is in <b>app</b>.', fr: 'Extrayez le zip et double-cliquez sur <b>Linewatch.cmd</b>. Le code est dans <b>app</b>.' }],
+    edgeview: [codeZip,
+      { en: 'Extract it. The code of the Android app is in <b>app</b>.', fr: 'Extrayez-le. Le code de l’appli Android est dans <b>app</b>.' },
+      { en: 'Only want the app? Every version is under <b>Releases</b>.', fr: 'Vous voulez seulement l’appli ? Toutes les versions sont dans <b>Releases</b>.' }],
+    speakermap: [codeZip,
+      { en: 'Extract it. The code of the Android app is in <b>android</b>.', fr: 'Extrayez-le. Le code de l’appli Android est dans <b>android</b>.' },
+      { en: 'Only want the app? Every version is under <b>Releases</b>.', fr: 'Vous voulez seulement l’appli ? Toutes les versions sont dans <b>Releases</b>.' }],
+    wisekiosk: [
+      { en: 'On the GitHub page, click <b>WiseKiosk.apk</b>, then the download button.', fr: 'Sur la page GitHub, cliquez sur <b>WiseKiosk.apk</b>, puis sur le bouton de téléchargement.' },
+      { en: 'Copy the file to your Android device and open it to install.', fr: 'Copiez le fichier sur votre appareil Android et ouvrez-le pour l’installer.' }],
+    taskweb: [codeZip, { en: 'Extract it anywhere.', fr: 'Extrayez-le où vous voulez.' }, ...chrome],
+    taskblocks: [
+      { en: 'The code is in <b>src</b> and the script guide in <b>docs</b>.', fr: 'Le code est dans <b>src</b> et le guide des scripts dans <b>docs</b>.' },
+      { en: 'Only want the mod? The <b>.jar</b> files are under <b>Releases</b>.', fr: 'Vous voulez seulement le mod ? Les fichiers <b>.jar</b> sont dans <b>Releases</b>.' }]
+  };
+  const ff = a.id === 'hindreel' ? [{ en: 'Let Hindreel download FFmpeg, the free recorder it uses.', fr: 'Laissez Hindreel télécharger FFmpeg, l’enregistreur gratuit qu’il utilise.' }]
+    : twin ? [{ en: 'Let Twinphone install the Android emulator, then create your phone.', fr: 'Laissez Twinphone installer l’émulateur Android, puis créez votre téléphone.' }] : [];
+  const all = [
     { id: 'store', icon: 'bag', label: { en: 'Microsoft Store', fr: 'Microsoft Store' }, url: 'https://apps.microsoft.com/detail/' + d.store, out: true,
       title: { en: 'Install from the Microsoft Store', fr: 'Installer depuis le Microsoft Store' },
       intro: { en: 'The simplest way. Windows trusts it and keeps it up to date.', fr: 'Le plus simple. Windows lui fait confiance et le garde à jour.' },
@@ -211,27 +237,51 @@ function downloads(a) {
         { en: 'If Windows says it protected your PC, press <b>More info</b>, then <b>Run anyway</b>.', fr: 'Si Windows indique qu’il a protégé votre ordinateur, cliquez sur <b>Informations complémentaires</b>, puis sur <b>Exécuter quand même</b>.' },
         pick, ...ff
       ],
-      note: { en: 'Windows shows this warning because the file is not signed. If Smart App Control is on, Windows 11 blocks it completely: use the Microsoft Store instead.', fr: 'Windows affiche cet avertissement car le fichier n’est pas signé. Si le Contrôle intelligent des applications est activé, Windows 11 le bloque complètement : passez par le Microsoft Store.' },
+      note: { en: 'Windows shows this warning because the file is not signed. If Smart App Control is on, Windows 11 blocks it completely: ' + (store ? 'use the Microsoft Store instead.' : 'use the zip file instead.'), fr: 'Windows affiche cet avertissement car le fichier n’est pas signé. Si le Contrôle intelligent des applications est activé, Windows 11 le bloque complètement : ' + (store ? 'passez par le Microsoft Store.' : 'prenez plutôt le fichier zip.') },
       go: { en: 'Download', fr: 'Télécharger' }, goIcon: 'download' },
-    { id: 'zip', icon: 'zip', label: { en: 'Zip file (PowerShell)', fr: 'Fichier zip (PowerShell)' }, url: d.zip,
+    { id: 'zip', icon: 'zip', label: a.platform === 'chrome' ? { en: 'Zip file', fr: 'Fichier zip' } : line ? { en: 'Zip file (.cmd)', fr: 'Fichier zip (.cmd)' } : { en: 'Zip file (PowerShell)', fr: 'Fichier zip (PowerShell)' }, url: d.zip,
       title: { en: 'Install from the zip file', fr: 'Installer depuis le fichier zip' },
-      intro: { en: 'The same app as a PowerShell script, with no program file to open.', fr: 'La même appli sous forme de script PowerShell, sans fichier programme à ouvrir.' },
-      steps: [
+      intro: a.platform === 'chrome' ? { en: `${n} is a folder that Chrome loads as an extension.`, fr: `${n} est un dossier que Chrome charge comme extension.` }
+        : line ? { en: 'The same app in a folder, with everything it needs included.', fr: 'La même appli dans un dossier, avec tout ce qu’il faut.' }
+        : { en: 'The same app as a PowerShell script, with no program file to open.', fr: 'La même appli sous forme de script PowerShell, sans fichier programme à ouvrir.' },
+      steps: a.platform === 'chrome' ? [{ en: 'Download the zip and extract it anywhere.', fr: 'Téléchargez le zip et extrayez-le où vous voulez.' }, ...chrome] : [
         { en: 'Download the zip, right-click it, choose <b>Properties</b>, tick <b>Unblock</b> if it is there and press OK.', fr: 'Téléchargez le zip, faites un clic droit dessus, choisissez <b>Propriétés</b>, cochez <b>Débloquer</b> si la case est là et validez.' },
         { en: `Extract the zip and double-click <b>${n}.cmd</b>.`, fr: `Extrayez le zip et double-cliquez sur <b>${n}.cmd</b>.` },
         pick, ...ff
       ],
-      note: { en: 'Without Unblock, Windows may stop the app from opening.', fr: 'Sans Débloquer, Windows peut empêcher l’appli de s’ouvrir.' },
+      note: a.platform === 'chrome' ? null : { en: 'Without Unblock, Windows may stop the app from opening.', fr: 'Sans Débloquer, Windows peut empêcher l’appli de s’ouvrir.' },
       go: { en: 'Download', fr: 'Télécharger' }, goIcon: 'download' },
-    { id: 'github', icon: 'github', label: K.src, url: a.source, out: true,
-      title: { en: 'Get the code on GitHub', fr: 'Récupérer le code sur GitHub' },
-      intro: { en: `All the code of ${n} is public. You can read it, change it or report a problem.`, fr: `Tout le code de ${n} est public. Vous pouvez le lire, le modifier ou signaler un problème.` },
+    { id: 'apk', icon: 'download', label: twin ? { en: 'Phone app (.apk)', fr: 'Appli du téléphone (.apk)' } : { en: 'Android app (.apk)', fr: 'Appli Android (.apk)' }, url: d.apk,
+      title: { en: 'Install on your Android device', fr: 'Installer sur votre appareil Android' },
+      intro: twin ? { en: 'The part that goes on your phone. It needs Android 11 or newer.', fr: 'La partie qui va sur votre téléphone. Il faut Android 11 ou plus récent.' }
+        : a.id === 'wisekiosk' ? { en: 'WiseKiosk is not on Google Play, so you install it from its file.', fr: 'WiseKiosk n’est pas sur Google Play, il s’installe donc depuis son fichier.' }
+        : { en: `${n} is not on Google Play, so you install it from its file. It needs Android 11 or newer.`, fr: `${n} n’est pas sur Google Play, l’appli s’installe donc depuis son fichier. Il faut Android 11 ou plus récent.` },
       steps: [
+        { en: `Open this page on your Android device and download <b>${(d.apk || '').split('/').pop()}</b>.`, fr: `Ouvrez cette page sur votre appareil Android et téléchargez <b>${(d.apk || '').split('/').pop()}</b>.` },
+        { en: 'Open the file. If Android asks, allow your browser to install apps, then go back.', fr: 'Ouvrez le fichier. Si Android le demande, autorisez votre navigateur à installer des applis, puis revenez en arrière.' },
+        twin ? { en: 'Press <b>Install</b>, open Twinphone on the same Wi‑Fi as your PC, choose the PC and type the code it shows.', fr: 'Touchez <b>Installer</b>, ouvrez Twinphone sur le même Wi‑Fi que votre PC, choisissez le PC et tapez le code qu’il affiche.' }
+          : { en: `Press <b>Install</b>, then open ${n}.`, fr: `Touchez <b>Installer</b>, puis ouvrez ${n}.` }
+      ],
+      note: { en: 'Android may warn you because the app does not come from Google Play.', fr: 'Android peut afficher un avertissement car l’appli ne vient pas de Google Play.' },
+      go: { en: 'Download', fr: 'Télécharger' }, goIcon: 'download' },
+    { id: 'jar', icon: 'download', label: { en: 'Mod file (.jar)', fr: 'Fichier du mod (.jar)' }, url: d.jar, out: true,
+      title: { en: 'Install the mod', fr: 'Installer le mod' },
+      intro: { en: 'TaskBlocks runs on Minecraft Java 1.21.11 with Fabric.', fr: 'TaskBlocks fonctionne sur Minecraft Java 1.21.11 avec Fabric.' },
+      steps: [
+        { en: 'Install <b>Fabric Loader</b> for Minecraft 1.21.11 and put <b>Fabric API</b> in your <b>mods</b> folder.', fr: 'Installez <b>Fabric Loader</b> pour Minecraft 1.21.11 et placez <b>Fabric API</b> dans le dossier <b>mods</b>.' },
+        { en: 'On the page below, download the <b>.jar</b> file under Assets.', fr: 'Sur la page ci-dessous, téléchargez le fichier <b>.jar</b> dans Assets.' },
+        { en: 'Put it in the same <b>mods</b> folder and start the game.', fr: 'Placez-le dans ce même dossier <b>mods</b> et lancez le jeu.' }
+      ], go: { en: 'Open the download page', fr: 'Page de téléchargement' }, goIcon: 'open' },
+    { id: 'github', icon: 'github', label: K.src, url: a.source, out: true,
+      title: a.id === 'wisekiosk' ? { en: 'WiseKiosk on GitHub', fr: 'WiseKiosk sur GitHub' } : { en: 'Get the code on GitHub', fr: 'Récupérer le code sur GitHub' },
+      intro: a.id === 'wisekiosk' ? { en: 'The GitHub page holds the app file. You can also report a problem there.', fr: 'La page GitHub contient le fichier de l’appli. Vous pouvez aussi y signaler un problème.' } : { en: `All the code of ${n} is public. You can read it, change it or report a problem.`, fr: `Tout le code de ${n} est public. Vous pouvez le lire, le modifier ou signaler un problème.` },
+      steps: codeSteps[a.id] || [
         { en: 'On the GitHub page, press <b>Code</b>, then <b>Download ZIP</b>.', fr: 'Sur la page GitHub, cliquez sur <b>Code</b>, puis sur <b>Download ZIP</b>.' },
         { en: 'Right-click the zip, choose <b>Properties</b>, tick <b>Unblock</b> if it is there and press OK.', fr: 'Faites un clic droit sur le zip, choisissez <b>Propriétés</b>, cochez <b>Débloquer</b> si la case est là et validez.' },
         { en: `Extract it and double-click <b>${n}.cmd</b>. The code is in <b>app\\src</b>.`, fr: `Extrayez-le et double-cliquez sur <b>${n}.cmd</b>. Le code est dans <b>app\\src</b>.` }
       ], go: { en: 'Open GitHub', fr: 'Ouvrir GitHub' }, goIcon: 'open' }
   ];
+  return all.filter(o => o.id === 'github' || d[o.id]);
 }
 function dlButtons(x, a) {
   return downloads(a).map((d, i) => `<a class="btn ${i ? 'btn-ghost' : 'btn-primary'}" href="${d.url}" data-dl="dl-${d.id}" aria-haspopup="dialog">${ic(d.icon)}${x(d.label)}</a>`).join('');

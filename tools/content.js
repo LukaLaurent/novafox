@@ -106,11 +106,11 @@ const apps = [
       { en: '<b>Stays on your device.</b> Everything is recorded on this PC. Nothing is sent to NovaFox.', fr: '<b>Reste sur votre appareil.</b> Tout est enregistré sur ce PC. Rien n’est envoyé à NovaFox.' }
     ],
     steps: [
-      { en: 'Download the zip, right-click it, choose <b>Properties</b>, tick <b>Unblock</b> if it is there and press OK. Without this, Windows may block apps that come from the internet.', fr: 'Téléchargez le zip, faites un clic droit dessus, choisissez <b>Propriétés</b>, cochez <b>Débloquer</b> si la case est là et validez. Sans cela, Windows peut bloquer les applis venues d’internet.' },
-      { en: 'Extract the zip and double-click <b>Linewatch.cmd</b>. Everything it needs is included.', fr: 'Extrayez le zip et double-cliquez sur <b>Linewatch.cmd</b>. Tout ce qu’il faut est inclus.' },
-      { en: 'Choose <b>Install on this PC</b>: Linewatch moves to its own folder and adds its shortcuts, so you can delete the download. Then leave it running.', fr: 'Choisissez <b>Installer sur ce PC</b> : Linewatch s’installe dans son propre dossier et ajoute ses raccourcis, vous pouvez supprimer le téléchargement. Puis laissez-le tourner.' }
+      { en: 'Choose a download on this page. Each button shows you how to install.', fr: 'Choisissez un téléchargement sur cette page. Chaque bouton vous montre comment installer.' },
+      { en: 'Leave Linewatch running. It measures your connection in the background.', fr: 'Laissez Linewatch tourner. Il mesure votre connexion en arrière-plan.' },
+      { en: 'Come back to its window to see the history and what went wrong.', fr: 'Revenez dans sa fenêtre pour voir l’historique et ce qui a posé problème.' }
     ],
-    primary: { url: 'https://github.com/LukaLaurent/linewatch/releases/latest/download/Linewatch-windows-x64.zip', label: { en: 'Download', fr: 'Télécharger' }, icon: 'download' },
+    downloads: { setup: 'https://github.com/LukaLaurent/linewatch/releases/latest/download/Linewatch-Setup.exe', zip: 'https://github.com/LukaLaurent/linewatch/releases/latest/download/Linewatch-windows-x64.zip' },
     source: 'https://github.com/LukaLaurent/linewatch',
   },
   {
@@ -225,11 +225,10 @@ const apps = [
       { en: '<b>Stays on your device.</b> Your sites and settings are never sent to NovaFox.', fr: '<b>Reste sur votre appareil.</b> Vos sites et réglages ne sont jamais envoyés à NovaFox.' }
     ],
     steps: [
-      { en: 'On your phone, download <b>edgeview.apk</b>. It needs Android 11 or newer.', fr: 'Sur votre téléphone, téléchargez <b>edgeview.apk</b>. Il faut Android 11 ou plus récent.' },
-      { en: 'Open the file and allow the install when Android asks.', fr: 'Ouvrez le fichier et autorisez l’installation quand Android le demande.' },
+      { en: 'Choose a download on this page. Each button shows you how to install.', fr: 'Choisissez un téléchargement sur cette page. Chaque bouton vous montre comment installer.' },
       { en: 'Tap <b>Add site</b> and type an address. Swipe down from the top to switch.', fr: 'Touchez <b>Ajouter</b> et tapez une adresse. Glissez depuis le haut pour changer de site.' }
     ],
-    primary: { url: 'https://github.com/LukaLaurent/edgeview/releases/latest/download/edgeview.apk', label: { en: 'Download', fr: 'Télécharger' }, icon: 'download' },
+    downloads: { apk: 'https://github.com/LukaLaurent/edgeview/releases/latest/download/edgeview.apk' },
     source: 'https://github.com/LukaLaurent/edgeview'
   },
   {
@@ -248,11 +247,10 @@ const apps = [
       { en: '<b>Stays on your network.</b> Your phone talks directly to your speakers. Nothing is sent to NovaFox.', fr: '<b>Reste sur votre réseau.</b> Votre téléphone parle directement à vos haut-parleurs. Rien n’est envoyé à NovaFox.' }
     ],
     steps: [
-      { en: 'On your phone, download <b>speakermap.apk</b>. It needs Android 11 or newer.', fr: 'Sur votre téléphone, téléchargez <b>speakermap.apk</b>. Il faut Android 11 ou plus récent.' },
-      { en: 'Open the file and allow the install when Android asks.', fr: 'Ouvrez le fichier et autorisez l’installation quand Android le demande.' },
+      { en: 'Choose a download on this page. Each button shows you how to install.', fr: 'Choisissez un téléchargement sur cette page. Chaque bouton vous montre comment installer.' },
       { en: 'Connect to the same network as your speakers, then add them in the settings with their address and login.', fr: 'Connectez-vous au même réseau que vos haut-parleurs, puis ajoutez-les dans les réglages avec leur adresse et leur identifiant.' }
     ],
-    primary: { url: 'https://github.com/LukaLaurent/speakermap/releases/latest/download/speakermap.apk', label: { en: 'Download', fr: 'Télécharger' }, icon: 'download' },
+    downloads: { apk: 'https://github.com/LukaLaurent/speakermap/releases/latest/download/speakermap.apk' },
     source: 'https://github.com/LukaLaurent/speakermap'
   },
   {
@@ -273,12 +271,11 @@ const apps = [
       { en: '<b>Stays on your network.</b> Your phone and PC talk directly over your Wi-Fi. Nothing is sent to NovaFox.', fr: '<b>Reste sur votre réseau.</b> Votre téléphone et votre PC se parlent directement par votre Wi-Fi. Rien n’est envoyé à NovaFox.' }
     ],
     steps: [
-      { en: 'On your Windows PC, download the zip, extract it and double-click <b>Twinphone.cmd</b>. Install the Android emulator when it asks, then create a phone.', fr: 'Sur votre PC Windows, téléchargez le zip, extrayez-le et double-cliquez sur <b>Twinphone.cmd</b>. Installez l’émulateur Android quand il le propose, puis créez un téléphone.' },
-      { en: 'On your phone, download <b>twinphone.apk</b> and install it. It needs Android 11 or newer.', fr: 'Sur votre téléphone, téléchargez <b>twinphone.apk</b> et installez-le. Il faut Android 11 ou plus récent.' },
+      { en: 'Install Twinphone on your Windows PC with the setup file or the zip. Each button shows you how.', fr: 'Installez Twinphone sur votre PC Windows avec l’installateur ou le zip. Chaque bouton vous montre comment.' },
+      { en: 'Install the phone app on your Android phone.', fr: 'Installez l’appli du téléphone sur votre Android.' },
       { en: 'Connect both to the same Wi-Fi, choose your PC in the app and type the code it shows.', fr: 'Connectez les deux au même Wi-Fi, choisissez votre PC dans l’appli et tapez le code qu’il affiche.' }
     ],
-    primary: { url: 'https://github.com/LukaLaurent/twinphone/archive/refs/heads/main.zip', label: { en: 'Download for Windows', fr: 'Télécharger pour Windows' }, icon: 'download' },
-    secondary: { url: 'https://github.com/LukaLaurent/twinphone/releases/latest/download/twinphone.apk', label: { en: 'Download for Android', fr: 'Télécharger pour Android' }, icon: 'download' },
+    downloads: { setup: 'https://github.com/LukaLaurent/twinphone/releases/latest/download/Twinphone-Setup.exe', zip: 'https://github.com/LukaLaurent/twinphone/archive/refs/heads/main.zip', apk: 'https://github.com/LukaLaurent/twinphone/releases/latest/download/twinphone.apk' },
     source: 'https://github.com/LukaLaurent/twinphone'
   },
   {
@@ -296,11 +293,10 @@ const apps = [
       { en: '<b>Start on boot.</b> The kiosk comes back after a restart.', fr: '<b>Démarrage automatique.</b> Le kiosque revient après un redémarrage.' }
     ],
     steps: [
-      { en: 'Open the download page on your Android device and download <b>WiseKiosk.apk</b>.', fr: 'Ouvrez la page de téléchargement sur votre appareil Android et téléchargez <b>WiseKiosk.apk</b>.' },
-      { en: 'Open the file and allow the install when Android asks.', fr: 'Ouvrez le fichier et autorisez l’installation quand Android le demande.' },
+      { en: 'Choose a download on this page. Each button shows you how to install.', fr: 'Choisissez un téléchargement sur cette page. Chaque bouton vous montre comment installer.' },
       { en: 'Open WiseKiosk, choose the page to show and set a settings password.', fr: 'Ouvrez WiseKiosk, choisissez la page à afficher et définissez un mot de passe pour les réglages.' }
     ],
-    primary: { url: 'https://lukalaurent.github.io/WiseKiosk/', label: { en: 'Download', fr: 'Télécharger' }, icon: 'download' },
+    downloads: { apk: 'https://lukalaurent.github.io/WiseKiosk/WiseKiosk.apk' },
     source: 'https://github.com/LukaLaurent/WiseKiosk',
   },
   {
@@ -318,11 +314,10 @@ const apps = [
       { en: '<b>Script library.</b> Save, rename and run your scripts in one click.', fr: '<b>Bibliothèque de scripts.</b> Enregistrez, renommez et lancez vos scripts en un clic.' }
     ],
     steps: [
-      { en: 'Download the zip from GitHub and extract it anywhere.', fr: 'Téléchargez le zip depuis GitHub et extrayez-le où vous voulez.' },
-      { en: 'In Chrome, open <b>chrome://extensions</b>, turn on Developer mode, click <b>Load unpacked</b> and pick the extracted folder.', fr: 'Dans Chrome, ouvrez <b>chrome://extensions</b>, activez le mode développeur, cliquez sur <b>Charger l’extension non empaquetée</b> et choisissez le dossier extrait.' },
+      { en: 'Choose a download on this page. Each button shows you how to install.', fr: 'Choisissez un téléchargement sur cette page. Chaque bouton vous montre comment installer.' },
       { en: 'Click the TaskWeb icon, build your script step by step and run it.', fr: 'Cliquez sur l’icône TaskWeb, créez votre script étape par étape et lancez-le.' }
     ],
-    primary: { url: 'https://github.com/LukaLaurent/TaskWeb/archive/refs/heads/main.zip', label: { en: 'Download', fr: 'Télécharger' }, icon: 'download' },
+    downloads: { zip: 'https://github.com/LukaLaurent/TaskWeb/archive/refs/heads/main.zip' },
     source: 'https://github.com/LukaLaurent/TaskWeb',
   },
   {
@@ -341,11 +336,10 @@ const apps = [
       { en: '<b>Macro recorder.</b> Record your moves and camera into a script.', fr: '<b>Enregistreur de macro.</b> Enregistrez vos gestes et la caméra dans un script.' }
     ],
     steps: [
-      { en: 'Install Fabric Loader for Minecraft 1.21.11 and put Fabric API in your <b>mods</b> folder.', fr: 'Installez Fabric Loader pour Minecraft 1.21.11 et placez Fabric API dans le dossier <b>mods</b>.' },
-      { en: 'Download the TaskBlocks <b>.jar</b> from GitHub and put it in the same <b>mods</b> folder.', fr: 'Téléchargez le fichier <b>.jar</b> de TaskBlocks sur GitHub et placez-le dans ce même dossier <b>mods</b>.' },
+      { en: 'Choose a download on this page. Each button shows you how to install.', fr: 'Choisissez un téléchargement sur cette page. Chaque bouton vous montre comment installer.' },
       { en: 'Start the game and press <b>J</b> to open the script menu.', fr: 'Lancez le jeu et appuyez sur <b>J</b> pour ouvrir le menu des scripts.' }
     ],
-    primary: { url: 'https://github.com/LukaLaurent/TaskBlocks/releases/latest', label: { en: 'Download', fr: 'Télécharger' }, icon: 'download' },
+    downloads: { jar: 'https://github.com/LukaLaurent/TaskBlocks/releases/latest' },
     source: 'https://github.com/LukaLaurent/TaskBlocks',
   },
   {
