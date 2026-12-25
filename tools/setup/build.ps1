@@ -32,6 +32,9 @@ foreach ($f in $files) {
 }
 }
 if (-not $version) { throw 'No version' }
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$zip = Join-Path $work 'payload.zip'
+[IO.Compression.ZipFile]::CreateFromDirectory($payload, $zip)
 
 $skip = if ($info.shortcutsSkipSetup) { 'true' } else { 'false' }
 $mutex = $info.mutex.Replace('\', '\\')
