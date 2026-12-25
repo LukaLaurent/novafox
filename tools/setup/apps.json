@@ -1,0 +1,7 @@
+{
+  "ScreenCycle": { "repo": "ScreenCycle", "mutex": "Local\\ScreenCycle-6f1c1c2e-instance", "shortcutsSkipSetup": false },
+  "Tapwright": { "repo": "tapwright", "mutex": "Local\\Tapwright-5e2c81d7", "shortcutsSkipSetup": false },
+  "Switchsmith": { "repo": "Switchsmith", "mutex": "Local\\Switchsmith-6c1e2f94", "shortcutsSkipSetup": true },
+  "Hindreel": { "repo": "hindreel", "mutex": "Local\\Hindreel-5d2a9c17", "shortcutsSkipSetup": false },
+  "Hemfold": { "repo": "Hemfold", "mutex": "Local\\Hemfold-3b7d9a41", "shortcutsSkipSetup": false }
+}

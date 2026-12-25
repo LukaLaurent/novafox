@@ -1,0 +1,84 @@
+param([Parameter(Mandatory)][string]$App, [Parameter(Mandatory)][string]$Exe, [Parameter(Mandatory)][string]$Shots)
+$ErrorActionPreference = 'Stop'
+if (-not $env:GITHUB_ACTIONS) { throw 'This test installs the app for real, run it on a throwaway machine' }
+New-Item -ItemType Directory -Force $Shots | Out-Null
+Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+Add-Type @'
+using System; using System.Text; using System.Collections.Generic; using System.Runtime.InteropServices;
+public static class W {
+  delegate bool P(IntPtr h, IntPtr l);
+  [StructLayout(LayoutKind.Sequential)] public struct R { public int L, T, Rt, B; }
+  [DllImport("user32.dll")] static extern bool EnumWindows(P p, IntPtr l);
+  [DllImport("user32.dll")] static extern bool EnumChildWindows(IntPtr h, P p, IntPtr l);
+  [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
+  [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);
+  [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out R r);
+  [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+  [DllImport("user32.dll")] static extern bool SetCursorPos(int x, int y);
+  [DllImport("user32.dll")] static extern void mouse_event(uint f, uint x, uint y, uint d, UIntPtr e);
+  static string Text(IntPtr h) { var s = new StringBuilder(300); GetWindowText(h, s, 300); return s.ToString(); }
+  public static List<IntPtr> Tops(string title) { var o = new List<IntPtr>(); EnumWindows((h, l) => { R r; if (IsWindowVisible(h) && Text(h).StartsWith(title) && GetWindowRect(h, out r) && r.Rt - r.L > 200) o.Add(h); return true; }, IntPtr.Zero); return o; }
+  public static List<KeyValuePair<IntPtr, string>> Kids(IntPtr w) { var o = new List<KeyValuePair<IntPtr, string>>(); EnumChildWindows(w, (h, l) => { if (IsWindowVisible(h)) o.Add(new KeyValuePair<IntPtr, string>(h, Text(h))); return true; }, IntPtr.Zero); return o; }
+  public static void Click(IntPtr h) { R r; GetWindowRect(h, out r); SetCursorPos((r.L + r.Rt) / 2, (r.T + r.B) / 2); System.Threading.Thread.Sleep(200); mouse_event(2, 0, 0, 0, UIntPtr.Zero); System.Threading.Thread.Sleep(60); mouse_event(4, 0, 0, 0, UIntPtr.Zero); }
+}
+'@
+function Shot($name) {
+    $b = [Windows.Forms.SystemInformation]::VirtualScreen
+    $bmp = New-Object Drawing.Bitmap $b.Width, $b.Height
+    $g = [Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen($b.Location, [Drawing.Point]::Empty, $b.Size)
+    $bmp.Save((Join-Path $Shots "$App-$name.png")); $g.Dispose(); $bmp.Dispose()
+}
+function Button($labels, $seconds) {
+    $end = (Get-Date).AddSeconds($seconds)
+    while ((Get-Date) -lt $end) {
+        foreach ($w in [W]::Tops($App)) {
+            foreach ($k in [W]::Kids($w)) { if ($labels -contains $k.Value.Replace('&', '')) { return @($w, $k.Key, $k.Value) } }
+        }
+        Start-Sleep -Milliseconds 400
+    }
+    foreach ($w in [W]::Tops($App)) { Write-Host ('window with: ' + ((([W]::Kids($w)) | % Value | ? { $_ }) -join ' | ')) }
+    return $null
+}
+function Copies { @(Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" | ? { $_.CommandLine -like "*\Programs\$App\app\$App.ps1*" }) }
+$fail = 0
+function Check($what, $ok) { Write-Host ("{0} {1}" -f $(if ($ok) { 'ok  ' } else { 'FAIL' }), $what); if (-not $ok) { $script:fail++ } }
+
+$key = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\$App"
+$target = Join-Path $env:LOCALAPPDATA "Programs\$App"
+Set-Content -LiteralPath $Exe -Stream Zone.Identifier -Value "[ZoneTransfer]`r`nZoneId=3"
+$version = (Get-Item $Exe).VersionInfo.FileVersion -replace '\.0$', ''
+
+Start-Process $Exe
+$b = Button @('Continue', 'Install') 70
+Start-Sleep 1; Shot '1-install'
+Check 'install screen' ($null -ne $b)
+if ($b) { [void][W]::SetForegroundWindow($b[0]); [W]::Click($b[1]) }
+for ($i = 0; $i -lt 100 -and (@(Copies).Count -eq 0 -or -not (Test-Path $key)); $i++) { Start-Sleep -Milliseconds 400 }
+Start-Sleep 7; Shot '2-installed'
+Check 'registered' (Test-Path $key)
+Check 'files' (Test-Path "$target\app\$App.ps1")
+Check 'installed copy running' (@(Copies).Count -gt 0)
+Check 'app window' (@([W]::Tops($App)).Count -gt 0)
+
+New-Item -ItemType Directory -Force "$target\data" | Out-Null
+Set-Content "$target\data\keep.txt" 'keep'
+Set-ItemProperty $key DisplayVersion '0.0.1'
+Set-Content "$target\app\$App.old" 'x'
+$oldIds = @(Copies | % ProcessId)
+(Get-Item "$target\$App.cmd").LastWriteTime = '2020-01-01'
+Start-Process $Exe
+$b = Button @('Yes') 20
+Shot '3-update'
+Check 'update question' ($null -ne $b)
+if ($b) { [void][W]::SetForegroundWindow($b[0]); [W]::Click($b[1]) }
+for ($i = 0; $i -lt 100 -and -not (@(Copies | ? { $oldIds -notcontains $_.ProcessId }).Count); $i++) { Start-Sleep -Milliseconds 400 }
+Start-Sleep 6; Shot '4-updated'
+Check 'version registered' ((Get-ItemProperty $key).DisplayVersion -eq $version)
+Check 'files replaced' ((Get-Item "$target\$App.cmd").LastWriteTime.Year -gt 2020)
+Check 'data kept' (Test-Path "$target\data\keep.txt")
+Check 'new copy running' (@(Copies | ? { $oldIds -notcontains $_.ProcessId }).Count -gt 0)
+Check 'old copy closed' (@(Copies | ? { $oldIds -contains $_.ProcessId }).Count -eq 0)
+Get-ChildItem "$target\logs" -ErrorAction SilentlyContinue | Get-Content | Select-String 'ERROR|Fatal|Unhandled' | Select-Object -First 5 | % { Write-Host "log: $_" }
+$mp = Get-ChildItem "$env:ProgramData\Microsoft\Windows Defender\Platform\*\MpCmdRun.exe", "$env:ProgramFiles\Windows Defender\MpCmdRun.exe" -ErrorAction SilentlyContinue | Select-Object -Last 1
+if ($mp) { & $mp.FullName -Scan -ScanType 3 -File (Resolve-Path $Exe).Path -DisableRemediation | Select-Object -Last 2 | % { Write-Host "defender: $_" } }
+if ($fail) { throw "$fail checks failed" }

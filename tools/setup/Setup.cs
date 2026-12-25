@@ -1,0 +1,166 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Globalization;
+using System.IO;
+using System.IO.Compression;
+using System.Reflection;
+using System.Text;
+using System.Threading;
+using System.Windows.Forms;
+using Microsoft.Win32;
+
+[assembly: AssemblyTitle(Info.App + " Setup")]
+[assembly: AssemblyProduct(Info.App)]
+[assembly: AssemblyCompany("NovaFox")]
+[assembly: AssemblyCopyright("NovaFox")]
+[assembly: AssemblyVersion(Info.Version + ".0")]
+[assembly: AssemblyFileVersion(Info.Version + ".0")]
+
+public static class Setup
+{
+    static readonly string Home = Environment.GetEnvironmentVariable(Info.App.ToUpperInvariant() + "_HOME");
+    static bool Test { get { return !string.IsNullOrEmpty(Home); } }
+    static string LocalDir { get { return Test ? Path.Combine(Home, "setup-local") : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), Info.App); } }
+    static string KeyPath { get { return @"Software\Microsoft\Windows\CurrentVersion\Uninstall\" + Info.App + (Test ? "-Test" : ""); } }
+    static readonly bool French = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "fr";
+
+    static string T(string en, string fr) { return French ? fr : en; }
+    static string Script(string root) { return Path.Combine(Path.Combine(root, "app"), Info.App + ".ps1"); }
+
+    [STAThread]
+    public static int Main(string[] args)
+    {
+        Application.EnableVisualStyles();
+        try { return Run(args); }
+        catch (Exception ex)
+        {
+            MessageBox.Show(T(Info.App + " could not be set up.", Info.App + " n’a pas pu être installé.") + "\n\n" + ex.Message, Info.App, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            return 1;
+        }
+    }
+
+    static int Run(string[] args)
+    {
+        string dir = Path.Combine(LocalDir, "setup");
+        if (args.Length > 0)
+        {
+            Extract(dir);
+            return Start(dir, Join(args), true);
+        }
+        string installed = InstalledFolder();
+        if (installed != null) return Update(installed);
+        if (UsedElsewhere())
+        {
+            MessageBox.Show(T(Info.App + " already runs from another folder on this PC. Open it from there, or delete its shortcuts first to install it here.", Info.App + " est déjà utilisé depuis un autre dossier de ce PC. Ouvrez-le depuis ce dossier, ou supprimez d’abord ses raccourcis pour l’installer ici."), Info.App, MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return 0;
+        }
+        if (Running()) Quit(dir);
+        Extract(dir);
+        foreach (string f in new[] { "install.ini", "install.json" })
+        {
+            string p = Path.Combine(LocalDir, f);
+            if (File.Exists(p)) File.Delete(p);
+        }
+        return Start(dir, "", false);
+    }
+
+    static bool UsedElsewhere()
+    {
+        if (Test || !Info.ShortcutsSkipSetup) return false;
+        return File.Exists(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), Info.App + ".lnk"))
+            || File.Exists(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), Info.App + ".lnk"));
+    }
+
+    static int Update(string folder)
+    {
+        Version mine = new Version(Info.Version), theirs = InstalledVersion();
+        if (theirs != null && theirs > mine)
+        {
+            MessageBox.Show(T("A newer version of " + Info.App + " is already installed (" + theirs + ").", "Une version plus récente de " + Info.App + " est déjà installée (" + theirs + ")."), Info.App, MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return Start(folder, "", false);
+        }
+        string ask = theirs != null && theirs == mine
+            ? T(Info.App + " " + mine + " is already installed. Install it again?", Info.App + " " + mine + " est déjà installé. Le réinstaller ?")
+            : T("Update " + Info.App + " to version " + mine + "?", "Mettre à jour " + Info.App + " vers la version " + mine + " ?");
+        ask += "\n\n" + T("Your settings are kept.", "Vos réglages sont conservés.");
+        if (MessageBox.Show(ask, Info.App, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return 0;
+        if (Running()) Quit(folder);
+        Extract(folder);
+        using (RegistryKey k = Registry.CurrentUser.OpenSubKey(KeyPath, true)) if (k != null) k.SetValue("DisplayVersion", Info.Version);
+        return Start(folder, "", false);
+    }
+
+    static string InstalledFolder()
+    {
+        using (RegistryKey k = Registry.CurrentUser.OpenSubKey(KeyPath))
+        {
+            string loc = k == null ? null : k.GetValue("InstallLocation") as string;
+            return !string.IsNullOrEmpty(loc) && File.Exists(Script(loc)) ? loc : null;
+        }
+    }
+
+    static Version InstalledVersion()
+    {
+        using (RegistryKey k = Registry.CurrentUser.OpenSubKey(KeyPath))
+        {
+            Version v;
+            return k != null && Version.TryParse(k.GetValue("DisplayVersion") as string, out v) ? v : null;
+        }
+    }
+
+    static bool Running()
+    {
+        try { using (Mutex.OpenExisting(Info.Mutex)) return true; }
+        catch (WaitHandleCannotBeOpenedException) { return false; }
+        catch { return true; }
+    }
+
+    static void Quit(string root)
+    {
+        try { using (EventWaitHandle e = EventWaitHandle.OpenExisting(Info.Mutex + "-exit")) e.Set(); }
+        catch { if (File.Exists(Script(root))) Start(root, "--exit", true); }
+        for (int i = 0; i < 80 && Running(); i++) Thread.Sleep(150);
+        if (Running()) throw new Exception(T("Close " + Info.App + ", then start the setup again.", "Fermez " + Info.App + ", puis relancez l’installation."));
+    }
+
+    static void Extract(string root)
+    {
+        using (Stream s = typeof(Setup).Assembly.GetManifestResourceStream("payload.zip"))
+        using (ZipArchive zip = new ZipArchive(s, ZipArchiveMode.Read))
+        {
+            foreach (ZipArchiveEntry e in zip.Entries)
+            {
+                string name = e.FullName.Replace('/', '\\');
+                if (name.EndsWith("\\")) continue;
+                string to = Path.Combine(root, name);
+                Directory.CreateDirectory(Path.GetDirectoryName(to));
+                using (Stream from = e.Open())
+                using (FileStream f = new FileStream(to, FileMode.Create, FileAccess.Write)) from.CopyTo(f);
+            }
+        }
+    }
+
+    static string Join(string[] args)
+    {
+        List<string> a = new List<string>();
+        foreach (string s in args) a.Add(s.IndexOf(' ') < 0 ? s : "\"" + s + "\"");
+        return string.Join(" ", a.ToArray());
+    }
+
+    static int Start(string root, string args, bool wait)
+    {
+        ProcessStartInfo si = new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, @"WindowsPowerShell\v1.0\powershell.exe"));
+        si.Arguments = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"" + Script(root) + "\" " + args;
+        si.WorkingDirectory = root;
+        si.UseShellExecute = false;
+        si.CreateNoWindow = true;
+        using (Process p = Process.Start(si))
+        {
+            if (wait) { p.WaitForExit(); return p.ExitCode; }
+            if (p.WaitForExit(4000) && p.ExitCode != 0)
+                throw new Exception(T("Windows stopped " + Info.App + " from starting (code " + p.ExitCode + ").", "Windows a empêché " + Info.App + " de démarrer (code " + p.ExitCode + ")."));
+            return 0;
+        }
+    }
+}

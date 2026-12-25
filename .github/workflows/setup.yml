@@ -1,0 +1,38 @@
+name: Build and test the setup files
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { app: ScreenCycle, repo: ScreenCycle }
+          - { app: Tapwright, repo: tapwright }
+          - { app: Switchsmith, repo: Switchsmith }
+          - { app: Hindreel, repo: hindreel }
+          - { app: Hemfold, repo: Hemfold }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: LukaLaurent/${{ matrix.repo }}
+          path: source
+      - shell: powershell
+        run: ./tools/setup/build.ps1 -App ${{ matrix.app }} -Source source -Out out
+      - shell: powershell
+        timeout-minutes: 6
+        run: ./tools/setup/test.ps1 -App ${{ matrix.app }} -Exe out/${{ matrix.app }}-Setup.exe -Shots shots
+      - if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: ${{ matrix.app }}
+          path: |
+            out/*.exe
+            shots/*.png
