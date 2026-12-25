@@ -18,6 +18,8 @@ jobs:
           - { app: Switchsmith, repo: Switchsmith }
           - { app: Hindreel, repo: hindreel }
           - { app: Hemfold, repo: Hemfold }
+          - { app: Twinphone, repo: twinphone }
+          - { app: Linewatch, repo: linewatch }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
