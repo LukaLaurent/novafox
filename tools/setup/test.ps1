@@ -100,7 +100,7 @@ Check 'new copy running' (@(Copies | ? { $oldIds -notcontains $_.ProcessId }).Co
 Check 'old copy closed' (@(Copies | ? { $oldIds -contains $_.ProcessId }).Count -eq 0)
 if ($node -or $twin) {
     $m = [regex]::Match((Get-ItemProperty $key).UninstallString, '^"([^"]+)" (.*)$'); $f = $m.Groups[1].Value; $a = $m.Groups[2].Value
-    [void][Diagnostics.Process]::Start((New-Object Diagnostics.ProcessStartInfo $f, $a -Property @{ UseShellExecute = $false }))
+    [void][Diagnostics.Process]::Start((New-Object Diagnostics.ProcessStartInfo $f, $a -Property @{ UseShellExecute = $true }))
     $b = $null
     $own = @([W]::Tops((Pids)))
     for ($i = 0; $i -lt 50 -and -not $b; $i++) {
