@@ -183,10 +183,10 @@ const apps = [
     source: 'https://github.com/LukaLaurent/Catalab'
   },
   {
-    id: 'switchsmith', name: 'Switchsmith', formerly: ['switchdeck'], icon: 'switchsmith.svg', shots: ['switchsmith-1.jpg', 'switchsmith-2.jpg', 'switchsmith-3.jpg', 'switchsmith-4.jpg'],
-    kind: { en: 'Windows app for Cisco switches', fr: 'Appli Windows pour switchs Cisco' },
+    id: 'switchsmith', name: 'Switchsmith', formerly: ['switchdeck'], icon: 'switchsmith.svg', shots: ['switchsmith-1.jpg', 'switchsmith-2.jpg', 'switchsmith-3.jpg', 'switchsmith-4.jpg', 'switchsmith-5.jpg'],
+    kind: { en: 'Windows app for network switches', fr: 'Appli Windows pour switchs réseau' },
     platform: 'windows', langs: 'EN / FR',
-    short: { en: 'Connects to Cisco switches over SSH, Telnet or the serial console and pushes saved port templates in a few clicks.', fr: 'Se connecte aux switchs Cisco en SSH, en Telnet ou par la console série et déploie des modèles de port en quelques clics.' },
+    short: { en: 'Connects to Cisco, Aruba, Alcatel, Huawei and other switches over SSH, Telnet or the serial console and pushes saved port templates in a few clicks.', fr: 'Se connecte aux switchs Cisco, Aruba, Alcatel, Huawei et d’autres marques en SSH, en Telnet ou par la console série et déploie des modèles de port en quelques clics.' },
     about: [
       { en: 'Switchsmith is for network technicians who configure the same kind of port again and again. Save a template once, pick the ports on a picture of the switch, and Switchsmith types the commands for you.', fr: 'Switchsmith s’adresse aux techniciens réseau qui configurent souvent les mêmes types de ports. Enregistrez un modèle une fois, choisissez les ports sur une image du switch, et Switchsmith tape les commandes à votre place.' },
       { en: 'The visual view shows every port of the switch: click one to see its settings, change them or turn it off. A full terminal is there for everything else, and lab switches let you try it without any hardware.', fr: 'La vue visuelle montre tous les ports du switch : cliquez sur l’un d’eux pour voir ses réglages, les modifier ou le désactiver. Un vrai terminal est là pour tout le reste, et des switchs de test permettent de l’essayer sans matériel.' }
@@ -195,17 +195,20 @@ const apps = [
       { en: '<b>SSH, Telnet and serial.</b> Connect over the network or with a console cable, and choose the algorithms, key file or parity when a switch needs it.', fr: '<b>SSH, Telnet et série.</b> Connexion par le réseau ou avec un câble console, avec le choix des algorithmes, du fichier de clé ou de la parité quand un switch le demande.' },
       { en: '<b>Remote Desktop.</b> Keep your remote computers in the same list and open them in a tab or full screen.', fr: '<b>Bureau à distance.</b> Gardez vos ordinateurs distants dans la même liste et ouvrez-les dans un onglet ou en plein écran.' },
       { en: '<b>Port templates.</b> Save, import and export templates, for ports or the whole switch, with values filled in or asked at each deployment, as free text, a list of choices or a number.', fr: '<b>Modèles de port.</b> Enregistrez, importez et exportez des modèles, pour des ports ou tout le switch, avec des valeurs préremplies ou demandées à chaque déploiement, en texte libre, en liste de choix ou en nombre.' },
+      { en: '<b>The right template for each switch.</b> Switchsmith finds the brand a template is made for from its commands, you can set the brand or model yourself, and it warns you before using it on another kind of switch.', fr: '<b>Le bon modèle pour chaque switch.</b> Switchsmith reconnaît la marque d’un modèle à ses commandes, vous pouvez choisir la marque ou le modèle de switch vous-même, et vous êtes prévenu avant de l’utiliser sur un autre type de switch.' },
       { en: '<b>Visual view.</b> See each port on a picture of the switch, change its description, mode or VLAN, or turn it on and off.', fr: '<b>Vue visuelle.</b> Voyez chaque port sur une image du switch, changez sa description, son mode ou son VLAN, activez-le ou désactivez-le.' },
       { en: '<b>Roll back.</b> The configuration is saved before each deployment, and one click puts it back.', fr: '<b>Retour en arrière.</b> La configuration est sauvegardée avant chaque déploiement, et un clic la remet.' },
       { en: '<b>Backup and import.</b> Save the ports and VLANs of a switch to a file and put them back later.', fr: '<b>Sauvegarde et import.</b> Enregistrez les ports et VLAN d’un switch dans un fichier et remettez-les plus tard.' },
       { en: '<b>Folders.</b> Organize your switches by site or floor, drag them into the order you want, move several at once, and export or import them, with encrypted passwords if you want.', fr: '<b>Dossiers.</b> Rangez vos switchs par site ou par étage, glissez-les dans l’ordre voulu, déplacez-en plusieurs à la fois, exportez-les et importez-les, avec les mots de passe chiffrés si vous voulez.' },
-      { en: '<b>Lab switches.</b> Practise safely before touching a real switch.', fr: '<b>Switchs de test.</b> Entraînez-vous sans risque avant de toucher un vrai switch.' }
+      { en: '<b>Map.</b> Place your switches on a floor plan, one by one or a whole folder, and see which ones answer in green and which do not in red. Maps can be exported and imported.', fr: '<b>Carte.</b> Placez vos switchs sur un plan, un par un ou par dossier entier, et voyez en vert ceux qui répondent et en rouge ceux qui ne répondent pas. Les cartes s’exportent et s’importent.' },
+      { en: '<b>Lab switches.</b> Practise safely on simulated switches of nine makers, stacks included, before touching a real one.', fr: '<b>Switchs de test.</b> Entraînez-vous sans risque sur des switchs simulés de neuf fabricants, stacks compris, avant de toucher un vrai switch.' }
     ],
     steps: [
       { en: 'Choose a download on this page. The Microsoft Store is the simplest, and each button shows you how to install.', fr: 'Choisissez un téléchargement sur cette page. Le Microsoft Store est le plus simple, et chaque bouton vous montre comment installer.' },
       { en: 'Add a switch with its address and login, or start with a lab switch.', fr: 'Ajoutez un switch avec son adresse et ses identifiants, ou commencez avec un switch de test.' },
       { en: 'Open Deploy, choose a template, click the ports and send.', fr: 'Ouvrez Déployer, choisissez un modèle, cliquez sur les ports et envoyez.' }
     ],
+    switches: require('./switches.js'),
     downloads: { store: '9NPR7KD8WMZ4', setup: 'https://github.com/LukaLaurent/Switchsmith/releases/latest/download/Switchsmith-Setup.exe', zip: 'https://github.com/LukaLaurent/Switchsmith/archive/refs/heads/main.zip' },
     source: 'https://github.com/LukaLaurent/Switchsmith',
   },

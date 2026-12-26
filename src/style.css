@@ -164,6 +164,15 @@ section { scroll-margin-top: 88px; }
 .checks li svg { width: 22px; height: 22px; flex: none; color: var(--orange); margin-top: 1px; }
 .checks li b { color: var(--text); font-weight: 600; }
 .checks li > span, .steps li > span { flex: 1; min-width: 0; }
+.switches { list-style: none; margin: 16px 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: 4px 18px; }
+.switches li { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 4px 20px; padding: 14px 0; }
+.switches li + li { border-top: 1px solid var(--border); }
+.switches h3 { font: 600 15px/1.45 var(--font-body); }
+.switches small { display: block; font-size: 13.5px; font-weight: 400; color: var(--text-muted); }
+.switches li p { margin: 0; color: var(--text-muted); font-size: 15px; }
+.labs { display: flex; flex-wrap: wrap; gap: 6px; }
+.labs > span { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 3px 10px; font-size: 14px; }
+@media (max-width: 560px) { .switches { padding: 2px 14px; } .switches li { grid-template-columns: minmax(0, 1fr); padding: 12px 0; } }
 .steps { list-style: none; counter-reset: s; display: grid; gap: 12px; }
 .steps li { counter-increment: s; display: flex; gap: 14px; align-items: flex-start; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: 14px 16px; color: var(--text-muted); }
 .steps li::before { content: counter(s); flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--orange); color: var(--on-orange); font: 600 15px/30px var(--font-head); text-align: center; }

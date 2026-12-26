@@ -298,6 +298,11 @@ function detailBody(x, item, isGame) {
   let out = sec(K.about, item.about.map(p => x(p, 'p')).join(''));
   if (item.features.length) out += sec(K.features, `<ul class="checks">${item.features.map(f => `<li>${ic('check')}${x(f)}</li>`).join('')}</ul>`);
   if (item.steps) out += sec(isGame ? K.how : K.start, `<ol class="steps">${item.steps.map(s => `<li>${x(s)}</li>`).join('')}</ol>`);
+  if (item.switches) {
+    const s = item.switches, group = (g, sub, inner) => `<li><h3>${x(g)}${sub}</h3><div>${inner}</div></li>`;
+    out += sec({ en: 'Tested switches', fr: 'Switchs testés' }, `${x({ en: 'One switch of each kind was simulated and put through port reading, deployment, backup and roll back. The other models listed should use the same commands. Real hardware can still behave differently.', fr: 'Un switch de chaque type a été simulé et soumis à la lecture des ports, au déploiement, à la sauvegarde et au retour en arrière. Les autres modèles cités devraient utiliser les mêmes commandes. Du vrai matériel peut quand même se comporter autrement.' }, 'p')}<ul class="switches">${s.tested.map(g => group(g, `<small>${esc(g.sw)}</small>`, `<p>${esc(g.models.join(', '))}</p>${g.console ? x({ en: 'Terminal only, without port pictures or templates', fr: 'Terminal seul, sans image des ports ni modèles' }, 'small') : ''}`)).join('')}</ul>${x({ en: 'Rolling back a whole switch template works on Cisco, Arista, Aruba CX and Juniper. Ports can be rolled back on every brand.', fr: 'L’annulation d’un modèle de switch entier marche sur Cisco, Arista, Aruba CX et Juniper. Les ports peuvent être remis en arrière sur toutes les marques.' }, 'p')}`);
+    out += sec({ en: 'Lab switches', fr: 'Switchs de test' }, `${x({ en: 'These simulated switches are included in the app, so you can practise without any hardware.', fr: 'Ces switchs simulés sont inclus dans l’appli, pour vous entraîner sans matériel.' }, 'p')}<ul class="switches">${s.lab.map(g => group(g, '', `<div class="labs">${g.models.map(m => x(m)).join('')}</div>`)).join('')}</ul>`);
+  }
   if (item.controls) out += sec(K.controls, `<table class="keys"><tbody>${item.controls.map(([a, b]) => `<tr>${x(a, 'td')}${x(b, 'td')}</tr>`).join('')}</tbody></table>`);
   return out;
 }
