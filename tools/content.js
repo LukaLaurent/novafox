@@ -160,6 +160,29 @@ const apps = [
     source: 'https://github.com/LukaLaurent/tapwright',
   },
   {
+    id: 'falterline', name: 'Falterline', icon: 'falterline.svg', shots: ['falterline-1.jpg', 'falterline-2.jpg', 'falterline-3.jpg'],
+    kind: { en: 'Web app to simulate a crisis at work', fr: 'Appli web pour simuler une crise en entreprise' },
+    platform: 'web', langs: 'EN / FR',
+    short: { en: 'List what your company relies on, pick a crisis, and see what stops, when, and for how long.', fr: 'Listez ce dont dépend votre entreprise, choisissez une crise, et voyez ce qui s’arrête, quand, et pour combien de temps.' },
+    about: [
+      { en: 'Falterline links your apps, servers, equipment, buildings and teams, then plays out a power cut, a ransomware attack, a flood or one of 100 other scenarios on that list.', fr: 'Falterline relie vos applis, serveurs, équipements, bâtiments et équipes, puis déroule sur cette liste une coupure de courant, un rançongiciel, une inondation ou l’un des 100 autres scénarios.' },
+      { en: 'You see the weak points, try backup plans, and keep the result as a report with notes and a to-do list.', fr: 'Vous voyez les points faibles, essayez des solutions de secours, et gardez le résultat dans un rapport avec des notes et une liste de tâches.' }
+    ],
+    features: [
+      { en: '<b>Guided setup.</b> Simple questions, mostly yes or no, build your list and your backup plans.', fr: '<b>Configuration guidée.</b> Des questions simples, surtout par oui ou non, créent votre liste et vos solutions de secours.' },
+      { en: '<b>Pick, don’t type.</b> 336 ready-made systems and 32 company types, with the usual dependencies already linked. You can also create your own.', fr: '<b>Choisir plutôt que taper.</b> 336 systèmes et 32 types d’entreprise tout prêts, avec les dépendances habituelles déjà reliées. Vous pouvez aussi créer les vôtres.' },
+      { en: '<b>Choose where it starts.</b> Start a ransomware on one computer or a fire in the kitchen, then watch it spread live.', fr: '<b>Choisissez le point de départ.</b> Lancez un rançongiciel sur un ordinateur ou un feu en cuisine, puis regardez-le se propager en direct.' },
+      { en: '<b>Stays on your device.</b> Your list and reports are kept in your browser.', fr: '<b>Reste sur votre appareil.</b> Votre liste et vos rapports sont gardés dans votre navigateur.' }
+    ],
+    steps: [
+      { en: 'Open <b>falterline.novafox.fr</b> in any web browser.', fr: 'Ouvrez <b>falterline.novafox.fr</b> dans n’importe quel navigateur.' },
+      { en: 'Answer the guided setup, or start from a ready list.', fr: 'Répondez à la configuration guidée, ou partez d’une liste toute prête.' },
+      { en: 'Open <b>Simulate</b>, pick a scenario and press <b>Play</b>.', fr: 'Ouvrez <b>Simuler</b>, choisissez un scénario et appuyez sur <b>Lecture</b>.' }
+    ],
+    primary: { url: 'https://falterline.novafox.fr', label: { en: 'Open Falterline', fr: 'Ouvrir Falterline' }, icon: 'open' },
+    source: 'https://github.com/LukaLaurent/Falterline'
+  },
+  {
     id: 'catalab', name: 'Catalab', icon: 'catalab.svg', shots: ['catalab-1.jpg', 'catalab-2.jpg', 'catalab-3.jpg'],
     kind: { en: 'Web app to practise on a Cisco switch', fr: 'Appli web pour s’entraîner sur un switch Cisco' },
     platform: 'web', langs: 'EN / FR',
