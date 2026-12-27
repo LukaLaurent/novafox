@@ -160,6 +160,29 @@ const apps = [
     source: 'https://github.com/LukaLaurent/tapwright',
   },
   {
+    id: 'framepeg', name: 'Framepeg', icon: 'framepeg.svg', shots: ['framepeg-1.jpg', 'framepeg-2.jpg', 'framepeg-3.jpg'],
+    kind: { en: 'Web app for clips and tutorials', fr: 'Appli web pour clips et tutoriels' },
+    platform: 'web', langs: 'EN / FR',
+    short: { en: 'Short clips and tutorials where every key moment is a button. Jump to it, loop it, slow it down.', fr: 'Des clips et tutoriels courts où chaque moment clé est un bouton. Allez-y directement, en boucle ou au ralenti.' },
+    about: [
+      { en: 'On Framepeg, the description of a clip holds buttons. Press one and the video goes straight to that move, or plays only that part.', fr: 'Sur Framepeg, la description d’un clip contient des boutons. Appuyez sur l’un d’eux et la vidéo va droit à cette action, ou ne joue que cette partie.' },
+      { en: 'Clips come from YouTube links or video files. Watching needs no account; only the admins of the site add clips.', fr: 'Les clips viennent de liens YouTube ou de fichiers vidéo. Regarder ne demande aucun compte ; seuls les admins du site ajoutent des clips.' }
+    ],
+    features: [
+      { en: '<b>Moments and segments.</b> Mark one instant or a whole passage, and place its button anywhere in the text.', fr: '<b>Moments et segments.</b> Marquez un instant ou tout un passage, et placez son bouton où vous voulez dans le texte.' },
+      { en: '<b>Speed slider.</b> Slow a clip down to a quarter of its speed, or play it twice as fast.', fr: '<b>Curseur de vitesse.</b> Ralentissez un clip jusqu’au quart de sa vitesse, ou passez-le deux fois plus vite.' },
+      { en: '<b>Only the useful part.</b> A clip can show a few seconds of a long video, zoomed on one area.', fr: '<b>Seulement la partie utile.</b> Un clip peut montrer quelques secondes d’une longue vidéo, avec un zoom sur une zone.' },
+      { en: '<b>Tags and search.</b> Combine several tags to find the right clip.', fr: '<b>Tags et recherche.</b> Combinez plusieurs tags pour trouver le bon clip.' }
+    ],
+    steps: [
+      { en: 'Open <b>framepeg.novafox.fr</b> in any web browser.', fr: 'Ouvrez <b>framepeg.novafox.fr</b> dans n’importe quel navigateur.' },
+      { en: 'Pick a clip, or choose tags to shorten the list.', fr: 'Choisissez un clip, ou des tags pour réduire la liste.' },
+      { en: 'Press a button in the description to jump to that moment, and move the <b>Speed</b> slider to slow it down.', fr: 'Appuyez sur un bouton de la description pour aller à ce moment, et déplacez le curseur <b>Vitesse</b> pour ralentir.' }
+    ],
+    primary: { url: 'https://framepeg.novafox.fr', label: { en: 'Open Framepeg', fr: 'Ouvrir Framepeg' }, icon: 'open' },
+    source: 'https://github.com/LukaLaurent/Framepeg'
+  },
+  {
     id: 'falterline', name: 'Falterline', icon: 'falterline.svg', shots: ['falterline-1.jpg', 'falterline-2.jpg', 'falterline-3.jpg'],
     kind: { en: 'Web app to simulate a crisis at work', fr: 'Appli web pour simuler une crise en entreprise' },
     platform: 'web', langs: 'EN / FR',
