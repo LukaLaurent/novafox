@@ -8,7 +8,7 @@ const OUT = path.join(ROOT, 'site');
 const PLAY = path.join(ROOT, 'play');
 const HOST = 'https://novafox.fr';
 const PUB = 'ca-pub-1016489685314516';
-const UPDATED = { en: '27 December 2026', fr: '27 décembre 2026' };
+const UPDATED = { en: '28 December 2026', fr: '28 décembre 2026' };
 const shownApps = apps.filter(a => !a.hidden);
 
 const ICON = {
@@ -207,6 +207,9 @@ function downloads(a) {
     edgeview: [codeZip,
       { en: 'Extract it. The code of the Android app is in <b>app</b>.', fr: 'Extrayez-le. Le code de l’appli Android est dans <b>app</b>.' },
       { en: 'Only want the app? Every version is under <b>Releases</b>.', fr: 'Vous voulez seulement l’appli ? Toutes les versions sont dans <b>Releases</b>.' }],
+    listnook: [codeZip,
+      { en: 'Extract it. The code of the Android app is in <b>app</b>.', fr: 'Extrayez-le. Le code de l’appli Android est dans <b>app</b>.' },
+      { en: 'Only want the app? Every version is under <b>Releases</b>.', fr: 'Vous voulez seulement l’appli ? Toutes les versions sont dans <b>Releases</b>.' }],
     speakermap: [codeZip,
       { en: 'Extract it. The code of the Android app is in <b>android</b>.', fr: 'Extrayez-le. Le code de l’appli Android est dans <b>android</b>.' },
       { en: 'Only want the app? Every version is under <b>Releases</b>.', fr: 'Vous voulez seulement l’appli ? Toutes les versions sont dans <b>Releases</b>.' }],
@@ -255,7 +258,7 @@ function downloads(a) {
       title: { en: 'Install on your Android device', fr: 'Installer sur votre appareil Android' },
       intro: twin ? { en: 'The part that goes on your phone. It needs Android 11 or newer.', fr: 'La partie qui va sur votre téléphone. Il faut Android 11 ou plus récent.' }
         : a.id === 'wisekiosk' ? { en: 'WiseKiosk is not on Google Play, so you install it from its file.', fr: 'WiseKiosk n’est pas sur Google Play, il s’installe donc depuis son fichier.' }
-        : { en: `${n} is not on Google Play, so you install it from its file. It needs Android 11 or newer.`, fr: `${n} n’est pas sur Google Play, l’appli s’installe donc depuis son fichier. Il faut Android 11 ou plus récent.` },
+        : { en: `${n} is not on Google Play, so you install it from its file. It needs Android ${a.id === 'listnook' ? 12 : 11} or newer.`, fr: `${n} n’est pas sur Google Play, l’appli s’installe donc depuis son fichier. Il faut Android ${a.id === 'listnook' ? 12 : 11} ou plus récent.` },
       steps: [
         { en: `Open this page on your Android device and download <b>${(d.apk || '').split('/').pop()}</b>.`, fr: `Ouvrez cette page sur votre appareil Android et téléchargez <b>${(d.apk || '').split('/').pop()}</b>.` },
         { en: 'Open the file. If Android asks, allow your browser to install apps, then go back.', fr: 'Ouvrez le fichier. Si Android le demande, autorisez votre navigateur à installer des applis, puis revenez en arrière.' },
@@ -341,7 +344,7 @@ function build() {
   ].filter(([p]) => shownApps.some(a => covers(a).includes(p)));
   page({
     path: '/apps/', nav: 'apps', title: { en: 'Apps and software · NovaFox', fr: 'Applis et logiciels · NovaFox' },
-    desc: 'Free NovaFox apps: Planizo for site plans, Falterline to simulate a crisis at work, Catalab to practise on a Cisco switch, Hemfold, ScreenCycle and Switchsmith for Windows, Twinphone for Windows and Android, Edgeview, Speakermap and WiseKiosk for Android, TaskWeb for Chrome and TaskBlocks for Minecraft.',
+    desc: 'Free NovaFox apps: Planizo for site plans, Falterline to simulate a crisis at work, Catalab to practise on a Cisco switch, Hemfold, ScreenCycle and Switchsmith for Windows, Twinphone for Windows and Android, Listnook, Edgeview, Speakermap and WiseKiosk for Android, TaskWeb for Chrome and TaskBlocks for Minecraft.',
     ld: { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: shownApps.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${HOST}/apps/${a.id}/`, name: a.name })) },
     body: (x, al) => `<div class="wrap">
   <div class="prose">${x({ en: 'Apps and software', fr: 'Applis et logiciels' }, 'h1')}${x({ en: 'Free tools that each solve one problem well. Their code is public on GitHub, and none of them send your data to NovaFox.', fr: 'Des outils gratuits qui règlent chacun bien un problème. Leur code est public sur GitHub, et aucun n’envoie vos données à NovaFox.' }, 'p', 'class="intro"')}</div>
@@ -499,7 +502,7 @@ function privacyBody(x) {
   ])}
   ${p({ en: 'Display names and scores appear publicly on leaderboards. Online game data is kept while your account is in use and deleted when you ask for it.', fr: 'Les noms et scores apparaissent publiquement dans les classements. Les données des jeux en ligne sont conservées tant que votre compte est utilisé et supprimées sur demande.' })}
   ${h({ en: 'Apps', fr: 'Applis' })}
-  ${p({ en: 'Planizo runs in your browser and saves plans as files on your device. Catalab runs in your browser and keeps its config there. Falterline runs in your browser and keeps your lists and reports there. Hemfold, ScreenCycle, Switchsmith, Edgeview, WiseKiosk and TaskWeb run on your own device. None of them send your files or settings to NovaFox.', fr: 'Planizo tourne dans votre navigateur et enregistre les plans en fichiers sur votre appareil. Catalab tourne dans votre navigateur et y garde sa config. Falterline tourne dans votre navigateur et y garde vos listes et rapports. Hemfold, ScreenCycle, Switchsmith, Edgeview, WiseKiosk et TaskWeb tournent sur votre propre appareil. Aucune ne transmet vos fichiers ou réglages à NovaFox.' })}
+  ${p({ en: 'Planizo runs in your browser and saves plans as files on your device. Catalab runs in your browser and keeps its config there. Falterline runs in your browser and keeps your lists and reports there. Hemfold, ScreenCycle, Switchsmith, Listnook, Edgeview, WiseKiosk and TaskWeb run on your own device. None of them send your files or settings to NovaFox.', fr: 'Planizo tourne dans votre navigateur et enregistre les plans en fichiers sur votre appareil. Catalab tourne dans votre navigateur et y garde sa config. Falterline tourne dans votre navigateur et y garde vos listes et rapports. Hemfold, ScreenCycle, Switchsmith, Listnook, Edgeview, WiseKiosk et TaskWeb tournent sur votre propre appareil. Aucune ne transmet vos fichiers ou réglages à NovaFox.' })}
   ${p({ en: '<b>Framepeg</b> runs on our own server and needs no account to watch. It keeps your language and theme in your browser, and a sign-in cookie for admins only. Pictures and videos of YouTube clips come straight from YouTube, so Google receives technical data such as your IP address when they load.', fr: '<b>Framepeg</b> tourne sur notre propre serveur et ne demande aucun compte pour regarder. Il garde votre langue et votre thème dans votre navigateur, et un cookie de connexion pour les admins uniquement. Les images et vidéos des clips YouTube viennent directement de YouTube, donc Google reçoit des données techniques comme votre adresse IP quand elles se chargent.' })}
   ${p({ en: '<b>Speakermap</b> uses your microphone only while you record a message. Recordings are sent only to the speakers you choose. Its settings stay on your phone, and nothing is sent to NovaFox.', fr: '<b>Speakermap</b> utilise votre micro uniquement pendant que vous enregistrez un message. Les enregistrements sont envoyés seulement aux haut-parleurs choisis. Ses réglages restent sur votre téléphone et rien n’est envoyé à NovaFox.' })}
   ${p({ en: '<b>Hindreel</b> records your screen, PC sound and, if you turn it on, your microphone. The last seconds are kept only in memory on your PC and are written to disk only when you press a shortcut, into the folder you choose. Nothing is sent to NovaFox or anyone else. The version from GitHub downloads FFmpeg from gyan.dev on first start; the Microsoft Store version already includes it and makes no network requests.', fr: '<b>Hindreel</b> enregistre votre écran, le son du PC et, si vous l’activez, votre micro. Les dernières secondes restent uniquement en mémoire sur votre PC et ne sont écrites sur le disque que quand vous appuyez sur un raccourci, dans le dossier que vous choisissez. Rien n’est envoyé à NovaFox ni à personne d’autre. La version GitHub télécharge FFmpeg depuis gyan.dev au premier lancement ; la version Microsoft Store l’inclut déjà et ne fait aucune requête réseau.' })}

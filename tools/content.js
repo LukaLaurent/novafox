@@ -259,6 +259,28 @@ const apps = [
     source: 'https://github.com/LukaLaurent/Switchsmith',
   },
   {
+    id: 'listnook', name: 'Listnook', icon: 'listnook.svg', shots: ['listnook-1.jpg', 'listnook-2.jpg'],
+    kind: { en: 'Android list app and widget', fr: 'Appli de listes et widget Android' },
+    platform: 'android', langs: 'EN / FR',
+    short: { en: 'Your to do and shopping lists on your home screen. Add items from the widget, tap the cross when they are done.', fr: 'Vos listes de tâches et de courses sur l’écran d’accueil. Ajoutez depuis le widget, touchez la croix quand c’est fait.' },
+    about: [
+      { en: 'Listnook puts a list on your home screen. Tap the bar to write, press Enter to add, and tap the cross next to an item to remove it. You do not need to open the app.', fr: 'Listnook met une liste sur votre écran d’accueil. Touchez la barre pour écrire, validez pour ajouter, et touchez la croix à côté d’un élément pour le retirer. Pas besoin d’ouvrir l’appli.' },
+      { en: 'Make as many lists as you want. Shopping lists suggest products while you type: start with “pota” and it shows Potatoes. It knows about 1,400 products in English and French, from food to clothes, tools and school supplies.', fr: 'Créez autant de listes que vous voulez. Les listes de courses proposent des produits pendant la saisie : tapez « pom » et Pommes apparaît. L’appli connaît environ 1 400 produits en français et en anglais, de l’alimentation aux vêtements, outils et fournitures scolaires.' }
+    ],
+    features: [
+      { en: '<b>Four widget sizes.</b> Bar, small, medium or large, and you can resize each one.', fr: '<b>Quatre tailles de widget.</b> Barre, petit, moyen ou grand, et chacun est redimensionnable.' },
+      { en: '<b>Your look.</b> Choose the background, opacity, button colour and text size.', fr: '<b>À votre goût.</b> Choisissez le fond, l’opacité, la couleur du bouton et la taille du texte.' },
+      { en: '<b>Undo.</b> Removed the wrong item? Bring it back with one tap.', fr: '<b>Annuler.</b> Mauvais élément retiré ? Il revient en un geste.' },
+      { en: '<b>Stays on your device.</b> No account, no internet access, your lists are never sent to NovaFox.', fr: '<b>Reste sur votre appareil.</b> Pas de compte, pas d’accès à internet, vos listes ne sont jamais envoyées à NovaFox.' }
+    ],
+    steps: [
+      { en: 'Choose a download on this page. Each button shows you how to install.', fr: 'Choisissez un téléchargement sur cette page. Chaque bouton vous montre comment installer.' },
+      { en: 'Open Listnook, tap <b>Widget</b>, pick a size, then <b>Add to home screen</b>.', fr: 'Ouvrez Listnook, touchez <b>Widget</b>, choisissez une taille, puis <b>Ajouter à l’écran d’accueil</b>.' }
+    ],
+    downloads: { apk: 'https://github.com/LukaLaurent/listnook/releases/latest/download/listnook.apk' },
+    source: 'https://github.com/LukaLaurent/listnook'
+  },
+  {
     id: 'edgeview', name: 'Edgeview', icon: 'edgeview.svg', shots: ['edgeview-1.jpg', 'edgeview-2.jpg'],
     kind: { en: 'Android app for full screen websites', fr: 'Appli Android pour sites en plein écran' },
     platform: 'android', langs: 'EN / FR',
