@@ -114,6 +114,29 @@ const apps = [
     source: 'https://github.com/LukaLaurent/linewatch',
   },
   {
+    id: 'cluewick', name: 'Cluewick', icon: 'cluewick.svg', shots: ['cluewick-1.jpg', 'cluewick-2.jpg', 'cluewick-3.jpg'],
+    kind: { en: 'Search engine for public information', fr: 'Moteur de recherche d’informations publiques' },
+    platform: 'windows', langs: 'EN / FR',
+    short: { en: 'Type a username, an email or a phone number, and it asks every free public source at once.', fr: 'Entrez un pseudo, un e-mail ou un numéro, et il interroge toutes les sources publiques gratuites à la fois.' },
+    about: [
+      { en: 'Choose what you have: a username, email, phone number, name, company, website, IP address or wallet. Cluewick looks it up everywhere it can and shows the profiles, public records and pages it finds, with how sure each link is.', fr: 'Choisissez ce que vous avez : un pseudo, un e-mail, un numéro, un nom, une entreprise, un site, une adresse IP ou un portefeuille. Cluewick cherche partout où il peut et affiche les profils, registres et pages trouvés, avec le degré de certitude de chaque lien.' },
+      { en: 'It is made for checking your own traces online and for research you are allowed to do. It reads public pages only, and never asks a site to contact the person.', fr: 'Il est fait pour vérifier vos propres traces en ligne et pour les recherches que vous avez le droit de mener. Il ne lit que des pages publiques et ne demande jamais à un site de contacter la personne.' }
+    ],
+    features: [
+      { en: '<b>Networks from many countries.</b> Instagram, VK, Naver Blog, Douban, XING and dozens more, plus hundreds of other sites.', fr: '<b>Des réseaux de nombreux pays.</b> Instagram, VK, Naver Blog, Douban, XING et des dizaines d’autres, plus des centaines de sites.' },
+      { en: '<b>Checked answers.</b> A site that says yes to a made-up username is left out.', fr: '<b>Des réponses vérifiées.</b> Un site qui dit oui à un pseudo inventé est écarté.' },
+      { en: '<b>Investigations.</b> Keep what you find, sort it, add notes and see what your findings share.', fr: '<b>Enquêtes.</b> Gardez ce que vous trouvez, triez, ajoutez des notes et voyez ce que vos trouvailles ont en commun.' },
+      { en: '<b>Reports.</b> Export to a page you can print, a file for an AI, or a spreadsheet.', fr: '<b>Rapports.</b> Exportez vers une page à imprimer, un fichier pour une IA ou un tableur.' }
+    ],
+    steps: [
+      { en: 'Choose a download on this page. Each button shows you how to install.', fr: 'Choisissez un téléchargement sur cette page. Chaque bouton vous montre comment installer.' },
+      { en: 'Type what you have and press Search.', fr: 'Entrez ce que vous avez et cliquez sur Rechercher.' },
+      { en: 'Press the bookmark on the results worth keeping, then export them.', fr: 'Cliquez sur le marque-page des résultats à garder, puis exportez-les.' }
+    ],
+    downloads: { setup: 'https://github.com/LukaLaurent/Cluewick/releases/latest/download/Cluewick-Setup.exe', zip: 'https://github.com/LukaLaurent/Cluewick/releases/latest/download/Cluewick-windows-x64.zip' },
+    source: 'https://github.com/LukaLaurent/Cluewick',
+  },
+  {
     id: 'hindreel', name: 'Hindreel', icon: 'hindreel.svg', shots: ['hindreel-1.jpg', 'hindreel-2.jpg', 'hindreel-3.jpg'],
     kind: { en: 'Windows app for instant replays', fr: 'Appli Windows de replay instantané' },
     platform: 'windows', langs: 'EN / FR',
@@ -412,16 +435,6 @@ const apps = [
     ],
     downloads: { jar: 'https://github.com/LukaLaurent/TaskBlocks/releases/latest' },
     source: 'https://github.com/LukaLaurent/TaskBlocks',
-  },
-  {
-    id: 'veyra', hidden: true, name: 'Veyra', icon: 'veyra.svg', shots: ['veyra-1.jpg', 'veyra-2.jpg', 'veyra-3.jpg'],
-    kind: { en: 'OSINT toolkit', fr: 'Boîte à outils OSINT' },
-    platform: 'windows', langs: 'EN',
-    short: { en: 'A self-hosted OSINT toolkit that runs on your own computer and opens in your browser.', fr: 'Une boîte à outils OSINT qui tourne sur votre ordinateur et s’ouvre dans le navigateur.' },
-    about: [{ en: 'Username, email and phone lookups, certificate, DNS and IP tools. For your own accounts and authorized research.', fr: 'Recherche de pseudo, e-mail et téléphone, outils certificats, DNS et IP. Pour vos propres comptes et des recherches autorisées.' }],
-    features: [],
-    primary: { url: 'https://github.com/LukaLaurent/Veyra/archive/refs/heads/main.zip', label: { en: 'Download', fr: 'Télécharger' }, icon: 'download' },
-    source: 'https://github.com/LukaLaurent/Veyra',
   }
 ];
 
