@@ -8,7 +8,7 @@ const OUT = path.join(ROOT, 'site');
 const PLAY = path.join(ROOT, 'play');
 const HOST = 'https://novafox.fr';
 const PUB = 'ca-pub-1016489685314516';
-const UPDATED = { en: '28 December 2026', fr: '28 décembre 2026' };
+const UPDATED = { en: '1 January 2027', fr: '1er janvier 2027' };
 const shownApps = apps.filter(a => !a.hidden);
 
 const ICON = {
@@ -222,7 +222,7 @@ function downloads(a) {
       { en: 'Only want the mod? The <b>.jar</b> files are under <b>Releases</b>.', fr: 'Vous voulez seulement le mod ? Les fichiers <b>.jar</b> sont dans <b>Releases</b>.' }]
   };
   const ff = a.id === 'hindreel' ? [{ en: 'Let Hindreel download FFmpeg, the free recorder it uses.', fr: 'Laissez Hindreel télécharger FFmpeg, l’enregistreur gratuit qu’il utilise.' }]
-    : twin ? [{ en: 'Let Twinphone install the Android emulator, then create your phone.', fr: 'Laissez Twinphone installer l’émulateur Android, puis créez votre téléphone.' }] : [];
+    : twin ? [{ en: 'Follow the three steps in Twinphone: choose your Android, get the phone app, type the code.', fr: 'Suivez les trois étapes dans Twinphone : choisissez votre Android, installez l’appli du téléphone, tapez le code.' }] : [];
   const all = [
     { id: 'store', icon: 'bag', label: { en: 'Microsoft Store', fr: 'Microsoft Store' }, url: 'https://apps.microsoft.com/detail/' + d.store, out: true,
       title: { en: 'Install from the Microsoft Store', fr: 'Installer depuis le Microsoft Store' },
@@ -254,7 +254,7 @@ function downloads(a) {
       ],
       note: a.platform === 'chrome' ? null : { en: 'Without Unblock, Windows may stop the app from opening.', fr: 'Sans Débloquer, Windows peut empêcher l’appli de s’ouvrir.' },
       go: { en: 'Download', fr: 'Télécharger' }, goIcon: 'download' },
-    { id: 'apk', icon: 'download', label: twin ? { en: 'Phone app (.apk)', fr: 'Appli du téléphone (.apk)' } : { en: 'Android app (.apk)', fr: 'Appli Android (.apk)' }, url: d.apk,
+    { id: 'apk', icon: 'download', qr: twin ? 'twinphone-qr.svg' : null, label: twin ? { en: 'Phone app (.apk)', fr: 'Appli du téléphone (.apk)' } : { en: 'Android app (.apk)', fr: 'Appli Android (.apk)' }, url: d.apk,
       title: { en: 'Install on your Android device', fr: 'Installer sur votre appareil Android' },
       intro: twin ? { en: 'The part that goes on your phone. It needs Android 11 or newer.', fr: 'La partie qui va sur votre téléphone. Il faut Android 11 ou plus récent.' }
         : a.id === 'wisekiosk' ? { en: 'WiseKiosk is not on Google Play, so you install it from its file.', fr: 'WiseKiosk n’est pas sur Google Play, il s’installe donc depuis son fichier.' }
@@ -292,7 +292,7 @@ function dlButtons(x, a) {
 function dlDialogs(x, a, al) {
   return downloads(a).map(d => `<dialog class="dl" id="dl-${d.id}" aria-labelledby="dl-${d.id}-t"><div class="dlin">
   <div class="dlhead"><img src="/assets/media/${a.icon}" alt="" width="44" height="44">${x(d.title, 'h2', `id="dl-${d.id}-t"`)}<button class="iconbtn" type="button" data-dlclose ${al({ en: 'Close', fr: 'Fermer' })}>${ic('close')}</button></div>
-  <div class="dlbody">${x(d.intro, 'p')}<ol class="steps">${d.steps.map(s => `<li>${x(s)}</li>`).join('')}</ol>${d.note ? x(d.note, 'p', 'class="note"') : ''}</div>
+  <div class="dlbody">${x(d.intro, 'p')}${d.qr ? `<div class="dlqr"><img src="/assets/media/${d.qr}" alt="QR code" width="132" height="132">${x({ en: '<b>On your PC?</b> Scan this code with your phone to open this page there.', fr: '<b>Sur votre PC ?</b> Scannez ce code avec votre téléphone pour y ouvrir cette page.' })}</div>` : ''}<ol class="steps">${d.steps.map(s => `<li>${x(s)}</li>`).join('')}</ol>${d.note ? x(d.note, 'p', 'class="note"') : ''}</div>
   <div class="dlfoot"><a class="btn btn-primary" href="${d.url}"${d.out ? ' target="_blank" rel="noopener"' : ''}>${ic(d.goIcon)}${x(d.go)}</a></div>
 </div></dialog>`).join('\n');
 }
@@ -507,6 +507,7 @@ function privacyBody(x) {
   ${p({ en: '<b>Speakermap</b> uses your microphone only while you record a message. Recordings are sent only to the speakers you choose. Its settings stay on your phone, and nothing is sent to NovaFox.', fr: '<b>Speakermap</b> utilise votre micro uniquement pendant que vous enregistrez un message. Les enregistrements sont envoyés seulement aux haut-parleurs choisis. Ses réglages restent sur votre téléphone et rien n’est envoyé à NovaFox.' })}
   ${p({ en: '<b>Hindreel</b> records your screen, PC sound and, if you turn it on, your microphone. The last seconds are kept only in memory on your PC and are written to disk only when you press a shortcut, into the folder you choose. Nothing is sent to NovaFox or anyone else. The version from GitHub downloads FFmpeg from gyan.dev on first start; the Microsoft Store version already includes it and makes no network requests.', fr: '<b>Hindreel</b> enregistre votre écran, le son du PC et, si vous l’activez, votre micro. Les dernières secondes restent uniquement en mémoire sur votre PC et ne sont écrites sur le disque que quand vous appuyez sur un raccourci, dans le dossier que vous choisissez. Rien n’est envoyé à NovaFox ni à personne d’autre. La version GitHub télécharge FFmpeg depuis gyan.dev au premier lancement ; la version Microsoft Store l’inclut déjà et ne fait aucune requête réseau.' })}
   ${p({ en: '<b>Tapwright</b> notices your key presses and mouse buttons on your PC, only to start the shortcuts you set up, and records them only after you press Record. What you type is never saved otherwise. Your shortcuts stay in a file on your PC and nothing is sent to NovaFox or anyone else.', fr: '<b>Tapwright</b> repère les touches et boutons de souris sur votre PC, uniquement pour lancer les raccourcis que vous avez créés, et ne les enregistre qu’après un appui sur Capturer. Ce que vous tapez n’est jamais gardé autrement. Vos raccourcis restent dans un fichier sur votre PC et rien n’est envoyé à NovaFox ni à personne d’autre.' })}
+  ${p({ en: '<b>Twinphone</b> runs a virtual Android on your PC and shows it on your phone. Picture, sound, touches, typed text and copied text go directly between your phone and your PC over your own network, and nothing is sent to NovaFox. Android and its emulator are downloaded from Google (dl.google.com) after you accept the Google license, so Google receives technical data such as your IP address. What you do inside the virtual phone, for example in the Play Store, follows the policies of Google and of the apps you use.', fr: '<b>Twinphone</b> fait tourner un Android virtuel sur votre PC et l’affiche sur votre téléphone. L’image, le son, les gestes, le texte tapé et le texte copié passent directement entre votre téléphone et votre PC sur votre propre réseau, et rien n’est envoyé à NovaFox. Android et son émulateur sont téléchargés chez Google (dl.google.com) une fois la licence de Google acceptée : Google reçoit donc des données techniques comme votre adresse IP. Ce que vous faites dans le téléphone virtuel, par exemple dans le Play Store, suit les règles de Google et des applis utilisées.' })}
   ${p({ en: '<b>Linewatch</b> watches your connection on your PC. To measure it, it sends small pings to your router and to public DNS servers (Google 8.8.8.8, Quad9 9.9.9.9 and Cloudflare 1.1.1.1 by default, you can change them) and looks up a few web addresses. After a cut it can ask ipify (api.ipify.org) for your public IP address, to see if it changed; turn this off in Settings, Check the public IP. Its history, incidents and reports stay on your PC and are never sent to NovaFox.', fr: '<b>Linewatch</b> surveille votre connexion sur votre PC. Pour la mesurer, il envoie de petits pings à votre box et à des serveurs DNS publics (Google 8.8.8.8, Quad9 9.9.9.9 et Cloudflare 1.1.1.1 par défaut, modifiables) et résout quelques adresses web. Après une coupure, il peut demander votre adresse IP publique à ipify (api.ipify.org) pour voir si elle a changé ; désactivez-le dans Réglages, Vérifier l’IP publique. Son historique, ses incidents et ses rapports restent sur votre PC et ne sont jamais envoyés à NovaFox.' })}
   ${h({ en: 'Children', fr: 'Enfants' })}
   ${p({ en: 'The games are made for a general audience. If you are under 15, please ask a parent before signing in to an online game.', fr: 'Les jeux s’adressent à tous les publics. Si vous avez moins de 15 ans, demandez à un parent avant de vous connecter à un jeu en ligne.' })}
@@ -565,7 +566,7 @@ function redirects() {
 clean(OUT);
 build();
 redirects();
-const media = new Set(['nova.svg', ...shownApps.flatMap(a => [a.icon, ...a.shots]), ...games.flatMap(g => [g.icon, g.id + '-art.svg', ...g.shots, ...(g.video ? [g.video, g.id + '-poster.jpg'] : [])])]);
+const media = new Set(['nova.svg', 'twinphone-qr.svg', ...shownApps.flatMap(a => [a.icon, ...a.shots]), ...games.flatMap(g => [g.icon, g.id + '-art.svg', ...g.shots, ...(g.video ? [g.video, g.id + '-poster.jpg'] : [])])]);
 for (const m of media) if (!fs.existsSync(path.join(SRC, 'media', m))) throw new Error('missing media ' + m);
 copy('fonts', 'assets/fonts');
 fs.copyFileSync(path.join(SRC, 'style.css'), path.join(OUT, 'assets/style.css'));

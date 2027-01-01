@@ -144,6 +144,12 @@
     d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
     d.querySelector('[data-dlclose]').addEventListener('click', function () { d.close(); });
   });
+  function openPhone() {
+    var b = location.hash === '#phone' && document.querySelector('[data-dl="dl-apk"]');
+    if (b && !document.querySelector('dialog[open]')) b.click();
+  }
+  openPhone();
+  window.addEventListener('hashchange', openPhone);
 
   var filters = document.querySelector('.filters');
   if (filters) {
