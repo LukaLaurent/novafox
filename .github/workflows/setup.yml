@@ -5,7 +5,7 @@ on:
     inputs:
       apps:
         description: Apps to build
-        default: '["ScreenCycle","Tapwright","Switchsmith","Hindreel","Hemfold","Twinphone","Linewatch"]'
+        default: '["ScreenCycle","Tapwright","Switchsmith","Hindreel","Hemfold","Twinphone","Linewatch","Cluewick"]'
       ref:
         description: Branch or tag of the app
         default: ''

@@ -31,7 +31,7 @@ function Shot($name) {
     $g = [Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen($b.Location, [Drawing.Point]::Empty, $b.Size)
     $bmp.Save((Join-Path $Shots "$App-$name.png")); $g.Dispose(); $bmp.Dispose()
 }
-$node = $App -eq 'Linewatch'
+$node = @('Linewatch', 'Cluewick') -contains $App
 $twin = $App -eq 'Twinphone'
 $local = Join-Path $env:LOCALAPPDATA $App
 function Pids { [int[]]@(Get-CimInstance Win32_Process | ? { $_.Name -eq "$App-Setup.exe" -or ($_.Name -eq 'powershell.exe' -and ($_.CommandLine -like "*\app\$App.ps1*" -or $_.CommandLine -like "*\$App*\app\server\window.ps1*" -or $_.CommandLine -like '*Forms.MessageBox*')) } | % { [int]$_.ProcessId }) }
@@ -65,7 +65,7 @@ if (-not $w.Count) { throw 'No install screen' }
 if ($node) {
     $s = Get-Content "$local\setup\data\session.json" -Raw | ConvertFrom-Json
     $body = '{"mode":"copy","desktopIcon":true,"startMenu":true,"autostart":false,"keepRunning":true}'
-    $r = Invoke-RestMethod "http://127.0.0.1:$($s.port)/api/install" -Method Post -Body $body -ContentType 'application/json' -Headers @{ 'X-LW' = '1'; 'X-Token' = $s.token }
+    $r = Invoke-RestMethod "http://127.0.0.1:$($s.port)/api/install" -Method Post -Body $body -ContentType 'application/json' -Headers @{ 'X-LW' = '1'; 'X-CW' = '1'; 'X-Token' = $s.token }
     Write-Host "installed to $($r.target), problems: $($r.failed)"
 }
 elseif ($b) { [W]::Click($b[1]) } else { [W]::Corner($w[0]) }

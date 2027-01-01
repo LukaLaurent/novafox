@@ -164,6 +164,7 @@ public static class Setup
                 r.Proxy = null;
                 r.Timeout = 4000;
                 r.Headers["X-LW"] = "1";
+                r.Headers["X-CW"] = "1";
                 r.Headers["X-Token"] = Session(root, "token");
                 r.GetResponse().Close();
             }
