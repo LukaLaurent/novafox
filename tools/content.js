@@ -69,9 +69,9 @@ const apps = [
     source: 'https://github.com/LukaLaurent/Hemfold',
   },
   {
-    id: 'screencycle', name: 'ScreenCycle', icon: 'screencycle.svg', shots: ['screencycle-1.jpg', 'screencycle-2.jpg'],
+    id: 'screencycle', name: 'ScreenCycle', icon: 'screencycle.svg', shots: ['screencycle-1.jpg', 'screencycle-2.jpg', 'screencycle-3.jpg'],
     kind: { en: 'Windows app for display screens', fr: 'Appli Windows pour écrans d’affichage' },
-    platform: 'windows', langs: 'EN',
+    platform: 'windows', langs: 'EN / FR',
     short: { en: 'Turns a Windows PC into a display screen. Websites, documents and apps take turns, each for the time you choose.', fr: 'Transforme un PC Windows en écran d’affichage. Sites, documents et applis passent à tour de rôle, chacun le temps choisi.' },
     about: [
       { en: 'ScreenCycle is made for waiting rooms, receptions, workshops and any screen that should show information on its own. Build a list of websites, documents, apps and open windows, choose how long each one stays, and let it run.', fr: 'ScreenCycle est fait pour les salles d’attente, les accueils, les ateliers et tout écran qui doit afficher des informations tout seul. Créez une liste de sites, documents, applis et fenêtres, choisissez la durée de chacun, et laissez tourner.' },
@@ -80,12 +80,13 @@ const apps = [
     features: [
       { en: '<b>Anything on screen.</b> Websites, files, apps or windows that are already open.', fr: '<b>Tout ce qui s’affiche.</b> Sites, fichiers, applis ou fenêtres déjà ouvertes.' },
       { en: '<b>Your timing.</b> A different duration for each item.', fr: '<b>Votre rythme.</b> Une durée différente pour chaque élément.' },
-      { en: '<b>Runs by itself.</b> Optional start with Windows, controls in the system tray.', fr: '<b>Tourne tout seul.</b> Démarrage avec Windows en option, commandes dans la zone de notification.' }
+      { en: '<b>Runs by itself.</b> Optional start with Windows, controls in the system tray.', fr: '<b>Tourne tout seul.</b> Démarrage avec Windows en option, commandes dans la zone de notification.' },
+      { en: '<b>Keeps going.</b> Reopens screens that were closed, keeps the display awake and can pause when someone uses the PC.', fr: '<b>Ne s’arrête pas.</b> Rouvre les écrans fermés, garde l’affichage allumé et peut se mettre en pause quand quelqu’un utilise le PC.' }
     ],
     steps: [
       { en: 'Choose a download on this page. The Microsoft Store is the simplest, and each button shows you how to install.', fr: 'Choisissez un téléchargement sur cette page. Le Microsoft Store est le plus simple, et chaque bouton vous montre comment installer.' },
       { en: 'Add the websites, documents, apps or windows you want to show.', fr: 'Ajoutez les sites, documents, applis ou fenêtres à afficher.' },
-      { en: 'Press start. ScreenCycle shows each item in turn.', fr: 'Lancez. ScreenCycle affiche chaque élément à tour de rôle.' }
+      { en: 'Click Start rotation. ScreenCycle shows each item in turn.', fr: 'Cliquez sur Lancer la rotation. ScreenCycle affiche chaque élément à tour de rôle.' }
     ],
     downloads: { store: '9P7PG6P91H2F', setup: 'https://github.com/LukaLaurent/ScreenCycle/releases/latest/download/ScreenCycle-Setup.exe', zip: 'https://github.com/LukaLaurent/ScreenCycle/archive/refs/heads/main.zip' },
     source: 'https://github.com/LukaLaurent/ScreenCycle',
